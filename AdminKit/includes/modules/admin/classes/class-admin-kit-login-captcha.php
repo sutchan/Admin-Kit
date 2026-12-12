@@ -5,7 +5,7 @@
  * 承载登录 CAPTCHA 的生成、图像渲染与校验逻辑，从 Login 主类抽取。
  *
  * @package AdminKit
- * @version  3.1.0
+ * @version  3.1.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -100,11 +100,15 @@ class Login_Captcha {
      * @return void
      */
     public function render_captcha(): void {
-        // Get current URL（CLI / 异常请求下 $_SERVER 可能缺键，统一做守卫）
-        $scheme      = ( function_exists( '\is_ssl' ) && \is_ssl() ? 'https://' : 'http://' );
-        $host        = isset( $_SERVER['HTTP_HOST'] ) ? \sanitize_text_field( \wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-        $request_uri = isset( $_SERVER['REQUEST_URI'] ) ? \sanitize_text_field( \wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-        $current_url = $scheme . $host . $request_uri;
+        // 使用 WordPress 生成的登录地址，避免依赖可伪造的 Host 头。
+        if ( function_exists( '\wp_login_url' ) ) {
+            $current_url = \wp_login_url();
+        } else {
+            $scheme      = ( function_exists( '\is_ssl' ) && \is_ssl() ? 'https://' : 'http://' );
+            $host        = isset( $_SERVER['HTTP_HOST'] ) ? \sanitize_text_field( \wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+            $request_uri = isset( $_SERVER['REQUEST_URI'] ) ? \sanitize_text_field( \wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+            $current_url = $scheme . $host . $request_uri;
+        }
 
         // Generate CAPTCHA image URL
         $captcha_url = function_exists( '\add_query_arg' ) ? \add_query_arg( array( 'admin_kit_captcha' => '1' ), $current_url ) : $current_url;

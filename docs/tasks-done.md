@@ -1,6 +1,6 @@
 # Admin Kit 已完成任务归档
 
-> **适用基线**：3.1.0　|　**更新日期**：2026-12-12　|　**状态**：历史归档
+> **适用基线**：3.1.1　|　**更新日期**：2026-12-12　|　**状态**：历史归档
 > 归档日期：2026-11-05 · 最近补充：2026-12-12 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见 `.github/CONTRIBUTING.md`（原根 `CONTRIBUTING.md` 已删除）；文档索引见 `docs/README.md`。
@@ -576,6 +576,19 @@
 | 数据键 | `admin_kit_two_factor_recovery_codes`（哈希数组）；明文 transient `admin_kit_two_factor_recovery_plain_<user_id>` |
 | 验证 | PHPUnit **127 tests / 486 assertions** 全绿；PHPCS 新增/修改文件 0 违规；真实 WordPress 7.1.5 实测生成 8 个、一次性消费、计数递减、reset 清理通过 |
 | 文档 | `readme.txt`、`CHANGELOG.md`、`README.md`、`README.en.md`、`llms.txt`、FAQ/用户指南/Wiki/视频教程同步 |
+
+---
+
+## 二十二、3.1.1 全量审查、缺陷修复与超限文件拆分（REFACTOR-020，已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-13 00:10 +08:00 |
+| 版本 | 3.1.1 |
+| 缺陷修复 | 文件缓存读取失败/空串回退默认值；缓存目录与盐值请求内静态缓存并可自动重建；登录用户名非标量守卫；菜单导入仅接受 6 个已知键；设置字段数组/对象值收敛为空串；日志清理全部控制字符；CAPTCHA 改用 `wp_login_url()`；递归消毒拒绝非标量；单选字段补齐 `fieldset` / `radio` / `label for` 语义 ID |
+| 拆分 | 4 个 >200 行文件拆为主类/主 trait + 任务 trait：缓存文件任务、设置菜单 Tab、登录尝试、迁移测试桩；非 vendor PHP 文件 **0 个**超过 200 行 |
+| 验证 | PHPUnit **130 tests / 496 assertions** 全绿；PHPCS **164 文件 0 error / 0 warning**；PHP lint **165 文件 0 失败**；覆盖率 **32.55%**（1348/4141，非阻断）；干净发布包 **134 文件**、Plugin Check **0/0**；真实 WordPress 7.1.5 设置页与 2FA 冒烟通过 |
+| 文档 | `CHANGELOG.md`、`readme.txt`、`docs/tasks.md`、`docs/tasks-done.md` 同步；根 `VERSION` 提升至 3.1.1 并同步 174 个声明 |
 
 ---
 

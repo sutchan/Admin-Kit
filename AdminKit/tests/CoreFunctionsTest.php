@@ -176,4 +176,29 @@ class CoreFunctionsTest extends TestCase {
         $this->assertSame( 'probe', $value );
         $this->assertSame( 'b', $sanitized['nested']['second'] );
     }
+
+    /**
+     * 执行 test_admin_kit_sanitize_array_rejects_non_scalar_values。
+     *
+     * @return void
+     */
+    public function test_admin_kit_sanitize_array_rejects_non_scalar_values(): void {
+        $object = new \stdClass();
+        $data   = array(
+            'text'   => 'ok',
+            'object' => $object,
+            'nested' => array(
+                'object' => $object,
+                'flag'   => true,
+            ),
+        );
+
+        $sanitized = admin_kit_sanitize_array( $data );
+
+        $this->assertSame( 'ok', $sanitized['text'] );
+        $this->assertSame( '', $sanitized['object'] );
+        $this->assertSame( '', $sanitized['nested']['object'] );
+        $this->assertSame( '1', $sanitized['nested']['flag'] );
+        $this->assertSame( '', admin_kit_sanitize_array( $object ) );
+    }
 }

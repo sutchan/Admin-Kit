@@ -5,7 +5,7 @@
  * 承载设置数组的递归消毒函数，从核心设置函数文件按职责拆分。
  *
  * @package AdminKit
- * @version 3.1.0
+ * @version 3.1.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.10
@@ -23,14 +23,20 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function admin_kit_sanitize_array( $data ) {
     if ( ! is_array( $data ) ) {
-        return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $data ) : $data;
+        if ( ! is_scalar( $data ) ) {
+            return '';
+        }
+
+        return function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( (string) $data ) : (string) $data;
     }
 
     foreach ( $data as &$value ) {
         if ( is_array( $value ) ) {
             $value = admin_kit_sanitize_array( $value );
+        } elseif ( is_scalar( $value ) ) {
+            $value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( (string) $value ) : (string) $value;
         } else {
-            $value = function_exists( 'sanitize_text_field' ) ? \sanitize_text_field( $value ) : $value;
+            $value = '';
         }
     }
 

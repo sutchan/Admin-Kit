@@ -6,7 +6,7 @@
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaStorageTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Classes
- * @version 3.1.0
+ * @version 3.1.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.7

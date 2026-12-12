@@ -6,7 +6,7 @@
  * 从 Error_Handler 中抽取，保持单一职责。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version  3.1.0
+ * @version  3.1.1
  * @author Tanox
  * @since 1.8.0
  */
@@ -134,7 +134,8 @@ class File_Logger {
     private function sanitize_log_value( $value ): string {
         $value = is_scalar( $value ) ? (string) $value : '';
 
-        return (string) preg_replace( '/[\r\n\t\0\x0B]+/', ' ', $value );
+        // 清除换行、制表符、NUL、ANSI 转义等控制字符，防止伪造日志行或终端控制序列。
+        return (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $value );
     }
 
     /**

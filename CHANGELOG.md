@@ -3,6 +3,26 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.1.1] - 2026-12-13
+
+### 修复（Fixes）
+
+- fix(cache): 文件缓存读取在 `file_get_contents()` 失败或返回空串时直接使用默认值，避免把 `false` 传给 `json_decode()` 触发 PHP 8 类型告警；缓存目录与盐值增加请求内静态缓存，减少重复 `file_exists` / `wp_hash` 开销，目录被外部删除后可自动重建。
+- fix(login): 登录失败记录与登录成功清理对用户名增加标量守卫，数组/对象输入不再触发 `trim()` / `strtolower()` TypeError。
+- fix(menu): 菜单定制导入只接受 `menu_items`、`submenu_items`、`submenu_order`、`admin_bar_items`、`menu_order`、`menu_groups` 六个已知键，丢弃任意未知键，避免导入数据污染插件选项；新增未知键回归测试。
+- fix(settings): 字段渲染前将数组/对象值收敛为空串，避免历史或导入数据让 `esc_attr()` 触发 Array to string 告警；单选字段补齐 `fieldset` / `radio` / `label for` 的语义化 ID。
+- fix(log): 日志字段清理全部 `\x00-\x1F\x7F` 控制字符（含 ANSI 转义），防止换行或终端控制序列伪造日志行。
+- fix(captcha): 验证码图片与刷新地址优先使用 `wp_login_url()`，不再依赖可伪造的 `HTTP_HOST`；仅在函数缺失时回退旧逻辑。
+- fix(settings): 递归消毒对非数组输入只接受标量并转字符串，数组内非标量值置空，避免对象传入 `sanitize_text_field()` 导致致命错误。
+
+### 重构（Refactor）
+
+- refactor: 拆分 4 个超过 200 行的文件（缓存文件任务、设置菜单 Tab、登录尝试、迁移测试桩）为「主类/主 trait + 任务 trait」；全仓非 vendor PHP 文件已无 >200 行文件。
+
+### 验证（Verification）
+
+- test: PHPUnit **130 tests / 496 assertions** 全绿；PHPCS **164 文件 0 error / 0 warning**；PHP lint **165 文件 0 失败**；覆盖率 **32.55%**（1348/4141，非阻断）；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真实 WordPress 7.1.5 设置页与 2FA 冒烟通过；版本一致性通过。
+
 ## [3.1.0] - 2026-12-12
 
 ### 新增（Added）

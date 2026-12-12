@@ -6,7 +6,7 @@
  * 主类 `Settings_Field_Renderers` 通过 `use SettingsFieldRenderersInputTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.1.0
+ * @version 3.1.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -89,11 +89,14 @@ trait SettingsFieldRenderersInputTasks {
         $options  = isset( $args['options'] ) ? $args['options'] : array();
         $desc     = isset( $args['description'] ) ? $args['description'] : '';
         ?>
-        <fieldset>
+        <fieldset id="<?php echo \esc_attr( $field_id ); ?>">
             <legend class="screen-reader-text"><?php echo \esc_html( $field_id ); ?></legend>
             <?php foreach ( $options as $option_value => $option_label ) : ?>
-                <label>
-                    <input type="radio" name="<?php echo \esc_attr( isset( $args['name'] ) ? $args['name'] : $field_id ); ?>" value="<?php echo \esc_attr( $option_value ); ?>" <?php \checked( $value, $option_value ); ?> />
+                <?php
+                $option_id = $field_id . '-' . \sanitize_html_class( (string) $option_value );
+                ?>
+                <label for="<?php echo \esc_attr( $option_id ); ?>">
+                    <input type="radio" id="<?php echo \esc_attr( $option_id ); ?>" name="<?php echo \esc_attr( isset( $args['name'] ) ? $args['name'] : $field_id ); ?>" value="<?php echo \esc_attr( $option_value ); ?>" <?php \checked( $value, $option_value ); ?> />
                     <?php echo \esc_html( $option_label ); ?>
                 </label><br />
             <?php endforeach; ?>

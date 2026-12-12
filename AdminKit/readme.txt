@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,13 @@ removed when the plugin is uninstalled.
 
 == Changelog ==
 
+= 3.1.1 =
+* Fix: file-cache reads fall back to the default value instead of passing `false` to `json_decode()`; cache directory and salt lookups are memoized per request and recover if the directory is removed.
+* Fix: login attempt logging and cleanup tolerate non-scalar usernames; menu import accepts only known keys; settings rendering coerces array/object values to strings; radio fields now expose semantic IDs.
+* Fix: log fields strip all control characters, CAPTCHA URLs use `wp_login_url()` instead of the request Host, and recursive sanitization rejects non-scalar values safely.
+* Refactor: split four files above 200 lines into task traits; no non-vendor PHP file exceeds 200 lines.
+* Tested: PHPUnit 130 tests / 496 assertions, PHPCS 0 errors / 0 warnings.
+
 = 3.1.0 =
 * Feature: two-factor authentication now generates eight one-time recovery codes. Codes are shown once, stored only as password hashes, and can replace the 6-digit code at login.
 * Feature: recovery codes can be regenerated from the profile page with a current code; disabling or admin-resetting 2FA clears all codes. The TOTP secret is no longer shown again after activation.
@@ -126,6 +133,9 @@ For older releases and the full changelog, see CHANGELOG.md in the plugin reposi
 https://github.com/sutchan/Admin-Kit/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+Reliability update: safer cache reads, login input guards, menu-import allowlist, semantic settings IDs and stricter log sanitization. No manual migration required.
 
 = 3.1.0 =
 Two-factor authentication now includes one-time recovery codes. Existing 2FA users can generate codes from their profile page with a current authenticator code. No manual migration required.

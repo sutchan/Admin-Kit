@@ -182,4 +182,20 @@ class LoginAttemptsIsolationTest extends TestCase {
         $this->assertFalse( get_transient( $key_alice ) );
         $this->assertSame( 1, get_transient( $key_bob )['count'] );
     }
+
+    /**
+     * 执行 test_non_scalar_usernames_are_ignored。
+     *
+     * @return void
+     */
+    public function test_non_scalar_usernames_are_ignored(): void {
+        $attempts = new Login_Attempts();
+
+        // 数组/对象不是合法用户名，记录与清理都应直接返回而不是抛 TypeError。
+        $attempts->log_failed_login( array( 'alice' ) );
+        $attempts->clear_login_attempts( array( 'alice' ) );
+
+        $key = $this->invoke_private( $attempts, 'get_key', array( '203.0.113.10', 'alice' ) );
+        $this->assertFalse( get_transient( $key ) );
+    }
 }

@@ -6,7 +6,7 @@
  * 仅在用户提交有效验证码后启用，避免“有密钥却从未录入验证器”导致登录被锁。
  *
  * @package AdminKit
- * @version 3.1.0
+ * @version 3.1.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

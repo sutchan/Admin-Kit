@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Admin Kit 3.1.0\n"
+"Project-Id-Version: Admin Kit 3.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/sutchan/Admin-Kit\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "PO-Revision-Date: 2026-12-12T12:00:00+08:00\n"

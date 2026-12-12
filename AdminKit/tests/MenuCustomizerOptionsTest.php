@@ -166,4 +166,26 @@ class MenuCustomizerOptionsTest extends TestCase {
         $exported = $render->export_settings();
         $this->assertTrue( $exported['admin_bar_items']['wp-logo']['hidden'] );
     }
+
+    /**
+     * 未知导入键必须被丢弃，避免污染菜单定制选项。
+     *
+     * @return void
+     */
+    public function test_import_ignores_unknown_keys(): void {
+        $render = new Menu_Customizer_Render( new Menu_Customizer_Options() );
+        $result = $render->import_settings(
+            array(
+                'menu_items'  => array( 'index.php' => array( 'hidden' => true ) ),
+                'unknown_key' => array( 'polluted' => true ),
+                'enabled'     => true,
+            )
+        );
+
+        $this->assertTrue( $result );
+        $saved = $GLOBALS['admin_kit_test_options']['admin_kit_menu_customizer_settings'];
+        $this->assertArrayNotHasKey( 'unknown_key', $saved );
+        $this->assertFalse( $saved['enabled'] );
+        $this->assertTrue( $saved['menu_items']['index.php']['hidden'] );
+    }
 }

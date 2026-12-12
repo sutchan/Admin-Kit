@@ -2,7 +2,7 @@
 
 > A WordPress admin cleanup, menu management, performance, security hardening, and site diagnostics plugin — less admin clutter, more control.
 
-**Version 3.1.0**
+**Version 3.1.1**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -74,7 +74,7 @@ Three design rules:
 |------|-------|
 | Plugin name | Admin Kit (same display name in Chinese) |
 | Plugin slug | `admin-kit` |
-| Current version | 3.1.0 |
+| Current version | 3.1.1 |
 | License | GPL-2.0-or-later |
 | Minimum environment | WordPress 5.0+, PHP 7.4+, MySQL 5.6+ (as required by WordPress 5.0) |
 | Verified environment | WordPress 7.2 (local integration test); PHP 7.4–8.3 (CI matrix) |
@@ -363,7 +363,7 @@ Admin Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 
 - Product: Admin Kit; Chinese display name Admin Kit; slug `admin-kit`.
 - License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit .
-- As of this page, version 3.1.0, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
+- As of this page, version 3.1.1, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
 - Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
 - Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `admin_kit_*` options.
 - Default state: the dashboard overview widget and Diagnostics panel are available; admin cleanup, emoji/oEmbed/Heartbeat removal, built-in cache, version hiding, XML-RPC disable, REST restriction, access control, login CAPTCHA, login lockout, and two-factor are off.

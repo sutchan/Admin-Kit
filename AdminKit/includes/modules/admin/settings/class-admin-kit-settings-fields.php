@@ -5,7 +5,7 @@
  * 按 `Settings_Field_Definitions` 的声明，把字段注册到对应 Tab 的 settings page。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.1.0
+ * @version 3.1.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -109,7 +109,12 @@ class Settings_Fields {
         // 嵌套值优先；未保存时回退到独立 option 键，兼容旧版单独存储的设置。
         // array_key_exists 保证 0/false 正确回显。
         $args['value'] = null !== $nested ? $nested : \get_option( $id, $default );
-        $args['name']  = 'admin_kit_settings[' . $group . '][' . $id . ']';
+        // 历史/导入数据可能是数组或对象，渲染前统一收敛为标量，避免 esc_attr() 触发类型告警。
+        if ( ! is_scalar( $args['value'] ) ) {
+            $args['value'] = '';
+        }
+
+        $args['name'] = 'admin_kit_settings[' . $group . '][' . $id . ']';
         $this->renderers->{$callback}( $args );
     }
 }

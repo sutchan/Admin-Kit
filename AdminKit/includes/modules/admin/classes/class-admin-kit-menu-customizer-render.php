@@ -5,7 +5,7 @@
  * 承载 admin bar 定制与结构导出/导入逻辑，从 Menu_Customizer 主类抽取。
  *
  * @package AdminKit
- * @version  3.1.0
+ * @version  3.1.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -149,14 +149,22 @@ class Menu_Customizer_Render {
      */
     public function import_settings( array $import_data ): bool {
         // Validate import data
-        if ( empty( $import_data ) || ! is_array( $import_data ) ) {
+        if ( empty( $import_data ) ) {
+            return false;
+        }
+
+        // 只接受导出格式中的已知键，避免导入任意设置键污染选项。
+        $allowed_keys    = array( 'menu_items', 'submenu_items', 'submenu_order', 'admin_bar_items', 'menu_order', 'menu_groups' );
+        $filtered_import = array_intersect_key( $import_data, array_flip( $allowed_keys ) );
+
+        if ( empty( $filtered_import ) ) {
             return false;
         }
 
         $current_settings = $this->options->get_settings();
 
         // Merge imported settings
-        $merged_settings = array_merge( $current_settings, $import_data );
+        $merged_settings = array_merge( $current_settings, $filtered_import );
 
         // Save settings
         return $this->options->save_settings( $merged_settings );

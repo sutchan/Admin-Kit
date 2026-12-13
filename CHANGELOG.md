@@ -3,6 +3,12 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [Unreleased]
+
+### 文档与元数据（Docs & Metadata）
+
+- docs(wporg): 按用户确认将 `readme.txt` 的 `Contributors` 由 `sutchan` 改为 `xepin`（WordPress.org 显示名 **Sut**）；`https://profiles.wordpress.org/xepin/` 实测 200，官方 Readme Validator 复跑 **0 error / 0 warning / 2 notes**。同步 `docs/tasks.md` 与 `docs/插件提交规范.md`，解除 WPORG-001 账号阻塞；纯元数据变更不提升插件版本。
+
 ## [3.1.1] - 2026-12-13
 
 ### 修复（Fixes）

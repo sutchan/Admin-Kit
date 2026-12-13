@@ -84,7 +84,7 @@
 | AUI-009 | 功能 | 管理工具栏可视化定制：前台/后台节点、排序、隐藏、改名、自定义链接、最多 4 级 | P2 | 待办 | Tanox | 2027-01-31 |
 | AUI-010 | 功能 | 侧边菜单高级交互：跨父级拖拽、分隔线、自定义 URL、清空菜单、角色权限提示 | P3 | 待办 | Tanox | 2027-02-15 |
 | AUI-011 | 文档 | 同步中文语言包/POT、README、CHANGELOG 与本任务清单 | P1 | 已完成 | Tanox | 2026-12-13 |
-| AUI-012 | 验证 | 真机验证角色作用域、后台/前台/登录页效果，回归 PHPUnit/PHPCS/Plugin Check | P1 | 已完成（PHPUnit 166/844、PHPCS 179 文件 0/0、真机 WordPress 7.2 通过、干净包 Plugin Check 0 error/0 warning；待 CI） | Tanox | 2026-12-13 |
+| AUI-012 | 验证 | 真机验证角色作用域、后台/前台/登录页效果，回归 PHPUnit/PHPCS/Plugin Check | P1 | 已完成（PHPUnit 166/844、PHPCS 179 文件 0/0、真机 WordPress 7.2 通过、干净包 Plugin Check 0 error/0 warning；CI [49124032622](https://github.com/sutchan/Admin-Kit/actions/runs/49124032622) 11/11 job 全绿，含覆盖率 ≥70% 门禁） | Tanox | 2026-12-13 |
 
 > 完成口径：AUI-002 ~ AUI-007 需代码、测试、语言包与真机验证同时满足；AUI-008 起为结构化功能，须先落 option 清洗与 UI，再补测试。
 

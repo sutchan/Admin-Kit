@@ -26,7 +26,7 @@
 ### 验证（Verification）
 
 - test(admin-ui): 真机 WordPress 7.2 + SQLite 实测：设置页 **9 个 tabpanel / 48 字段**、`ui` 分组 15 个设置键；角色作用域 `editor` 对管理员不生效、对 editor 生效；后台页脚/标题/屏幕选项/固定链接过滤与登录 CSS 入队通过；`feed_links` / `feed_links_extra` / `wlwmanifest_link` / `rsd_link` 在 `wp_head` 前后确认移除；设置校验拒绝 `javascript:` CSS URL 并清洗 footer HTML。
-- test: 干净发布包 Plugin Check **0 error / 0 warning**；PHPUnit **166 tests / 844 assertions**、PHPCS **179 文件 0 error / 0 warning**、版本一致性通过。
+- test: 干净发布包 Plugin Check **0 error / 0 warning**；PHPUnit **166 tests / 844 assertions**、PHPCS **179 文件 0 error / 0 warning**、版本一致性通过；远端 CI [49124032622](https://github.com/sutchan/Admin-Kit/actions/runs/49124032622) **11/11 job 全绿**，含 PHP 7.4–8.3 单测、PHPCS、Plugin Check、版本一致性与覆盖率 ≥70% 门禁。
 
 ### 文档与元数据（Docs & Metadata）
 

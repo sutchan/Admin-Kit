@@ -50,8 +50,8 @@ trait ResourcesOptimizationTasks {
             // Disable WordPress embed
             if ( isset( $settings['resources']['disable_embed'] ) && $settings['resources']['disable_embed'] ) {
                 if ( function_exists( 'remove_action' ) ) {
-                    \remove_action( 'wp_head', 'wp_oembed_add_host_js' );
-                    \remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+                    $this->remove_head_action( 'wp_oembed_add_host_js' );
+                    $this->remove_head_action( 'wp_oembed_add_discovery_links' );
                 }
             }
 
@@ -104,6 +104,40 @@ trait ResourcesOptimizationTasks {
             if ( function_exists( 'wp_dequeue_script' ) ) {
                 \wp_dequeue_script( 'heartbeat' );
             }
+        }
+    }
+
+    /**
+     * 按核心实际注册优先级移除 wp_head 回调
+     *
+     * WordPress 各版本给 oEmbed 回调注册的优先级不同（如 7.x 的
+     * `wp_oembed_add_discovery_links` 为 4，旧版为 10），默认优先级
+     * `remove_action()` 会静默失败，因此先探测真实优先级再移除。
+     *
+     * @param string $callback 回调名.
+     * @return void
+     */
+    private function remove_head_action( string $callback ): void {
+        if ( ! function_exists( 'has_action' ) || ! function_exists( 'remove_action' ) ) {
+            return;
+        }
+
+        $removed = array();
+
+        // 同一回调可能在同一钩子上注册多次（不同优先级），逐个移除。
+        while ( true ) {
+            $priority = \has_action( 'wp_head', $callback );
+            if ( false === $priority ) {
+                break;
+            }
+
+            $priority = (int) $priority;
+            if ( isset( $removed[ $priority ] ) ) {
+                break;
+            }
+
+            $removed[ $priority ] = true;
+            \remove_action( 'wp_head', $callback, $priority );
         }
     }
 

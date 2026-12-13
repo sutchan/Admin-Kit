@@ -5,10 +5,20 @@
 
 ## [Unreleased]
 
+### 修复（Fixes）
+
+- fix(resources): WordPress 7.x 将 `wp_oembed_add_discovery_links` 同时注册在 `wp_head` 优先级 4 与 10，原 `remove_action()` 只移除默认优先级 10，前台仍输出 oEmbed discovery 链接；改为循环探测 `has_action()` 并逐个优先级移除，host JS 与 discovery 链接均不再输出。
+- fix(menu): 后台菜单定制保存的顺序会被 `wp-admin/includes/menu.php` 的 `sort_menu()` 依据全局 `$menu_order` 覆盖；新增 `custom_menu_order` / `menu_order` 过滤器合并已保存顺序（已保存项优先，其余保持核心默认），排序与隐藏现在在真实后台生效。
+
 ### 测试与 CI（Tests & CI）
 
-- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充，PHPUnit **130 → 157 tests**、**496 → 714 assertions**；行覆盖率 **32.55% → 72.81%**（3015/4141 statements）。
+- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充，PHPUnit **130 → 160 tests**、**496 → 720 assertions**；行覆盖率 **32.55% → 73.03%**（3046/4171 statements）。
+- test(regression): 新增 oEmbed 非默认优先级移除、菜单核心排序过滤器两组回归测试。
 - ci(coverage): 覆盖率 job 移除 `continue-on-error`，阈值步骤改为 `exit $s` 并输出 `::error::`，门禁恢复为阻断（70%）。
+
+### 验证（Verification）
+
+- test: 真机 WordPress **7.2** + SQLite 全功能回归通过：设置页 8 个 tabpanel / 33 字段、菜单排序与隐藏/重置、登录验证码与失败限流、2FA 登录、安全头、REST 与 XML-RPC 拦截、诊断规则、角色管理、i18n、文件日志、前后台页面均无 PHP 错误；PHPUnit **160 tests / 720 assertions**、覆盖率 **73.03%**、PHPCS **174 文件 0 error / 0 warning**。
 
 ### 文档与元数据（Docs & Metadata）
 

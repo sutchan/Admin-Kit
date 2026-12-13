@@ -607,5 +607,26 @@
 
 ---
 
+## 二十四、全功能真机回归与两处真实缺陷修复（VERIFY-011，已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-13 +08:00 |
+| 版本 | 3.1.1（缺陷修复，记录于 `[Unreleased]`，不提升版本） |
+| 环境 | 本地 WordPress **7.2** + SQLite drop-in，PHP 8.3.37（GD / pdo_sqlite），站点 `http://127.0.0.1:8080`，管理员 `admin` |
+| 设置页 | HTTP 200；`role="tabpanel"` **8 个**；`name="admin_kit_settings[` **33 个**字段；无 Fatal / Warning / Notice / Deprecated / Parse error；插件列表存在设置链接 |
+| 菜单管理 | `admin_kit_save_menu_customizer` 按真实表单数组提交后立即访问仪表盘：`menu-media` 位置 **48386 < 49016** `menu-dashboard`，`menu-comments` 隐藏；重置后顺序与评论菜单恢复。菜单管理排序/显示隐藏/重置端到端有效 |
+| 清理与性能 | 仪表盘移除 activity / quick press / site health / PHP nag / right now；前台无 emoji 脚本、无 wp-version generator、无 RSD / wlw / shortlink / oEmbed；`remove_admin_toolbar=1` 前后台均无 admin bar；缓存 set/get/delete（file / redis / memcached 回退）通过 |
+| 权限 | Subscriber 登录后访问 `/wp-admin/index.php` 被 302 重定向到前台，未进入后台；恢复设置并删除测试用户 |
+| 安全 | 前台 `X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`，后台/登录页额外 `X-Frame-Options: SAMEORIGIN`；匿名 REST 403；XML-RPC `demo.sayHello` 403 |
+| 登录 | 验证码启用后登录页有验证码图片与字段，缺失验证码返回「验证码错误，请重试。」；连续 5 次失败后第 6 次返回「登录尝试次数过多，请稍后再试。」；2FA 开启后密码登录需动态码，正确 TOTP POST 后 302 进入仪表盘 |
+| 其它模块 | 诊断规则（关闭 REST 限制可检出 `rest_api_open`，恢复后消失）；角色创建/更新/复制/删除；TOTP 6 位码校验；i18n `zh_CN`；File_Logger 写入 uploads；前台首页/搜索/post/page/分类 200、不存在页面 404 |
+| 修复 1 | `ResourcesOptimizationTasks::remove_head_action()`：循环探测 `has_action()` 的真实优先级并逐个 `remove_action()`；解决 WP 7.x 在优先级 4 与 10 重复注册 `wp_oembed_add_discovery_links`、默认 priority 10 移除无效的问题 |
+| 修复 2 | `MenuCustomizerTreeOrderTasks::register_core_menu_order()` / `filter_core_menu_order()`：注册 `custom_menu_order` 与 `menu_order` 过滤器，解决 `wp-admin/includes/menu.php` 的 `sort_menu()` 覆盖已保存顺序的问题 |
+| 验证 | PHPUnit **160 tests / 720 assertions** 全绿；覆盖率 **73.03%**（3046/4171 statements）；PHPCS **174 文件 0 error / 0 warning**；修改文件 PHP lint 通过 |
+| 文档 | `CHANGELOG.md` `[Unreleased]` 记录两处修复与真机验证；`docs/tasks.md` 更新基线数字并归档本项 |
+
+---
+
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
 

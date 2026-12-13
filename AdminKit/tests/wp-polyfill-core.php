@@ -50,6 +50,34 @@ if ( ! isset( $GLOBALS['admin_kit_test_actions'] ) ) {
 if ( ! isset( $GLOBALS['admin_kit_test_filters'] ) ) {
     $GLOBALS['admin_kit_test_filters'] = array();
 }
+if ( ! isset( $GLOBALS['admin_kit_test_action_priorities'] ) ) {
+    $GLOBALS['admin_kit_test_action_priorities'] = array();
+}
+if ( ! isset( $GLOBALS['admin_kit_test_removed_actions'] ) ) {
+    $GLOBALS['admin_kit_test_removed_actions'] = array();
+}
+if ( ! function_exists( 'has_action' ) ) {
+    /**
+     * 查询动作回调优先级（测试桩）。
+     *
+     * @param mixed $tag 参数说明.
+     * @param mixed $cb 参数说明.
+     * @return int|false
+     */
+    function has_action( $tag, $cb = false ) {
+        if ( isset( $GLOBALS['admin_kit_test_action_priorities'][ $tag ][ $cb ] ) ) {
+            $priority = $GLOBALS['admin_kit_test_action_priorities'][ $tag ][ $cb ];
+
+            if ( is_array( $priority ) ) {
+                return empty( $priority ) ? false : (int) reset( $priority );
+            }
+
+            return (int) $priority;
+        }
+
+        return false;
+    }
+}
 if ( ! function_exists( 'remove_action' ) ) {
     /**
      * 执行 remove_action。
@@ -60,6 +88,18 @@ if ( ! function_exists( 'remove_action' ) ) {
      * @return mixed
      */
     function remove_action( $tag, $cb = null, $priority = 10 ) {
+        if ( isset( $GLOBALS['admin_kit_test_action_priorities'][ $tag ][ $cb ] )
+            && is_array( $GLOBALS['admin_kit_test_action_priorities'][ $tag ][ $cb ] ) ) {
+            $index = array_search( (int) $priority, $GLOBALS['admin_kit_test_action_priorities'][ $tag ][ $cb ], true );
+            if ( false !== $index ) {
+                unset( $GLOBALS['admin_kit_test_action_priorities'][ $tag ][ $cb ][ $index ] );
+            }
+        }
+
+        if ( isset( $GLOBALS['admin_kit_test_removed_actions'] ) ) {
+            $GLOBALS['admin_kit_test_removed_actions'][] = array( $tag, $cb, $priority );
+        }
+
         return true;
     }
 }

@@ -50,6 +50,13 @@ class Menu_Customizer_Tree {
     private $options;
 
     /**
+     * 已保存的顶级菜单顺序（供 WordPress 核心 `menu_order` 过滤器使用）
+     *
+     * @var array
+     */
+    private $saved_menu_order = array();
+
+    /**
      * 说明。
      *
      * @param Menu_Customizer_Options|null $options 设置操作处理器.

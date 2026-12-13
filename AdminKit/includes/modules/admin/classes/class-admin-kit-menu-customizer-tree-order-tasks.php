@@ -24,6 +24,59 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait MenuCustomizerTreeOrderTasks {
 
     /**
+     * 让 WordPress 核心按已保存顺序排序真实后台菜单
+     *
+     * `wp-admin/includes/menu.php` 在 `admin_menu` 之后会依据
+     * `custom_menu_order` / `menu_order` 过滤器重新 `usort`，
+     * 仅对 `$menu` 数组排序会被核心覆盖，因此必须同时接管过滤器。
+     *
+     * @param array $menu_order 已保存的菜单顺序.
+     * @return void
+     */
+    private function register_core_menu_order( array $menu_order ): void {
+        if ( ! function_exists( '\add_filter' ) ) {
+            return;
+        }
+
+        $normalized = array();
+        foreach ( array_values( $menu_order ) as $slug ) {
+            if ( is_scalar( $slug ) && '' !== (string) $slug ) {
+                $normalized[] = (string) $slug;
+            }
+        }
+
+        if ( empty( $normalized ) ) {
+            return;
+        }
+
+        $this->saved_menu_order = $normalized;
+
+        \add_filter( 'custom_menu_order', '__return_true' );
+        \add_filter( 'menu_order', array( $this, 'filter_core_menu_order' ) );
+    }
+
+    /**
+     * 将已保存顺序合并进核心菜单顺序
+     *
+     * 已保存项优先，未列出的菜单保持核心默认相对顺序排在后面。
+     *
+     * @param array $menu_order 核心传入的菜单顺序.
+     * @return array
+     */
+    public function filter_core_menu_order( $menu_order ): array {
+        $current = is_array( $menu_order ) ? $menu_order : array();
+        $merged  = $this->saved_menu_order;
+
+        foreach ( $current as $slug ) {
+            if ( is_scalar( $slug ) && ! in_array( (string) $slug, $merged, true ) ) {
+                $merged[] = (string) $slug;
+            }
+        }
+
+        return array_values( array_unique( $merged ) );
+    }
+
+    /**
      * Apply menu order to admin menu
      *
      * @param array $menu 参数说明.

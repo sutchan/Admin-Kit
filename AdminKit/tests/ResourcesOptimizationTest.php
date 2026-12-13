@@ -38,6 +38,8 @@ class ResourcesOptimizationTest extends TestCase {
         $GLOBALS['admin_kit_test_deregistered_scripts'] = array();
         $GLOBALS['admin_kit_test_dequeued_scripts']     = array();
         $GLOBALS['admin_kit_test_removed_meta_boxes']   = array();
+        $GLOBALS['admin_kit_test_action_priorities']    = array();
+        $GLOBALS['admin_kit_test_removed_actions']      = array();
 
         admin_kit_flush_settings_cache();
     }
@@ -88,6 +90,51 @@ class ResourcesOptimizationTest extends TestCase {
         Resources::getInstance()->optimize_frontend_resources();
 
         $this->assertContains( 'heartbeat', $GLOBALS['admin_kit_test_deregistered_scripts'] );
+    }
+
+    /**
+     * OEmbed 回调使用非默认优先级注册时仍必须被移除（WP 7.x 回归）。
+     *
+     * @return void
+     */
+    public function test_embed_actions_removed_at_registered_priority(): void {
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
+            'resources' => array( 'disable_embed' => 1 ),
+        );
+        $GLOBALS['admin_kit_test_action_priorities']             = array(
+            'wp_head' => array(
+                'wp_oembed_add_discovery_links' => array( 4, 10 ),
+                'wp_oembed_add_host_js'         => 10,
+            ),
+        );
+        admin_kit_flush_settings_cache();
+
+        Resources::getInstance()->optimize_frontend_resources();
+
+        $removed = array();
+        foreach ( $GLOBALS['admin_kit_test_removed_actions'] as $action ) {
+            $removed[ $action[1] ][] = $action[2];
+        }
+
+        $this->assertSame( array( 4, 10 ), $removed['wp_oembed_add_discovery_links'] );
+        $this->assertSame( array( 10 ), $removed['wp_oembed_add_host_js'] );
+    }
+
+    /**
+     * 未注册的 oEmbed 回调不应触发移除动作。
+     *
+     * @return void
+     */
+    public function test_embed_actions_skipped_when_not_registered(): void {
+        $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array(
+            'resources' => array( 'disable_embed' => 1 ),
+        );
+        $GLOBALS['admin_kit_test_action_priorities']             = array();
+        admin_kit_flush_settings_cache();
+
+        Resources::getInstance()->optimize_frontend_resources();
+
+        $this->assertSame( array(), $GLOBALS['admin_kit_test_removed_actions'] );
     }
 
     /**

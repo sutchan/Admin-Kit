@@ -8,16 +8,16 @@
 
 ## 一、当前状态概览
 
-| 维度 | 状态（2026-12-13 00:10 +08:00） |
+| 维度 | 状态（2026-12-13 全功能真机回归后） |
 |------|--------------------------------------|
 | 版本 | **3.1.1**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过，174 个声明已同步） |
 | 架构 | `AdminKit\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/admin-kit-default-settings.php` 单一来源 |
-| 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **164 文件 0 error / 0 warning**，覆盖率 **32.55%**（1348/4141 statements）低于 70%、仍为非阻断基线 |
+| 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **174 文件 0 error / 0 warning**，覆盖率 **73.03%**（3046/4171 statements），CI 覆盖率门禁为阻断 |
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 已完成并归档 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |
-| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020；当前保留 **6 项**未完成项（含 WPORG-001） |
-| CI / 本地门禁 | 3.1.1 实测：PHPUnit **130 tests / 496 assertions**、PHPCS **164 文件 0 error / 0 warning**、PHP lint **165 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **221 条**一致且 100% 已翻译；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板 / 设置保存与恢复 / cron）与 2FA 恢复码真机链路通过；GitHub Actions run `48997420804` **11 个 job 全绿**，Release run `48997589150` 成功并生成 `v3.1.1` |
-| 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境，覆盖率距 70% 仍差约 1550 statements；WordPress.org 账号 `xepin`（显示名 Sut）已确认可访问，WPORG-001 剩余素材准备与首次提交审核；相关项不作虚假完成标记 |
+| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；当前保留 **4 项**未完成项（含 WPORG-001） |
+| CI / 本地门禁 | 3.1.1 实测：PHPUnit **160 tests / 720 assertions**、PHPCS **174 文件 0 error / 0 warning**、PHP lint **179 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **221 条**一致且 100% 已翻译；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress **7.2** + SQLite 全功能回归通过（8 个 tabpanel / 33 字段 / 菜单排序与隐藏 / 登录验证码与限流 / 2FA / 安全头 / REST / XML-RPC / 诊断 / 角色 / i18n）；GitHub Actions 上一轮 run `48997420804` **11 个 job 全绿**，Release run `48997589150` 成功并生成 `v3.1.1` |
+| 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；WordPress.org 账号 `xepin`（显示名 Sut）已确认可访问，WPORG-001 剩余素材准备与首次提交审核；相关项不作虚假完成标记 |
 
 ---
 
@@ -34,17 +34,17 @@
 
 > 详细背景、实施方案、量化预期与优先级分析见 [`优化建议.md`](优化建议.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
 
-### 2.1 当前口径说明（2026-12-13 覆盖率达标后复核）
+### 2.1 当前口径说明（2026-12-13 全功能真机回归后复核）
 
-- **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.1.1` 段与本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
-- **3.1.1 验证基线**（覆盖率补测后实测）：PHPUnit **157 tests / 714 assertions**、PHPCS **174 文件 0 error / 0 warning**、PHP lint **179 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress 7.1.5 冒烟通过（设置页 200 / 7 Tab / 8 面板 / 33 字段 / 设置保存与恢复 / cron），2FA 恢复码真机链路（生成 8 个、一次性消费、计数递减、reset 清理）通过；覆盖率 **72.81%**（3015/4141 statements），CI 覆盖率门禁已恢复为**阻断**。
-- **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；REFACTOR-020 见 `tasks-done.md §二十二`；VERIFY-005 / TASK-DOC-012A 见 `tasks-done.md §二十三`；WPORG-001 账号已确认为 `xepin`（显示名 Sut），剩余素材准备与首次提交审核。
+- **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `[Unreleased]` 与 `3.1.1` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
+- **3.1.1 验证基线**（全功能回归后实测）：PHPUnit **160 tests / 720 assertions**、PHPCS **174 文件 0 error / 0 warning**、PHP lint **179 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress **7.2** + SQLite 全功能回归通过（8 个 tabpanel / 33 字段 / 菜单排序与隐藏 / 登录验证码与限流 / 2FA / 安全头 / REST / XML-RPC / 诊断 / 角色 / i18n / 前后台页面）；覆盖率 **73.03%**（3046/4171 statements），CI 覆盖率门禁为**阻断**。
+- **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；REFACTOR-020 见 `tasks-done.md §二十二`；VERIFY-005 / TASK-DOC-012A 见 `tasks-done.md §二十三`；VERIFY-011 见 `tasks-done.md §二十四`；WPORG-001 账号已确认为 `xepin`（显示名 Sut），剩余素材准备与首次提交审核。
 - **未完成项**：共 **4 项**（WPORG-001、VERIFY-006、VERIFY-008、B-T015）；外部审核/环境约束继续保持未完成，不作虚假完成标记。
-- **环境边界**：本机已具备 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率已越过 70% 阈值，后续新增代码须同步补测以维持门禁。
+- **环境边界**：本机已具备 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率已越过 70% 阈值，后续新增代码须同步补测以维持门禁。
 
 ---
 
-## 三、优先级建议（3.1.1 基线，更新于 2026-12-13 覆盖率达标后）
+## 三、优先级建议（3.1.1 基线，更新于 2026-12-13 全功能真机回归后）
 
 | 优先级 | 范围 | 说明 |
 |--------|------|------|
@@ -56,12 +56,12 @@
 
 ---
 
-## 四、统计摘要（2026-12-13 覆盖率达标后）
+## 四、统计摘要（2026-12-13 全功能真机回归后）
 
 - 当前未完成 **4 项**（P0×0 / P1×1 / P2×3）：WPORG-001、VERIFY-006、VERIFY-008、B-T015。
-- 3.1.1 验证基线（覆盖率补测后实测）：PHPUnit **157 tests / 714 assertions**、PHPCS **174 文件 0 error / 0 warning**、PHP lint **179 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；覆盖率 **72.81%**（3015/4141 statements）且 CI 已阻断；真机 WordPress 冒烟通过（设置页 200 / 7 Tab / 8 面板 / 33 字段 / 设置保存与恢复 / cron），2FA 恢复码真机链路通过；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**。
+- 3.1.1 验证基线（全功能回归后实测）：PHPUnit **160 tests / 720 assertions**、PHPCS **174 文件 0 error / 0 warning**、PHP lint **179 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 **221 条**三方一致且 100% 已翻译；覆盖率 **73.03%**（3046/4171 statements）且 CI 已阻断；真机 WordPress **7.2** 全功能回归通过（8 个 tabpanel / 33 字段 / 菜单排序与隐藏 / 登录验证码与限流 / 2FA / 安全头 / REST / XML-RPC / 诊断 / 角色 / i18n）；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**。
 - 未达标项：多站点与大表压测项仍未完成；WordPress.org 账号已确认为 `xepin`（显示名 Sut），不再构成提交阻塞。
-- 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.1.5 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境。
+- 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境。
 - `>200` 行源文件：**0 个**（统计口径为非测试源码；测试文件按用例聚合，单文件可超过 200 行）；REFACTOR-020 已完成归档，拆分后公开 API 保持不变。
 - 英文镜像：**8 份已交付**，全部登记于 `docs/README.md`。
 

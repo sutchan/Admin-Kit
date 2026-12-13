@@ -91,6 +91,36 @@ class MenuCustomizerTreeTest extends TestCase {
     }
 
     /**
+     * 已保存顺序必须接管 WordPress 核心排序过滤器（否则后台菜单会被核心覆盖）。
+     *
+     * @return void
+     */
+    public function test_customize_registers_core_menu_order_filters(): void {
+        $options = new Menu_Customizer_Options();
+        $options->save_settings(
+            array(
+                'menu_order' => array( 'upload.php', 'index.php' ),
+            )
+        );
+
+        $GLOBALS['menu'] = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
+            array( 'Dashboard', 'read', 'index.php', '', 'menu-top', 2 ),
+            array( 'Media', 'upload_files', 'upload.php', '', 'menu-top', 10 ),
+            array( 'Posts', 'edit_posts', 'edit.php', '', 'menu-top', 5 ),
+        );
+
+        $tree = new Menu_Customizer_Tree( $options );
+        $tree->customize_admin_menu();
+
+        $this->assertArrayHasKey( 'custom_menu_order', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertArrayHasKey( 'menu_order', $GLOBALS['admin_kit_test_filters'] );
+        $this->assertSame(
+            array( 'upload.php', 'index.php', 'edit.php' ),
+            $tree->filter_core_menu_order( array( 'edit.php' ) )
+        );
+    }
+
+    /**
      * 执行 test_menu_order_keeps_separator_with_previous_item。
      *
      * @return void

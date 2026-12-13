@@ -143,6 +143,7 @@ trait MenuCustomizerTreeCustomizeTasks {
         // Apply menu order
         if ( isset( $settings['menu_order'] ) && ! empty( $settings['menu_order'] ) ) {
             $this->apply_menu_order( $menu, $settings['menu_order'] );
+            $this->register_core_menu_order( $settings['menu_order'] );
         }
 
         // Apply menu groups

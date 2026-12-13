@@ -602,7 +602,7 @@
 | 新增测试 | `CoverageSettingsTest`、`CoverageUserRolesTest`、`CoverageTwoFactorTest`、`CoverageAdminModulesTest`、`CoverageCacheTest`、`CoverageHelpersTest`、`CoverageErrorLoggerTest`；测试总数 **130 → 157**，断言 **496 → 714** |
 | 测试填充 | 新增 `bootstrap-polyfill-coverage*.php` 三件（设置页渲染、URL/文件系统、角色/计划任务/仪表盘小部件、`WP_Admin_Bar`），并让既有 polyfill 的 nonce / 权限 / 入队资源读取全局夹具 |
 | 门禁 | `.github/workflows/ci.yml` 覆盖率 job 移除 `continue-on-error`，阈值步骤改为 `exit $s` 并输出 `::error::` |
-| 验证 | 本地 Xdebug 实测 157 tests / 714 assertions 全绿；PHPCS 174 文件 0 error / 0 warning；PHP lint 179 文件 0 失败 |
+| 验证 | 本地 Xdebug 实测 157 tests / 714 assertions 全绿；PHPCS 174 文件 0 error / 0 warning；PHP lint 179 文件 0 失败；CI run `49057319812` 11 job 全绿（含阻断后的 Coverage Gate） |
 | 文档 | `docs/tasks.md` 移除 VERIFY-005 / TASK-DOC-012A 并更新基线数字，本段归档 |
 
 ---

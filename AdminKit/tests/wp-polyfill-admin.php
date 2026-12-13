@@ -23,7 +23,8 @@ if ( ! function_exists( 'wp_enqueue_style' ) ) {
      * @return mixed
      */
     function wp_enqueue_style( $handle, $src = '', $deps = array(), $ver = false, $media = 'all' ) {
-        return;
+        $GLOBALS['admin_kit_test_styles'][ $handle ] = $src;
+        return $handle;
     }
 }
 
@@ -39,7 +40,8 @@ if ( ! function_exists( 'wp_enqueue_script' ) ) {
      * @return mixed
      */
     function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
-        return;
+        $GLOBALS['admin_kit_test_scripts'][ $handle ] = $src;
+        return $handle;
     }
 }
 

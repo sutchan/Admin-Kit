@@ -45,6 +45,9 @@ if ( ! function_exists( 'wp_get_current_user' ) ) {
      * @return mixed
      */
     function wp_get_current_user() {
+        if ( isset( $GLOBALS['admin_kit_test_current_user'] ) ) {
+            return $GLOBALS['admin_kit_test_current_user'];
+        }
         $user               = new \stdClass();
         $user->ID           = 0;
         $user->roles        = array( 'administrator' );
@@ -105,7 +108,7 @@ if ( ! function_exists( 'get_user_by' ) ) {
      * @return mixed
      */
     function get_user_by( $field, $value ) {
-        return false;
+        return isset( $GLOBALS['admin_kit_test_user_by'] ) ? $GLOBALS['admin_kit_test_user_by'] : false;
     }
 }
 if ( ! function_exists( 'user_can' ) ) {
@@ -117,7 +120,7 @@ if ( ! function_exists( 'user_can' ) ) {
      * @return mixed
      */
     function user_can( $user, $capability ) {
-        return true;
+        return ! isset( $GLOBALS['admin_kit_test_user_can'] ) || ! empty( $GLOBALS['admin_kit_test_user_can'] );
     }
 }
 if ( ! function_exists( 'wp_redirect' ) ) {

@@ -93,7 +93,7 @@ if ( ! function_exists( 'sanitize_key' ) ) {
      * @return mixed
      */
     function sanitize_key( $key ) {
-        return is_string( $key ) ? strtolower( preg_replace( '/[^a-z0-9_\-]/', '', $key ) ) : $key;
+        return is_string( $key ) ? preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $key ) ) : $key;
     }
 }
 
@@ -106,7 +106,7 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
      * @return mixed
      */
     function wp_verify_nonce( $nonce, $action = '' ) {
-        return false;
+        return ! empty( $GLOBALS['admin_kit_test_nonce_valid'] );
     }
 }
 
@@ -118,6 +118,9 @@ if ( ! function_exists( 'current_user_can' ) ) {
      * @return mixed
      */
     function current_user_can( $capability ) {
+        if ( isset( $GLOBALS['admin_kit_test_can'] ) ) {
+            return ! empty( $GLOBALS['admin_kit_test_can'] );
+        }
         return true;
     }
 }

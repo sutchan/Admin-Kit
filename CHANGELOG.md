@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 测试与 CI（Tests & CI）
+
+- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充，PHPUnit **130 → 157 tests**、**496 → 714 assertions**；行覆盖率 **32.55% → 72.81%**（3015/4141 statements）。
+- ci(coverage): 覆盖率 job 移除 `continue-on-error`，阈值步骤改为 `exit $s` 并输出 `::error::`，门禁恢复为阻断（70%）。
+
 ### 文档与元数据（Docs & Metadata）
 
 - docs(wporg): 按用户确认将 `readme.txt` 的 `Contributors` 由 `sutchan` 改为 `xepin`（WordPress.org 显示名 **Sut**）；`https://profiles.wordpress.org/xepin/` 实测 200，官方 Readme Validator 复跑 **0 error / 0 warning / 2 notes**。同步 `docs/tasks.md` 与 `docs/插件提交规范.md`，解除 WPORG-001 账号阻塞；纯元数据变更不提升插件版本。

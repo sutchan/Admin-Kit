@@ -614,7 +614,7 @@
 | 完成时间 | 2026-12-13 +08:00 |
 | 版本 | 3.1.1（缺陷修复，记录于 `[Unreleased]`，不提升版本） |
 | 环境 | 本地 WordPress **7.2** + SQLite drop-in，PHP 8.3.37（GD / pdo_sqlite），站点 `http://127.0.0.1:8080`，管理员 `admin` |
-| 设置页 | HTTP 200；`role="tabpanel"` **8 个**；`name="admin_kit_settings[` **33 个**字段；无 Fatal / Warning / Notice / Deprecated / Parse error；插件列表存在设置链接 |
+| 设置页 | HTTP 200；`role="tabpanel"` **8 个**；`name="admin_kit_settings[` **33 个**字段；真实提交 `options.php` 将 `log_level` 由 `debug` 改为 `error` 后其余设置保持不变，恢复后回到 `debug`；无 Fatal / Warning / Notice / Deprecated / Parse error；插件列表存在设置链接 |
 | 菜单管理 | `admin_kit_save_menu_customizer` 按真实表单数组提交后立即访问仪表盘：`menu-media` 位置 **48386 < 49016** `menu-dashboard`，`menu-comments` 隐藏；重置后顺序与评论菜单恢复。菜单管理排序/显示隐藏/重置端到端有效 |
 | 清理与性能 | 仪表盘移除 activity / quick press / site health / PHP nag / right now；前台无 emoji 脚本、无 wp-version generator、无 RSD / wlw / shortlink / oEmbed；`remove_admin_toolbar=1` 前后台均无 admin bar；缓存 set/get/delete（file / redis / memcached 回退）通过 |
 | 权限 | Subscriber 登录后访问 `/wp-admin/index.php` 被 302 重定向到前台，未进入后台；恢复设置并删除测试用户 |

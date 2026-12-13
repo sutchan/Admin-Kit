@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 已完成并归档 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页八 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；当前保留 **4 项**未完成项（含 WPORG-001） |
-| CI / 本地门禁 | 3.1.1 实测：PHPUnit **160 tests / 720 assertions**、PHPCS **174 文件 0 error / 0 warning**、PHP lint **179 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **221 条**一致且 100% 已翻译；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress **7.2** + SQLite 全功能回归通过（8 个 tabpanel / 33 字段 / 菜单排序与隐藏 / 登录验证码与限流 / 2FA / 安全头 / REST / XML-RPC / 诊断 / 角色 / i18n）；GitHub Actions run `49080014411` **11 个 job 全绿**，早前 Release run `48997589150` 成功并生成 `v3.1.1` |
+| CI / 本地门禁 | 3.1.1 实测：PHPUnit **160 tests / 720 assertions**、PHPCS **174 文件 0 error / 0 warning**、PHP lint **179 文件 0 失败**、JS 语法 **6 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **221 条**一致且 100% 已翻译；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真机 WordPress **7.2** + SQLite 全功能回归通过（设置页 8 个 tabpanel / 33 字段与保存恢复、菜单排序与隐藏、登录验证码与限流、2FA、安全头、REST / XML-RPC、诊断、角色、i18n）；GitHub Actions run `49080014411` **11 个 job 全绿**，早前 Release run `48997589150` 成功并生成 `v3.1.1` |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；WordPress.org 账号 `xepin`（显示名 Sut）已确认可访问，WPORG-001 剩余素材准备与首次提交审核；相关项不作虚假完成标记 |
 
 ---

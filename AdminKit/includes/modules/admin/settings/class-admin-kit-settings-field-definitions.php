@@ -32,7 +32,7 @@ class Settings_Field_Definitions {
      * 分组与默认 Tab 的映射
      *
      * Tab 取值与 `Settings::register_settings()` 注册的页面一致
-     * （general / cleanup / performance / access / security / login / diagnostics）；单字段可用 `tab` 覆盖。
+     * （general / cleanup / performance / access / security / login / diagnostics / ui）；单字段可用 `tab` 覆盖。
      *
      * @return array
      */
@@ -45,6 +45,7 @@ class Settings_Field_Definitions {
             'security'    => array( 'tab' => 'security' ),
             'login'       => array( 'tab' => 'login' ),
             'diagnostics' => array( 'tab' => 'diagnostics' ),
+            'ui'          => array( 'tab' => 'ui' ),
         );
     }
 

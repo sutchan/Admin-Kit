@@ -25,7 +25,7 @@
 
 | 键 | 结构 |
 |----|------|
-| `admin_kit_settings` | 主设置：`general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `user_roles`；七个设置 Tab 共 33 个字段，`menu` Tab 独立渲染 |
+| `admin_kit_settings` | 主设置：`general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `ui` / `user_roles`；八个设置 Tab 共 48 个字段，`menu` Tab 独立渲染 |
 | `admin_kit_menu_items` | 菜单管理器菜单项配置 |
 | `admin_kit_menu_customizer_settings` | 菜单定制配置（`menu_items` / `submenu_items` / `submenu_order` / `admin_bar_items` / `menu_order` / `menu_groups`），单一数据源 |
 | `admin_kit_cache_{key}` | 数据库缓存后端的缓存项（`clear( 'database' )` 按此前缀批量清理） |

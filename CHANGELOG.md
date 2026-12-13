@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 新增（Added）
+
+- feat(admin-ui): 新增第 9 个设置 Tab「界面定制」（`ui`），支持角色作用域（`role_scope`，空值=所有登录用户），并新增 15 个设置字段；后台可按开关隐藏更新通知、屏幕选项、帮助标签，自定义页脚文案与后台 CSS，移除后台标题中的 WordPress 后缀，控制前台 feed / WLW / RSD 链接、外观菜单新建/删除入口、文章固定链接按钮与登录页 CSS。
+- feat(admin-ui): 新增 `AdminUi` 模块（主类 + 后台/前台任务 trait），按角色作用域注册钩子；关闭时零副作用，前台 head 精简不受角色作用域限制。
+
 ### 修复（Fixes）
 
 - fix(resources): WordPress 7.x 将 `wp_oembed_add_discovery_links` 同时注册在 `wp_head` 优先级 4 与 10，原 `remove_action()` 只移除默认优先级 10，前台仍输出 oEmbed discovery 链接；改为循环探测 `has_action()` 并逐个优先级移除，host JS 与 discovery 链接均不再输出。
@@ -13,12 +18,15 @@
 ### 测试与 CI（Tests & CI）
 
 - test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充，PHPUnit **130 → 160 tests**、**496 → 720 assertions**；行覆盖率 **32.55% → 73.03%**（3046/4171 statements）。
+- test(admin-ui): 新增 `AdminUITest` 覆盖默认值合并、角色作用域解析、后台 CSS/页脚/标题/固定链接过滤、登录 CSS 入队与 head 链接移除；PHPUnit 更新为 **166 tests / 844 assertions**。
+- i18n(admin-ui): 重建 POT/PO/MO，语言包条目由 **221 → 254**，`zh_CN` 与 `en_US` 均 100% 已翻译、0 fuzzy、0 obsolete。
 - test(regression): 新增 oEmbed 非默认优先级移除、菜单核心排序过滤器两组回归测试。
 - ci(coverage): 覆盖率 job 移除 `continue-on-error`，阈值步骤改为 `exit $s` 并输出 `::error::`，门禁恢复为阻断（70%）。
 
 ### 验证（Verification）
 
-- test: 真机 WordPress **7.2** + SQLite 全功能回归通过：设置页 8 个 tabpanel / 33 字段且真实保存与恢复通过、菜单排序与隐藏/重置、登录验证码与失败限流、2FA 登录、安全头、REST 与 XML-RPC 拦截、诊断规则、角色管理、i18n、文件日志、前后台页面均无 PHP 错误；PHPUnit **160 tests / 720 assertions**、覆盖率 **73.03%**、PHPCS **174 文件 0 error / 0 warning**；CI run `49080014411` 11 个 job 全绿。
+- test(admin-ui): 真机 WordPress 7.2 + SQLite 实测：设置页 **9 个 tabpanel / 48 字段**、`ui` 分组 15 个设置键；角色作用域 `editor` 对管理员不生效、对 editor 生效；后台页脚/标题/屏幕选项/固定链接过滤与登录 CSS 入队通过；`feed_links` / `feed_links_extra` / `wlwmanifest_link` / `rsd_link` 在 `wp_head` 前后确认移除；设置校验拒绝 `javascript:` CSS URL 并清洗 footer HTML。
+- test: 干净发布包 Plugin Check **0 error / 0 warning**；PHPUnit **166 tests / 844 assertions**、PHPCS **179 文件 0 error / 0 warning**、版本一致性通过。
 
 ### 文档与元数据（Docs & Metadata）
 

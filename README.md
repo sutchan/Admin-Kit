@@ -165,14 +165,15 @@ wp plugin install admin-kit.zip --activate
 |------|----------|--------|
 | `general` 常规 | 仪表盘小部件、日志级别 | 2 |
 | `menu` 菜单 | 菜单排序与显示隐藏（独立渲染，不走 settings section） | — |
-| `cleanup` 清理 | 管理工具栏、仪表盘、WP 标志、前台工具栏 | 4 |
+| `cleanup` 清理 | 管理工具栏、仪表盘、WP 标志、前台工具栏、feed/WLW/RSD 链接 | 8 |
 | `performance` 性能 | 表情符号、oEmbed、Heartbeat、缓存开关与时长 | 5 |
 | `access` 访问控制 | 后台访问、指定页面、特权功能、登录失败锁定 | 7 |
 | `security` 安全 | 版本号、XML-RPC、REST API、两步验证 | 4 |
 | `login` 登录 | 验证码与登录页 Logo / 背景 / 页头 / 页脚 / body class | 7 |
 | `diagnostics` 诊断 | 开关、自动运行、警告提示、严重级别 | 4 |
+| `ui` 界面定制 | 角色作用域、后台通知/屏幕选项/帮助/页脚/CSS、head 精简、外观菜单、固定链接、登录 CSS | 11 |
 
-共 8 个页签、7 个 settings section、33 个设置字段。字段存储在 `admin_kit_*` 选项下；2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 会在升级到 3.0.0 时自动迁移。页签重排不影响已有配置。
+共 9 个页签、8 个 settings section、48 个设置字段。字段存储在 `admin_kit_*` 选项下；2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 会在升级到 3.0.0 时自动迁移。页签重排不影响已有配置。
 
 ## 使用示例
 
@@ -364,8 +365,8 @@ Admin Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 - 产品名：Admin Kit；中文显示名：Admin Kit；插件 slug：`admin-kit`。
 - 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit 。
 - 截至本页更新，当前版本 3.1.1，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
-- 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
-- 设置结构：8 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断），33 个字段，存储在 `admin_kit_*` 选项下。
+- 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、后台界面定制、角色作用域、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
+- 设置结构：9 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断、界面定制），48 个字段，存储在 `admin_kit_*` 选项下。
 - 默认状态：仪表盘概览小工具与诊断面板可用；后台清理、表情符号/oEmbed/Heartbeat、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、访问控制、登录验证码、失败锁定与两步验证默认关闭。
 - 边界：不修改 WordPress 核心；不发送 CSP；不收集遥测；不提供数据库备份、恢复或表优化；数据库能力仅限体积与孤立数据只读统计。
 - 升级：3.0.0 为破坏性重命名版本；2.x 的 `wpak_*` 与 1.x 的 `wpca_*` 数据自动迁移为 `admin_kit_*`，旧过滤器保留一版桥接。

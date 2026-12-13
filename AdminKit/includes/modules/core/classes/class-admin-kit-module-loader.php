@@ -59,6 +59,7 @@ class Module_Loader {
             'Dashboard',
             'Menu_Manager',
             'Menu_Customizer',
+            'AdminUi',
             'Permissions',
             'User_Roles',
             'Login',

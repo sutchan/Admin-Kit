@@ -165,14 +165,15 @@ After activation, the plugin entry is available at **Settings > Admin Kit**. If 
 |-----|---------------|--------|
 | `general` | Dashboard widget, log level | 2 |
 | `menu` | Menu ordering and visibility (rendered by the menu customizer, not a settings section) | — |
-| `cleanup` | Admin bar, dashboard, WP logo, front-end toolbar | 4 |
+| `cleanup` | Admin bar, dashboard, WP logo, front-end toolbar, feed/WLW/RSD links | 8 |
 | `performance` | Emoji, oEmbed, Heartbeat, cache toggle and lifetime | 5 |
 | `access` | Admin access, specific pages, privileged features, failed-login lockout | 7 |
 | `security` | Version number, XML-RPC, REST API, two-factor | 4 |
 | `login` | CAPTCHA and login logo / background / header / footer / body class | 7 |
 | `diagnostics` | Toggle, auto-run, warnings, severity | 4 |
+| `ui` | Role scope, admin notices/screen options/help/footer/CSS, head cleanup, Appearance menus, permalink button, login CSS | 11 |
 
-Eight tabs, seven settings sections, 33 fields in total. Settings are stored under `admin_kit_*` options; 2.x `wpak_*` and 1.x `wpca_*` keys are migrated automatically when upgrading to 3.0.0. Reordering tabs does not affect stored settings.
+Nine tabs, eight settings sections, 48 fields in total. Settings are stored under `admin_kit_*` options; 2.x `wpak_*` and 1.x `wpca_*` keys are migrated automatically when upgrading to 3.0.0. Reordering tabs does not affect stored settings.
 
 ## Usage Examples
 
@@ -364,8 +365,8 @@ Admin Kit is licensed under GPL-2.0-or-later. See [`LICENSE`](LICENSE).
 - Product: Admin Kit; Chinese display name Admin Kit; slug `admin-kit`.
 - License: GPL-2.0-or-later; repository: https://github.com/sutchan/Admin-Kit .
 - As of this page, version 3.1.1, supporting WordPress 5.0+ and PHP 7.4+, verified on WordPress 7.2.
-- Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
-- Settings: 8 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics), 33 fields, stored under `admin_kit_*` options.
+- Capability keywords: WordPress admin cleanup, admin menu management, menu reordering and visibility, admin bar cleanup, dashboard cleanup, admin UI customization, role-scoped admin interface, emoji removal, oEmbed removal, Heartbeat control, built-in cache, XML-RPC disable, REST API restriction, login CAPTCHA, login attempt lockout, TOTP two-factor, site health diagnostics.
+- Settings: 9 tabs (General, Menu, Cleanup, Performance, Access, Security, Login, Diagnostics, Admin UI), 48 fields, stored under `admin_kit_*` options.
 - Default state: the dashboard overview widget and Diagnostics panel are available; admin cleanup, emoji/oEmbed/Heartbeat removal, built-in cache, version hiding, XML-RPC disable, REST restriction, access control, login CAPTCHA, login lockout, and two-factor are off.
 - Boundaries: no core file edits, no CSP, no telemetry, no database backup/restore/table optimization; database reporting is limited to read-only size and orphan-data counts.
 - Upgrade: 3.0.0 is a breaking rename release; 2.x `wpak_*` and 1.x `wpca_*` data migrate to `admin_kit_*` automatically, with a one-release filter bridge.

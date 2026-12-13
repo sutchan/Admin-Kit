@@ -80,6 +80,23 @@ if ( ! function_exists( 'admin_kit_default_settings' ) ) {
                 'show_warnings'        => 0,
                 'severity_filter'      => 'all',
             ),
+            'ui'          => array(
+                'role_scope'                   => '',
+                'hide_update_notices'          => 0,
+                'hide_screen_options'          => 0,
+                'hide_help_tab'                => 0,
+                'admin_footer_text'            => '',
+                'admin_css_url'                => '',
+                'remove_admin_title_wp'        => 0,
+                'hide_feed_links'              => 0,
+                'hide_feed_links_extra'        => 0,
+                'hide_wlwmanifest_link'        => 0,
+                'hide_rsd_link'                => 0,
+                'hide_appearance_new_menu'     => 0,
+                'hide_appearance_delete_menu'  => 0,
+                'hide_permalink_button'        => 0,
+                'login_css_url'                => '',
+            ),
         );
     }
 }

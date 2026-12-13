@@ -67,7 +67,7 @@ class CoverageSettingsTest extends TestCase {
     }
 
     /**
-     * 设置页完整渲染覆盖 8 个 Tab、菜单列表与内联样式。
+     * 设置页完整渲染覆盖 9 个 Tab、菜单列表与内联样式。
      *
      * @return void
      */
@@ -96,6 +96,7 @@ class CoverageSettingsTest extends TestCase {
         $this->assertStringContainsString( 'id="admin-kit-settings-form"', $html );
         $this->assertStringContainsString( 'id="admin-kit-tab-general"', $html );
         $this->assertStringContainsString( 'id="admin-kit-tab-diagnostics"', $html );
+        $this->assertStringContainsString( 'id="admin-kit-tab-ui"', $html );
         $this->assertStringContainsString( 'id="admin-kit-menu-list"', $html );
         $this->assertStringContainsString( 'id="admin-kit-menu-item-hidden-php-2"', $html );
         $this->assertStringContainsString( 'admin-kit-menu-subitem', $html );
@@ -134,7 +135,7 @@ class CoverageSettingsTest extends TestCase {
         $settings->register_settings();
 
         $this->assertArrayHasKey( 'admin-kit', $GLOBALS['admin_kit_test_options_pages'] );
-        $this->assertCount( 7, $GLOBALS['admin_kit_test_sections'] );
+        $this->assertCount( 8, $GLOBALS['admin_kit_test_sections'] );
         $this->assertGreaterThan( 30, count( $GLOBALS['admin_kit_test_settings_fields'] ) );
         $this->assertArrayHasKey( 'admin_kit_settings', $GLOBALS['admin_kit_test_registered_settings'] );
 

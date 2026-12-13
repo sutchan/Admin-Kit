@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Admin Kit 3.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/sutchan/Admin-Kit\n"
 "POT-Creation-Date: 2026-12-07 22:00+0800\n"
-"PO-Revision-Date: 2026-12-12T12:00:00+08:00\n"
+"PO-Revision-Date: 2026-12-13T14:37:48+00:00\n"
 "Last-Translator: Tanox\n"
 "Language-Team: 简体中文\n"
 "Language: zh_CN\n"
@@ -135,36 +135,43 @@ msgstr "孤立文章元数据"
 msgid "Orphaned Termmeta"
 msgstr "孤立分类项元数据"
 
-#: includes/modules/admin/classes/class-admin-kit-login-attempts.php:98
+#: includes/modules/admin/classes/class-admin-kit-login-attempts.php:100
 msgid "Too many login attempts. Please try again later."
 msgstr "登录尝试次数过多，请稍后再试。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:118
+#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:122
 msgid "CAPTCHA"
 msgstr "验证码"
 
-#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:122
+#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:126
 msgid "Enter CAPTCHA code"
 msgstr "输入验证码"
 
-#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:124
+#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:128
 msgid "Refresh CAPTCHA"
 msgstr "刷新验证码"
 
-#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:160
-#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:186
+#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:164
+#: includes/modules/admin/classes/class-admin-kit-login-captcha.php:190
 msgid "Invalid CAPTCHA code. Please try again."
 msgstr "验证码错误，请重试。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:47
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:52
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:86
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:92
 msgid "Two-Factor Authentication"
 msgstr "双重身份验证"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:124
-msgid "Authentication Code"
-msgstr "验证码"
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:48
+msgid ""
+"Please enter the 6-digit code from your authenticator app, or one unused "
+"recovery code, together with your username and password."
+msgstr "请同时输入用户名、密码，以及验证器 App 的 6 位动态码或一个未使用的恢复码。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:50
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:97
+msgid "Authentication Code or Recovery Code"
+msgstr "动态码或恢复码"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:83
 msgid "Two-factor authentication is required for this account."
@@ -186,27 +193,70 @@ msgstr "安全令牌无效。"
 msgid "Invalid username or password."
 msgstr "用户名或密码无效。"
 
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:160
+msgid "Too many invalid authentication codes. Please try again later."
+msgstr "验证码错误次数过多，请稍后再试。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:168
+msgid "Invalid authentication code or recovery code."
+msgstr "动态码或恢复码无效。"
+
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:54
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:89
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:95
 msgid "Enabled"
 msgstr "已启用"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:96
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:54
+msgid "Disabled"
+msgstr "已禁用"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:55
+msgid "Two-factor authentication can only be managed by the account owner."
+msgstr "双重身份验证只能由账户本人管理。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:60
+msgid ""
+"Reset two-factor authentication for this account (use when the user has lost"
+" access to their authenticator)."
+msgstr "重置此账户的双重身份验证（用户无法访问验证器时使用）。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:102
 msgid ""
 "Disable two-factor authentication for this account (current code required)."
 msgstr "为此账户禁用双重身份验证（需要当前验证码）。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:118
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:107
+msgid ""
+"Generate new recovery codes (current code required; old codes stop working)."
+msgstr "重新生成恢复码（需要当前动态码或恢复码；旧恢复码将失效）。"
+
+#. translators: %d: number of unused recovery codes.
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:115
+#, php-format
+msgid "Unused recovery codes: %d"
+msgstr "未使用的恢复码：%d"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:124
 msgid "Enable two-factor authentication for this account."
 msgstr "为此账户启用双重身份验证。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:121
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:127
 msgid ""
 "First save the profile to generate your secret, then add it to your "
 "authenticator app and enter the current 6-digit code to finish enabling."
 msgstr "请先保存个人资料以生成密钥，再将其添加到身份验证器应用，并输入当前的 6 位验证码完成启用。"
 
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:138
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:130
+msgid "Authentication Code"
+msgstr "验证码"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:137
+msgid ""
+"Save these recovery codes now. Each code works once and will not be shown "
+"again."
+msgstr "请立即保存这些恢复码。每个恢复码只能使用一次，关闭页面后不再显示。"
+
+#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:144
 msgid "Secret:"
 msgstr "密钥："
 
@@ -652,29 +702,156 @@ msgstr "严重和高"
 msgid "Medium and above"
 msgstr "中等及以上"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:35
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:144
+msgid "Role Scope"
+msgstr "应用角色"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:144
+msgid ""
+"One role slug per line (or comma separated). Leave empty to apply to every "
+"logged-in user. Only admin-side customizations are scoped."
+msgstr "每行一个角色别名（也可用逗号分隔）。留空则对所有已登录用户生效；仅作用于后台界面。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:145
+msgid "Hide Update Notices"
+msgstr "隐藏更新通知"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:145
+msgid "Hide core, plugin and theme update nag messages in wp-admin."
+msgstr "隐藏后台中的核心、插件和主题更新提示。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:146
+msgid "Hide Screen Options"
+msgstr "隐藏屏幕选项"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:146
+msgid "Remove the Screen Options button from admin screens."
+msgstr "移除后台页面上的“屏幕选项”按钮。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:147
+msgid "Hide Help Tabs"
+msgstr "隐藏帮助标签"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:147
+msgid "Remove contextual help tabs from admin screens."
+msgstr "移除后台页面上的上下文帮助标签。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:148
+msgid "Admin Footer Text"
+msgstr "后台页脚文案"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:148
+msgid ""
+"Replace the default admin footer text. Basic HTML is allowed. Leave empty to"
+" keep the default."
+msgstr "替换默认后台页脚文案，允许基础 HTML。留空则保留默认。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:149
+msgid "Admin CSS URL"
+msgstr "后台 CSS 地址"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:149
+msgid "Load an extra stylesheet in wp-admin. Use a full URL to a CSS file."
+msgstr "在后台加载额外的样式表。请填写 CSS 文件的完整 URL。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:150
+msgid "Remove WordPress From Title"
+msgstr "从标题移除 WordPress"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:150
+msgid "Remove the “— WordPress” suffix from admin page titles."
+msgstr "移除后台页面标题中的“— WordPress”后缀。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:151
+msgid "Hide Feed Links"
+msgstr "隐藏 Feed 链接"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:151
+msgid "Remove the main RSS feed links from the front-end head."
+msgstr "移除前台 head 中的主 RSS Feed 链接。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:152
+msgid "Hide Extra Feed Links"
+msgstr "隐藏额外 Feed 链接"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:152
+msgid ""
+"Remove category, tag, author and other extra feed links from the front-end "
+"head."
+msgstr "移除前台 head 中的分类、标签、作者等额外 Feed 链接。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:153
+msgid "Hide WLW Manifest"
+msgstr "隐藏 WLW 清单"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:153
+msgid "Remove the Windows Live Writer manifest link from the front-end head."
+msgstr "移除前台 head 中的 Windows Live Writer 清单链接。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:154
+msgid "Hide RSD Link"
+msgstr "隐藏 RSD 链接"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:154
+msgid "Remove the Really Simple Discovery link from the front-end head."
+msgstr "移除前台 head 中的 Really Simple Discovery 链接。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:155
+msgid "Hide “Create Menu”"
+msgstr "隐藏“新建菜单”"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:155
+msgid "Hide the “create a new menu” link on Appearance → Menus."
+msgstr "隐藏“外观 → 菜单”中的“新建菜单”链接。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:156
+msgid "Hide “Delete Menu”"
+msgstr "隐藏“删除菜单”"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:156
+msgid "Hide the delete menu action on Appearance → Menus."
+msgstr "隐藏“外观 → 菜单”中的删除菜单操作。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:157
+msgid "Hide Permalink Button"
+msgstr "隐藏固定链接按钮"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:157
+msgid "Hide the “Change Permalinks” button on the post editor."
+msgstr "隐藏文章编辑页的“更改固定链接”按钮。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:158
+msgid "Login CSS URL"
+msgstr "登录页 CSS 地址"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:158
+msgid ""
+"Load an extra stylesheet on the login page. Use a full URL to a CSS file."
+msgstr "在登录页加载额外的样式表。请填写 CSS 文件的完整 URL。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:39
 msgid "Menu customizer is not available."
 msgstr "菜单定制器不可用。"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:49
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:53
 msgid "Admin Menu Manager"
 msgstr "后台菜单管理"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:51
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:55
 msgid ""
 "Drag to reorder top-level menus, then uncheck items to hide them. Settings "
 "and this plugin page are protected from being hidden."
 msgstr "拖拽调整顶级菜单顺序，取消勾选即可隐藏；「设置」与本插件页面受保护，无法隐藏。"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:55
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:59
 msgid "Expand all"
 msgstr "全部展开"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:56
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:60
 msgid "Collapse all"
 msgstr "全部收起"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:61
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:65
 msgid ""
 "No admin menu items were found. Open this page after the admin menu is "
 "initialized."
@@ -682,51 +859,51 @@ msgstr "未找到后台菜单项，请在后台菜单初始化后打开此页面
 
 #. translators: %s: admin menu item title.
 #. translators: %s: admin submenu item title.
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:79
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:134
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:83
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:138
 #, php-format
 msgid "Show %s"
 msgstr "显示 %s"
 
 #. translators: %d: number of submenu items.
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:81
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:85
 #, php-format
 msgid "%d submenus"
 msgstr "%d 个子菜单"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:88
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:92
 msgid "Drag to reorder"
 msgstr "拖拽排序"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:90
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:94
 msgid "Toggle submenu"
 msgstr "展开/收起子菜单"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:99
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:145
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:103
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:149
 msgid "Show"
 msgstr "显示"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:104
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:150
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:108
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:154
 msgid "Protected"
 msgstr "受保护"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:110
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:154
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:114
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:158
 msgid "Move up"
 msgstr "上移"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:111
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:155
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:115
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:159
 msgid "Move down"
 msgstr "下移"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:168
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:172
 msgid "Save menu settings"
 msgstr "保存菜单设置"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:169
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:173
 msgid "Reset menu settings"
 msgstr "重置菜单设置"
 
@@ -759,7 +936,11 @@ msgstr "登录"
 msgid "Diagnostics"
 msgstr "诊断"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-page.php:159
+#: includes/modules/admin/settings/class-admin-kit-settings-page.php:81
+msgid "Admin UI"
+msgstr "界面定制"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-page.php:172
 msgid "Save Changes"
 msgstr "保存更改"
 
@@ -786,6 +967,10 @@ msgstr "登录设置"
 #: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:84
 msgid "Diagnostics Settings"
 msgstr "诊断设置"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:89
+msgid "Admin UI Settings"
+msgstr "界面定制设置"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:32
 msgid "Configure general settings for Admin Kit plugin."
@@ -815,6 +1000,16 @@ msgstr "配置 Admin Kit 插件的登录页防护与外观。"
 #: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:86
 msgid "Configure built-in site health diagnostics."
 msgstr "配置内置的站点健康诊断。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:95
+msgid ""
+"Customize the admin interface for selected roles. Empty role scope applies "
+"to every logged-in user."
+msgstr "按角色定制后台界面。角色范围留空时对所有已登录用户生效。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:121
+msgid "You do not have sufficient permissions to access this page."
+msgstr "你没有足够的权限访问此页面。"
 
 #: includes/modules/core/classes/class-admin-kit-diagnostics-health-checks-tasks.php:35
 msgid "PHP version is below the required 7.4."
@@ -930,60 +1125,6 @@ msgstr "安全验证失败，请重试。"
 msgid "Validation failed. Please check your entries."
 msgstr "验证失败，请检查输入。"
 
-#: includes/modules/utilities/classes/class-admin-kit-resources-optimization-tasks.php:151
+#: includes/modules/utilities/classes/class-admin-kit-resources-optimization-tasks.php:185
 msgid "REST API is disabled for non-authenticated users"
 msgstr "未登录用户无法访问 REST API"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:160
-msgid "Too many invalid authentication codes. Please try again later."
-msgstr "验证码错误次数过多，请稍后再试。"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:54
-msgid "Disabled"
-msgstr "已禁用"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:55
-msgid "Two-factor authentication can only be managed by the account owner."
-msgstr "双重身份验证只能由账户本人管理。"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:60
-msgid ""
-"Reset two-factor authentication for this account (use when the user has lost"
-" access to their authenticator)."
-msgstr "重置此账户的双重身份验证（用户无法访问验证器时使用）。"
-
-#: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:112
-msgid "You do not have sufficient permissions to access this page."
-msgstr "你没有足够的权限访问此页面。"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:48
-msgid ""
-"Please enter the 6-digit code from your authenticator app, or one unused "
-"recovery code, together with your username and password."
-msgstr "请同时输入用户名、密码，以及验证器 App 的 6 位动态码或一个未使用的恢复码。"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:50
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:91
-msgid "Authentication Code or Recovery Code"
-msgstr "动态码或恢复码"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:168
-msgid "Invalid authentication code or recovery code."
-msgstr "动态码或恢复码无效。"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:101
-msgid ""
-"Generate new recovery codes (current code required; old codes stop working)."
-msgstr "重新生成恢复码（需要当前动态码或恢复码；旧恢复码将失效）。"
-
-#. translators: %d: number of unused recovery codes.
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:109
-#, php-format
-msgid "Unused recovery codes: %d"
-msgstr "未使用的恢复码：%d"
-
-#: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:131
-msgid ""
-"Save these recovery codes now. Each code works once and will not be shown "
-"again."
-msgstr "请立即保存这些恢复码。每个恢复码只能使用一次，关闭页面后不再显示。"

@@ -87,6 +87,15 @@ trait SettingsRenderTasks {
     }
 
     /**
+     * 执行 render_ui_settings_section。
+     *
+     * @return void
+     */
+    public function render_ui_settings_section() {
+        $this->render_section_description( \__( 'Customize the admin interface for selected roles. Empty role scope applies to every logged-in user.', 'admin-kit' ) );
+    }
+
+    /**
      * 输出区段说明（统一转义）
      *
      * @param string $description 说明文本.

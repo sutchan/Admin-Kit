@@ -1,15 +1,15 @@
 # Admin Kit - Translation Guide
 
-> **适用基线**：3.0.0　|　**更新日期**：2026-12-12
+> **适用基线**：3.1.1　|　**更新日期**：2026-12-13
 > 本文说明翻译文件结构、维护口径与编译方式；开发规范以 [`.github/CONTRIBUTING.md`](../../.github/CONTRIBUTING.md) 为准。
 
 ## 当前语言包状态（2026-12-12）
 
 | 文件 | 条目 | 状态 |
 |------|------|------|
-| `admin-kit.pot` | 213 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
-| `admin-kit-zh_CN.po` / `.mo` | 213 / 213 | 100% 已翻译，0 未翻译、0 obsolete；简中显示名为「Admin Kit」 |
-| `admin-kit-en_US.po` / `.mo` | 213 / 213 | 英文镜像与模板同步 |
+| `admin-kit.pot` | 254 | 当前源码提取模板，覆盖全部 gettext 包装函数 |
+| `admin-kit-zh_CN.po` / `.mo` | 254 / 254 | 100% 已翻译，0 未翻译、0 obsolete；简中显示名为「Admin Kit」 |
+| `admin-kit-en_US.po` / `.mo` | 254 / 254 | 英文镜像与模板同步 |
 
 > 英文品牌名 `Admin Kit` 保留在插件头、`.pot` 模板与 `en_US` 镜像中；简体中文显示名统一为「Admin Kit」，由 `zh_CN` 的 `Admin Kit` 条目提供。`zh_CN` 翻译项非空，避免历史上空 `msgstr` 导致插件列表名称空白。
 

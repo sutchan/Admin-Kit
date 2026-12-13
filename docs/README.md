@@ -28,7 +28,7 @@
 |------|------|------|
 | `README.md`（本文） | 文档索引、编写格式、术语与状态标注规则 | 元规范 |
 | `README.en.md` | 本文的英文镜像（索引、格式约定与术语表） | 元规范（英，8 份之一） |
-| `tasks.md` | 进行中 / 待办任务清单（当前 6 项） | 仅保留未完成项 |
+| `tasks.md` | 进行中 / 待办任务清单（当前 7 项） | 仅保留未完成项 |
 | `tasks-done.md` | 已完成任务与历史进度日志归档 | 只增不改，保持主清单精简 |
 | [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | 背景、目标、技术栈选型、架构设计与目录速览 | 现行文档（中/英） |
 | [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | 环境依赖、安装配置、多环境方案与验证方法 | 现行文档（中/英） |
@@ -38,6 +38,7 @@
 | [`video-tutorial.md`](video-tutorial.md) | 视频教程脚本与分镜：分集规划、逐字旁白、屏幕操作与素材清单（T015） | 现行文档（英文镜像未翻译） |
 | [`FAQ与故障排除.md`](FAQ与故障排除.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | 常见问题、排障矩阵、诊断方法与紧急恢复 | 现行文档（中/英） |
 | [`优化建议.md`](优化建议.md) / [`optimizations.en.md`](optimizations.en.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已实施；覆盖率、多站点等验证项未闭环） |
+| [`specs/admin-ui-customization/spec.md`](specs/admin-ui-customization/spec.md) | 后台界面定制规范：角色作用域、后台外观、Metabox、管理工具栏、侧边菜单高级交互与分期验收 | 现行规范（P1 已实现，P2/P3 待办） |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | 全局函数、过滤器、选项与核心类速查（T014） | 快速参考；HTTP 契约以上方 OpenAPI 文档为准 |
 | [`版本管理规范.md`](版本管理规范.md) | 根 `VERSION` 单一版本源、受管声明矩阵、更新流程、冻结范围与校验机制 | 权威 |
 | [`测试计划.md`](测试计划.md) | 完整测试策略：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 | 权威 |

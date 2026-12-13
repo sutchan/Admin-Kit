@@ -18,6 +18,7 @@ Admin Kit helps you keep your WordPress dashboard fast, clean and secure:
 * Reduce front-end script overhead (emoji, oEmbed, Heartbeat) with individual toggles.
 * Harden the backend: login CAPTCHA, failed-attempt lockout, TOTP two-factor, XML-RPC and REST API restrictions.
 * Reorder or hide admin menus, and restrict admin pages and privileged capabilities by role.
+* Customize the admin UI by role: hide update notices, screen options and help tabs, set footer/CSS, trim feed/WLW/RSD links, hide Appearance menu actions and the permalink button, and load login-page CSS.
 * Read-only dashboard statistics for database size, transients and orphaned metadata.
 * Diagnostics panel with six site-health checks and severity filtering.
 * Developer-friendly extension API.

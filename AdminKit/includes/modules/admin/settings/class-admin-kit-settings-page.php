@@ -76,6 +76,10 @@ class Settings_Page {
                             <span class="dashicons dashicons-heart"></span>
                             <?php echo \esc_html( \__( 'Diagnostics', 'admin-kit' ) ); ?>
                         </button>
+                        <button type="button" class="admin-kit-tab-button" id="admin-kit-tab-btn-ui" role="tab" aria-selected="false" aria-controls="admin-kit-tab-ui" data-tab="ui">
+                            <span class="dashicons dashicons-layout"></span>
+                            <?php echo \esc_html( \__( 'Admin UI', 'admin-kit' ) ); ?>
+                        </button>
                     </div>
 
                     <div class="admin-kit-tabs-content" id="admin-kit-tabs-content">
@@ -146,6 +150,15 @@ class Settings_Page {
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-diagnostics' );
+                            }
+                            ?>
+                        </div>
+
+                        <!-- Admin UI Tab -->
+                        <div class="admin-kit-tab-content" id="admin-kit-tab-ui" role="tabpanel" aria-labelledby="admin-kit-tab-btn-ui">
+                            <?php
+                            if ( function_exists( 'do_settings_sections' ) ) {
+                                \do_settings_sections( 'admin-kit-ui' );
                             }
                             ?>
                         </div>

@@ -84,6 +84,11 @@ trait SettingsRegistrationTasks {
                 'title' => \__( 'Diagnostics Settings', 'admin-kit' ),
                 'callback' => array( $this, 'render_diagnostics_settings_section' ),
             ),
+            'ui' => array(
+                'id' => 'admin_kit_ui_settings',
+                'title' => \__( 'Admin UI Settings', 'admin-kit' ),
+                'callback' => array( $this, 'render_ui_settings_section' ),
+            ),
         );
 
         foreach ( $sections as $tab => $section ) {

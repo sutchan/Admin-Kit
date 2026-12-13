@@ -88,7 +88,7 @@ class SettingsValidationDefaultsTest extends TestCase {
      */
     public function test_field_declarations_are_consistent(): void {
         $groups       = Settings_Field_Definitions::groups();
-        $allowed_tabs = array( 'general', 'cleanup', 'performance', 'access', 'security', 'login', 'diagnostics' );
+        $allowed_tabs = array( 'general', 'cleanup', 'performance', 'access', 'security', 'login', 'diagnostics', 'ui' );
 
         foreach ( Settings_Field_Definitions::fields() as $group => $fields ) {
             $this->assertArrayHasKey( $group, $groups, 'Declared group missing from groups(): ' . $group );
@@ -122,6 +122,7 @@ class SettingsValidationDefaultsTest extends TestCase {
             'security'    => 0,
             'login'       => 0,
             'diagnostics' => 0,
+            'ui'          => 0,
         );
         $tabs_by_id = array();
 
@@ -136,16 +137,17 @@ class SettingsValidationDefaultsTest extends TestCase {
         $this->assertSame(
             array(
                 'general'     => 2,
-                'cleanup'     => 4,
+                'cleanup'     => 8,
                 'performance' => 5,
                 'access'      => 7,
                 'security'    => 4,
                 'login'       => 7,
                 'diagnostics' => 4,
+                'ui'          => 11,
             ),
             $counts
         );
-        $this->assertSame( 33, array_sum( $counts ) );
+        $this->assertSame( 48, array_sum( $counts ) );
         $this->assertSame( 'access', $tabs_by_id['restrict_admin_access'] );
         $this->assertSame( 'access', $tabs_by_id['restrict_login_attempts'] );
         $this->assertSame( 'access', $tabs_by_id['max_login_attempts'] );
@@ -153,5 +155,8 @@ class SettingsValidationDefaultsTest extends TestCase {
         $this->assertSame( 'security', $tabs_by_id['two_factor_auth'] );
         $this->assertSame( 'login', $tabs_by_id['login_captcha'] );
         $this->assertSame( 'login', $tabs_by_id['login_logo_url'] );
+        $this->assertSame( 'ui', $tabs_by_id['role_scope'] );
+        $this->assertSame( 'ui', $tabs_by_id['admin_css_url'] );
+        $this->assertSame( 'cleanup', $tabs_by_id['hide_feed_links'] );
     }
 }

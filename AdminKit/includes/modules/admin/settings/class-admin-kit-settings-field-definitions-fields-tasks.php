@@ -140,6 +140,23 @@ trait SettingsFieldDefinitionsFields {
                     )
                 ),
             ),
+            'ui'          => array(
+                self::field( 'role_scope', \__( 'Role Scope', 'admin-kit' ), 'textarea', \__( 'One role slug per line (or comma separated). Leave empty to apply to every logged-in user. Only admin-side customizations are scoped.', 'admin-kit' ) ),
+                self::field( 'hide_update_notices', \__( 'Hide Update Notices', 'admin-kit' ), 'checkbox', \__( 'Hide core, plugin and theme update nag messages in wp-admin.', 'admin-kit' ) ),
+                self::field( 'hide_screen_options', \__( 'Hide Screen Options', 'admin-kit' ), 'checkbox', \__( 'Remove the Screen Options button from admin screens.', 'admin-kit' ) ),
+                self::field( 'hide_help_tab', \__( 'Hide Help Tabs', 'admin-kit' ), 'checkbox', \__( 'Remove contextual help tabs from admin screens.', 'admin-kit' ) ),
+                self::field( 'admin_footer_text', \__( 'Admin Footer Text', 'admin-kit' ), 'textarea', \__( 'Replace the default admin footer text. Basic HTML is allowed. Leave empty to keep the default.', 'admin-kit' ) ),
+                self::field( 'admin_css_url', \__( 'Admin CSS URL', 'admin-kit' ), 'url', \__( 'Load an extra stylesheet in wp-admin. Use a full URL to a CSS file.', 'admin-kit' ) ),
+                self::field( 'remove_admin_title_wp', \__( 'Remove WordPress From Title', 'admin-kit' ), 'checkbox', \__( 'Remove the “— WordPress” suffix from admin page titles.', 'admin-kit' ) ),
+                self::field( 'hide_feed_links', \__( 'Hide Feed Links', 'admin-kit' ), 'checkbox', \__( 'Remove the main RSS feed links from the front-end head.', 'admin-kit' ), array( 'tab' => 'cleanup' ) ),
+                self::field( 'hide_feed_links_extra', \__( 'Hide Extra Feed Links', 'admin-kit' ), 'checkbox', \__( 'Remove category, tag, author and other extra feed links from the front-end head.', 'admin-kit' ), array( 'tab' => 'cleanup' ) ),
+                self::field( 'hide_wlwmanifest_link', \__( 'Hide WLW Manifest', 'admin-kit' ), 'checkbox', \__( 'Remove the Windows Live Writer manifest link from the front-end head.', 'admin-kit' ), array( 'tab' => 'cleanup' ) ),
+                self::field( 'hide_rsd_link', \__( 'Hide RSD Link', 'admin-kit' ), 'checkbox', \__( 'Remove the Really Simple Discovery link from the front-end head.', 'admin-kit' ), array( 'tab' => 'cleanup' ) ),
+                self::field( 'hide_appearance_new_menu', \__( 'Hide “Create Menu”', 'admin-kit' ), 'checkbox', \__( 'Hide the “create a new menu” link on Appearance → Menus.', 'admin-kit' ) ),
+                self::field( 'hide_appearance_delete_menu', \__( 'Hide “Delete Menu”', 'admin-kit' ), 'checkbox', \__( 'Hide the delete menu action on Appearance → Menus.', 'admin-kit' ) ),
+                self::field( 'hide_permalink_button', \__( 'Hide Permalink Button', 'admin-kit' ), 'checkbox', \__( 'Hide the “Change Permalinks” button on the post editor.', 'admin-kit' ) ),
+                self::field( 'login_css_url', \__( 'Login CSS URL', 'admin-kit' ), 'url', \__( 'Load an extra stylesheet on the login page. Use a full URL to a CSS file.', 'admin-kit' ) ),
+            ),
         );
     }
 }

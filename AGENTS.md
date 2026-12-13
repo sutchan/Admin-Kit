@@ -142,9 +142,9 @@ docs/
 | 功能域 | 位置 | 说明 |
 |--------|------|------|
 | 核心引导 / 错误处理 | `modules/core/classes/` | `Core`、`Module_Loader`、`Error_Handler`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health` |
-| 设置管理 | `modules/admin/settings/` | 8 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics`；其中 7 个 settings section，`menu` 独立渲染；共 33 个字段（Access 7 / Login 7，Security 4） |
+| 设置管理 | `modules/admin/settings/` | 9 Tab：`general` / `menu` / `cleanup` / `performance` / `access` / `security` / `login` / `diagnostics` / `ui`；其中 8 个 settings section，`menu` 独立渲染；共 48 个字段（Access 7 / Login 7，Security 4） |
 | 诊断 | `modules/core/classes/` | `Diagnostics_Health` 六项规则：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告 transient `admin_kit_health_report` 缓存 12 小时 |
-| 后台功能 | `modules/admin/classes/` | 仪表盘、菜单管理、菜单定制、用户角色、登录相关 |
+| 后台功能 | `modules/admin/classes/` | 仪表盘、菜单管理、菜单定制、后台界面定制（`AdminUi`）、用户角色、登录相关 |
 | 工具 | `modules/utilities/classes/` | 缓存、助手、资源、i18n |
 | AJAX 处理器 | `includes/ajax/` | 5 个 action：`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`、`admin_kit_dashboard_stats`；nonce 字段 `_wpnonce`、nonce action `admin_kit_ajax_nonce`、能力 `manage_options` |
 | 核心函数库 | `includes/admin-kit-core*-functions.php` | `admin_kit_get_settings()` 等全局函数 |

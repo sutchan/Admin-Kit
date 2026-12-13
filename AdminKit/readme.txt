@@ -33,6 +33,11 @@ https://github.com/sutchan/Admin-Kit
 2. Activate "Admin Kit" through the "Plugins" menu in WordPress.
 3. Open Settings > Admin Kit (Chinese UI: 设置 > Admin Kit), review the defaults, and enable the options you need.
 
+== Screenshots ==
+
+1. Security settings tab — hide the WP version, disable XML-RPC, restrict anonymous REST requests, and opt in to TOTP two-factor authentication.
+2. Menu tab — reorder and hide admin menus; the Settings entry and this plugin page stay protected.
+
 == Frequently Asked Questions ==
 
 = Does the plugin work on multisite? =

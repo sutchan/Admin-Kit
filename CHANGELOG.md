@@ -22,7 +22,8 @@
 
 ### 文档与元数据（Docs & Metadata）
 
-- docs(wporg): 按用户确认将 `readme.txt` 的 `Contributors` 由 `sutchan` 改为 `xepin`（WordPress.org 显示名 **Sut**）；`https://profiles.wordpress.org/xepin/` 实测 200，官方 Readme Validator 复跑 **0 error / 0 warning / 2 notes**。同步 `docs/tasks.md` 与 `docs/插件提交规范.md`，解除 WPORG-001 账号阻塞；纯元数据变更不提升插件版本。
+- docs(wporg): 按用户确认将 `readme.txt` 的 `Contributors` 由 `sutchan` 改为 `xepin`（WordPress.org 显示名 **Sut**）；`https://profiles.wordpress.org/xepin/` 实测 200，官方 Readme Validator 复跑账号 warning 清零。同步 `docs/tasks.md` 与 `docs/插件提交规范.md`，解除 WPORG-001 账号阻塞；纯元数据变更不提升插件版本。
+- docs(wporg): 补齐 WordPress.org 目录截图 `.wordpress-org/screenshot-1.png`（安全设置）与 `screenshot-2.png`（菜单管理）——从 3.1.1 真实后台设置页截取并裁剪掉侧边栏与测试环境信息；`readme.txt` 增补 `== Screenshots ==` 段。官方 Readme Validator 复跑 **0 error / 0 warning / 1 note**（仅 donate link，可选），原「No Screenshots」note 已消除；`docs/插件提交规范.md` §3/§6.1/版本表同步。纯文档与素材变更不提升插件版本。
 
 ## [3.1.1] - 2026-12-13
 

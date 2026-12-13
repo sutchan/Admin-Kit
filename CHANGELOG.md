@@ -18,7 +18,7 @@
 
 ### 验证（Verification）
 
-- test: 真机 WordPress **7.2** + SQLite 全功能回归通过：设置页 8 个 tabpanel / 33 字段、菜单排序与隐藏/重置、登录验证码与失败限流、2FA 登录、安全头、REST 与 XML-RPC 拦截、诊断规则、角色管理、i18n、文件日志、前后台页面均无 PHP 错误；PHPUnit **160 tests / 720 assertions**、覆盖率 **73.03%**、PHPCS **174 文件 0 error / 0 warning**。
+- test: 真机 WordPress **7.2** + SQLite 全功能回归通过：设置页 8 个 tabpanel / 33 字段、菜单排序与隐藏/重置、登录验证码与失败限流、2FA 登录、安全头、REST 与 XML-RPC 拦截、诊断规则、角色管理、i18n、文件日志、前后台页面均无 PHP 错误；PHPUnit **160 tests / 720 assertions**、覆盖率 **73.03%**、PHPCS **174 文件 0 error / 0 warning**；CI run `49080014411` 11 个 job 全绿。
 
 ### 文档与元数据（Docs & Metadata）
 

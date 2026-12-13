@@ -623,7 +623,7 @@
 | 其它模块 | 诊断规则（关闭 REST 限制可检出 `rest_api_open`，恢复后消失）；角色创建/更新/复制/删除；TOTP 6 位码校验；i18n `zh_CN`；File_Logger 写入 uploads；前台首页/搜索/post/page/分类 200、不存在页面 404 |
 | 修复 1 | `ResourcesOptimizationTasks::remove_head_action()`：循环探测 `has_action()` 的真实优先级并逐个 `remove_action()`；解决 WP 7.x 在优先级 4 与 10 重复注册 `wp_oembed_add_discovery_links`、默认 priority 10 移除无效的问题 |
 | 修复 2 | `MenuCustomizerTreeOrderTasks::register_core_menu_order()` / `filter_core_menu_order()`：注册 `custom_menu_order` 与 `menu_order` 过滤器，解决 `wp-admin/includes/menu.php` 的 `sort_menu()` 覆盖已保存顺序的问题 |
-| 验证 | PHPUnit **160 tests / 720 assertions** 全绿；覆盖率 **73.03%**（3046/4171 statements）；PHPCS **174 文件 0 error / 0 warning**；修改文件 PHP lint 通过 |
+| 验证 | PHPUnit **160 tests / 720 assertions** 全绿；覆盖率 **73.03%**（3046/4171 statements）；PHPCS **174 文件 0 error / 0 warning**；修改文件 PHP lint 通过；CI run `49080014411` **11 个 job 全绿** |
 | 文档 | `CHANGELOG.md` `[Unreleased]` 记录两处修复与真机验证；`docs/tasks.md` 更新基线数字并归档本项 |
 
 ---

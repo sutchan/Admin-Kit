@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsEnqueueTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.1.1
+ * @version 3.2.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -146,6 +146,45 @@ trait SettingsEnqueueTasks {
                                 'resetting'   => \__( 'Resetting menu settings...', 'admin-kit' ),
                                 'reset'       => \__( 'Menu settings reset. Reloading...', 'admin-kit' ),
                                 'resetError'  => \__( 'Failed to reset menu settings.', 'admin-kit' ),
+                                'confirmHideAll' => \__( 'Hide every visible menu and submenu? Use Reset to restore.', 'admin-kit' ),
+                            ),
+                        )
+                    );
+                }
+            }
+
+            // Admin UI：Metabox 与工具栏独立面板（AJAX 保存）
+            $ui_common_path = ( defined( 'ADMIN_KIT_PLUGIN_DIR' ) ? ADMIN_KIT_PLUGIN_DIR : '' ) . 'assets/js/admin-kit-admin-ui-common.js';
+            if ( defined( 'ADMIN_KIT_PLUGIN_DIR' ) && file_exists( $ui_common_path ) ) {
+                \wp_enqueue_style( 'admin-kit-ui-manager', $plugin_url . 'assets/css/admin-kit-ui-manager.css', array( 'admin-kit-components' ), $plugin_version );
+                \wp_enqueue_script( 'admin-kit-ui-common', $plugin_url . 'assets/js/admin-kit-admin-ui-common.js', array( 'jquery', 'admin-kit-main' ), $plugin_version, true );
+                \wp_enqueue_script( 'admin-kit-ui-metabox', $plugin_url . 'assets/js/admin-kit-admin-ui-metabox.js', array( 'jquery', 'admin-kit-ui-common' ), $plugin_version, true );
+                \wp_enqueue_script( 'admin-kit-ui-admin-bar-rows', $plugin_url . 'assets/js/admin-kit-admin-ui-admin-bar-rows.js', array( 'jquery', 'admin-kit-ui-common' ), $plugin_version, true );
+                \wp_enqueue_script( 'admin-kit-ui-admin-bar', $plugin_url . 'assets/js/admin-kit-admin-ui-admin-bar.js', array( 'jquery', 'admin-kit-ui-common', 'admin-kit-ui-admin-bar-rows' ), $plugin_version, true );
+
+                if ( function_exists( 'wp_localize_script' ) ) {
+                    $admin_bar_items = class_exists( '\AdminKit\Modules\Admin\Classes\AdminUi_Admin_Bar' )
+                        ? \AdminKit\Modules\Admin\Classes\AdminUi_Admin_Bar::getInstance()->get_items()
+                        : array();
+
+                    \wp_localize_script(
+                        'admin-kit-ui-common',
+                        'adminKitUi',
+                        array(
+                            'nonce'         => function_exists( 'wp_create_nonce' ) ? \wp_create_nonce( 'admin_kit_ajax_nonce' ) : '',
+                            'ajaxUrl'       => function_exists( 'admin_url' ) ? \admin_url( 'admin-ajax.php' ) : '',
+                            'adminBarItems' => $admin_bar_items,
+                            'messages'      => array(
+                                'saving'             => \__( 'Saving...', 'admin-kit' ),
+                                'saved'              => \__( 'Saved.', 'admin-kit' ),
+                                'saveError'          => \__( 'Failed to save settings.', 'admin-kit' ),
+                                'metaboxScopeMissing' => \__( 'Open the Dashboard or a post editor once before adding a manual rule.', 'admin-kit' ),
+                                'metaboxDuplicate'   => \__( 'That metabox ID already exists in this scope.', 'admin-kit' ),
+                                'adminBarEmpty'      => \__( 'No toolbar nodes were found. Reload the page and try again.', 'admin-kit' ),
+                                'adminBarDuplicate'  => \__( 'That node ID already exists.', 'admin-kit' ),
+                                'contextAll'         => \__( 'All screens', 'admin-kit' ),
+                                'contextAdmin'       => \__( 'wp-admin only', 'admin-kit' ),
+                                'contextFront'       => \__( 'Front end only', 'admin-kit' ),
                             ),
                         )
                     );

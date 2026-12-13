@@ -4,7 +4,7 @@
  * 收集表单状态并通过 AJAX 保存/重置；界面交互见 admin-kit-menu-manager-ui.js。
  *
  * @package AdminKit
- * @version 3.1.1
+ * @version 3.2.0
  * @author Tanox
  * @since 1.10.0
  */
@@ -17,6 +17,7 @@
     var Menu = window.AdminKit.Menu = window.AdminKit.Menu || {};
     var data = window.adminKitMenuManager || {};
     var messages = data.messages || {};
+    Menu.messages = messages;
     var saving = false;
 
     function showMessage(text, isError) {
@@ -35,8 +36,9 @@
         var settings = $.extend(true, {}, data.settings || {});
         var items = settings.menu_items || {};
         // 子菜单设置必须以普通对象承载 slug 键；数组会被 jQuery 序列化丢弃。
-        var subItems = $.extend(true, {}, settings.submenu_items || {});
+        var subItems = {};
         var subOrder = {};
+        var subParents = {};
         var cleanItems = {};
 
         settings.enabled = true;
@@ -71,6 +73,9 @@
                 subItems[parent] = subItems[parent] || {};
                 subItems[parent][childSlug] = $.extend({}, subItems[parent][childSlug] || {});
                 subItems[parent][childSlug].hidden = $sub.find('.admin-kit-menu-sub-visible').is(':checked') ? 0 : 1;
+                if (parent !== childSlug) {
+                    subParents[childSlug] = parent;
+                }
             });
 
             // 二级菜单顺序按当前 DOM 顺序保存，后端只在同一父菜单内重排。
@@ -82,6 +87,45 @@
         settings.menu_items = cleanItems;
         settings.submenu_items = subItems;
         settings.submenu_order = subOrder;
+        settings.submenu_parent = subParents;
+
+        // 自定义链接 / 分隔线 / 自定义子菜单
+        $('#admin-kit-menu-custom-list .admin-kit-menu-custom-row').each(function () {
+            var $row = $(this);
+            var slug = $.trim(String($row.attr('data-slug') || ''));
+            var parent = $.trim(String($row.find('.admin-kit-menu-custom-parent').val() || ''));
+            var title = $.trim(String($row.find('.admin-kit-menu-custom-title').val() || ''));
+            var url = $.trim(String($row.find('.admin-kit-menu-custom-url').val() || ''));
+            var separator = $row.find('.admin-kit-menu-custom-separator').is(':checked') ? 1 : 0;
+            var capability = $.trim(String($row.find('.admin-kit-menu-custom-capability').val() || 'read'));
+            var hidden = $row.find('.admin-kit-menu-custom-visible').is(':checked') ? 0 : 1;
+
+            if (!slug) {
+                return;
+            }
+
+            var custom = {
+                custom: 1,
+                title: title,
+                url: url,
+                separator: separator,
+                capability: capability || 'read',
+                hidden: hidden
+            };
+
+            if (parent) {
+                subItems[parent] = subItems[parent] || {};
+                subItems[parent][slug] = custom;
+                subParents[slug] = parent;
+            } else {
+                cleanItems[slug] = custom;
+                settings.menu_order.push(slug);
+            }
+        });
+
+        settings.menu_items = cleanItems;
+        settings.submenu_items = subItems;
+        settings.submenu_parent = subParents;
 
         return settings;
     };

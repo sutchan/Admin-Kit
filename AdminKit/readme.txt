@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.1
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,14 @@ removed when the plugin is uninstalled.
 
 == Changelog ==
 
+= 3.2.0 =
+* Feature: new "Admin UI" settings tab with role scoping, 15 appearance toggles, admin footer/title/CSS controls, head cleanup and login CSS.
+* Feature: Metabox Manager to hide, rename or collapse dashboard widgets and post editor boxes.
+* Feature: Admin Toolbar customizer with ordering, hiding, renaming, links, parent/child nodes, custom nodes and admin/front-end context.
+* Feature: advanced menu manager with cross-parent submenu drag, custom links, separators, custom submenu items and bulk hide.
+* Fix: menu group logic moved to its own trait; no runtime PHP file exceeds 200 lines.
+* Tested: PHPUnit 172 tests / 868 assertions, PHPCS 0 errors / 0 warnings, coverage 71.80%.
+
 = 3.1.1 =
 * Fix: file-cache reads fall back to the default value instead of passing `false` to `json_decode()`; cache directory and salt lookups are memoized per request and recover if the directory is removed.
 * Fix: login attempt logging and cleanup tolerate non-scalar usernames; menu import accepts only known keys; settings rendering coerces array/object values to strings; radio fields now expose semantic IDs.
@@ -139,6 +147,9 @@ For older releases and the full changelog, see CHANGELOG.md in the plugin reposi
 https://github.com/sutchan/Admin-Kit/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 3.2.0 =
+New Admin UI tab adds role-scoped appearance controls, Metabox Manager, Admin Toolbar customizer and advanced menu interactions. Existing settings are preserved; open the Dashboard or a post editor once to discover Metaboxes.
 
 = 3.1.1 =
 Reliability update: safer cache reads, login input guards, menu-import allowlist, semantic settings IDs and stricter log sanitization. No manual migration required.

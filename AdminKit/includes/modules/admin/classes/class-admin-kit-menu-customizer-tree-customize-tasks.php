@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeCustomizeTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.1.1
+ * @version 3.2.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -38,6 +38,11 @@ trait MenuCustomizerTreeCustomizeTasks {
         }
 
         $settings = $this->options->get_settings();
+
+        // 跨父级移动子菜单，必须在隐藏/改名规则之前完成
+        if ( isset( $settings['submenu_parent'] ) && is_array( $settings['submenu_parent'] ) && is_array( $submenu ) ) {
+            $this->apply_submenu_moves( $submenu, $settings['submenu_parent'] );
+        }
 
         // Customize menu items based on settings
         if ( isset( $settings['menu_items'] ) && is_array( $settings['menu_items'] ) ) {
@@ -124,6 +129,14 @@ trait MenuCustomizerTreeCustomizeTasks {
                 }
             }
         }
+
+        // 添加自定义链接 / 分隔线 / 自定义子菜单
+        $menu_items    = isset( $settings['menu_items'] ) && is_array( $settings['menu_items'] ) ? $settings['menu_items'] : array();
+        $submenu_items = isset( $settings['submenu_items'] ) && is_array( $settings['submenu_items'] ) ? $settings['submenu_items'] : array();
+        if ( ! is_array( $submenu ) ) {
+            $submenu = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具
+        }
+        $this->add_custom_items( $menu, $submenu, $menu_items, $submenu_items );
 
         // 重新索引，避免隐藏菜单后留下空洞键
         $menu = array_values( $menu ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单定制需原地改写全局，测试需注入夹具

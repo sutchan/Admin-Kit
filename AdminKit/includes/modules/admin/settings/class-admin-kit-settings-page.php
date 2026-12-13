@@ -5,7 +5,7 @@
  * 承载设置页面（Tab 布局 HTML）的渲染，从 Settings 主类抽取。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version  3.1.1
+ * @version  3.2.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -159,6 +159,14 @@ class Settings_Page {
                             <?php
                             if ( function_exists( 'do_settings_sections' ) ) {
                                 \do_settings_sections( 'admin-kit-ui' );
+                            }
+
+                            if ( class_exists( '\AdminKit\Modules\Admin\Classes\AdminUi_Metabox' ) ) {
+                                \AdminKit\Modules\Admin\Classes\AdminUi_Metabox::getInstance()->render_panel();
+                            }
+
+                            if ( class_exists( '\AdminKit\Modules\Admin\Classes\AdminUi_Admin_Bar' ) ) {
+                                \AdminKit\Modules\Admin\Classes\AdminUi_Admin_Bar::getInstance()->render_panel();
                             }
                             ?>
                         </div>

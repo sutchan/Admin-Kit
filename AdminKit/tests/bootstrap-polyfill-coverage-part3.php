@@ -10,13 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( ! function_exists( 'wp_login_url' ) ) {
-    /**
-     * 返回登录地址。
-     *
-     * @param string $redirect 跳转地址.
-     * @return string
-     */
+if ( ! function_exists( 'wp_login_url' ) ) {    /**
+                                                 * 返回登录地址。
+                                                 *
+                                                 * @param string $redirect 跳转地址.
+                                                 * @return string
+                                                 */
     function wp_login_url( $redirect = '' ) {
         return 'https://example.test/wp-login.php' . ( '' !== $redirect ? '?redirect_to=' . rawurlencode( $redirect ) : '' );
     }
@@ -64,6 +63,17 @@ if ( ! function_exists( 'wp_die' ) ) {
     }
 }
 
+if ( ! function_exists( 'is_admin' ) ) {
+    /**
+     * 是否处于后台。
+     *
+     * @return bool
+     */
+    function is_admin() {
+        return ! empty( $GLOBALS['admin_kit_test_is_admin'] );
+    }
+}
+
 if ( ! class_exists( 'WP_Admin_Bar' ) ) {
     /**
      * 测试用后台工具栏。
@@ -78,6 +88,46 @@ if ( ! class_exists( 'WP_Admin_Bar' ) ) {
         public $removed = array();
 
         /**
+         * 当前节点。
+         *
+         * @var array
+         */
+        public $nodes = array();
+
+        /**
+         * 添加/替换节点。
+         *
+         * @param array|object $node 节点.
+         * @return void
+         */
+        public function add_node( $node ) {
+            $node = (object) $node;
+            if ( empty( $node->id ) ) {
+                return;
+            }
+            $this->nodes[ $node->id ] = $node;
+        }
+
+        /**
+         * 获取节点。
+         *
+         * @param string $id 节点 ID.
+         * @return object|null
+         */
+        public function get_node( $id ) {
+            return isset( $this->nodes[ $id ] ) ? $this->nodes[ $id ] : null;
+        }
+
+        /**
+         * 获取全部节点。
+         *
+         * @return array
+         */
+        public function get_nodes() {
+            return $this->nodes;
+        }
+
+        /**
          * 移除节点。
          *
          * @param string $id 节点 ID.
@@ -85,6 +135,7 @@ if ( ! class_exists( 'WP_Admin_Bar' ) ) {
          */
         public function remove_node( $id ) {
             $this->removed[] = $id;
+            unset( $this->nodes[ $id ] );
         }
     }
 }

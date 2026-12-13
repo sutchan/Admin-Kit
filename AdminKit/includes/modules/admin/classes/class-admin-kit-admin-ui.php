@@ -6,7 +6,7 @@
  * 具体后台/前台行为拆分到任务 trait，保持单文件可维护。
  *
  * @package AdminKit
- * @version 3.1.1
+ * @version 3.2.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.2
@@ -21,6 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/class-admin-kit-admin-ui-admin-tasks.php';
 require_once __DIR__ . '/class-admin-kit-admin-ui-login-tasks.php';
 require_once __DIR__ . '/class-admin-kit-admin-ui-site-tasks.php';
+require_once __DIR__ . '/class-admin-kit-admin-ui-metabox.php';
+require_once __DIR__ . '/class-admin-kit-admin-ui-admin-bar.php';
 
 /**
  * Admin_UI class
@@ -55,6 +57,9 @@ class AdminUi {
      * Constructor: register hooks.
      */
     private function __construct() {
+        AdminUi_Metabox::getInstance();
+        AdminUi_Admin_Bar::getInstance();
+
         \add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_stylesheet' ) );
         \add_action( 'admin_head', array( $this, 'render_admin_head_assets' ) );
         \add_action( 'admin_head', array( $this, 'remove_help_tabs' ), 20 );

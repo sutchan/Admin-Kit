@@ -1,0 +1,40 @@
+/**
+ * Admin Kit — Admin UI manager panels
+ *
+ * @package AdminKit
+ * @version 3.2.0
+ */
+.admin-kit-ui-panel {
+    margin: 24px 0;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+}
+
+.admin-kit-ui-panel h2 {
+    margin-top: 0;
+}
+
+.admin-kit-ui-panel .admin-kit-metabox-table,
+.admin-kit-ui-panel .admin-kit-admin-bar-table {
+    margin: 12px 0;
+}
+
+.admin-kit-ui-panel .admin-kit-admin-bar-table td,
+.admin-kit-ui-panel .admin-kit-admin-bar-table th {
+    vertical-align: middle;
+}
+
+.admin-kit-ui-panel .admin-kit-admin-bar-table input[type="text"],
+.admin-kit-ui-panel .admin-kit-admin-bar-table input[type="url"] {
+    width: 100%;
+}
+
+.admin-kit-ui-message.is-error {
+    color: #b32d2e;
+}
+
+.admin-kit-ui-message.is-success {
+    color: #007017;
+}

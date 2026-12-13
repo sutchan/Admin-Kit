@@ -5,7 +5,7 @@
  * 承载 admin bar 定制与结构导出/导入逻辑，从 Menu_Customizer 主类抽取。
  *
  * @package AdminKit
- * @version  3.1.1
+ * @version  3.2.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -133,6 +133,7 @@ class Menu_Customizer_Render {
             'menu_items'      => isset( $settings['menu_items'] ) ? $settings['menu_items'] : array(),
             'submenu_items'   => isset( $settings['submenu_items'] ) ? $settings['submenu_items'] : array(),
             'submenu_order'   => isset( $settings['submenu_order'] ) ? $settings['submenu_order'] : array(),
+            'submenu_parent'  => isset( $settings['submenu_parent'] ) ? $settings['submenu_parent'] : array(),
             'admin_bar_items' => isset( $settings['admin_bar_items'] ) ? $settings['admin_bar_items'] : array(),
             'menu_order'      => isset( $settings['menu_order'] ) ? $settings['menu_order'] : array(),
             'menu_groups'     => isset( $settings['menu_groups'] ) ? $settings['menu_groups'] : array(),
@@ -154,7 +155,7 @@ class Menu_Customizer_Render {
         }
 
         // 只接受导出格式中的已知键，避免导入任意设置键污染选项。
-        $allowed_keys    = array( 'menu_items', 'submenu_items', 'submenu_order', 'admin_bar_items', 'menu_order', 'menu_groups' );
+        $allowed_keys    = array( 'menu_items', 'submenu_items', 'submenu_order', 'submenu_parent', 'admin_bar_items', 'menu_order', 'menu_groups' );
         $filtered_import = array_intersect_key( $import_data, array_flip( $allowed_keys ) );
 
         if ( empty( $filtered_import ) ) {

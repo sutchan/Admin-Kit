@@ -3,12 +3,22 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
-## [Unreleased]
+## [3.2.0] - 2026-12-14
 
 ### 新增（Added）
 
 - feat(admin-ui): 新增第 9 个设置 Tab「界面定制」（`ui`），支持角色作用域（`role_scope`，空值=所有登录用户），并新增 15 个设置字段；后台可按开关隐藏更新通知、屏幕选项、帮助标签，自定义页脚文案与后台 CSS，移除后台标题中的 WordPress 后缀，控制前台 feed / WLW / RSD 链接、外观菜单新建/删除入口、文章固定链接按钮与登录页 CSS。
 - feat(admin-ui): 新增 `AdminUi` 模块（主类 + 后台/前台任务 trait），按角色作用域注册钩子；关闭时零副作用，前台 head 精简不受角色作用域限制。
+- feat(admin-ui): 新增 Metabox 管理器（`admin_kit_ui_metabox_rules`），在仪表盘与文章/页面/CPT 编辑页发现、隐藏、改名或默认折叠 Metabox；规则数量上限 500，ID/标题/布尔值全部白名单清洗。
+- feat(admin-ui): 新增管理工具栏定制（`admin_kit_ui_admin_bar_items`），支持节点排序、隐藏、改名、链接、父子层级、自定义节点、新窗口与「全部/仅后台/仅前台」生效范围；父子层级超过 4 级时自动回退为顶级节点。
+- feat(menu): 侧边菜单支持子菜单跨父级拖拽、自定义链接、分隔线、自定义子菜单、权限声明与「隐藏所有可见项」批量操作；保存时同步 `submenu_parent`，导入/导出加入该键。
+- feat(menu): `apply_menu_groups` 从排序 trait 拆分为 `MenuCustomizerTreeGroupTasks`，保持公开 API 不变并将单文件控制在 200 行以内。
+
+### 修复（Fixes）
+
+- fix(admin-ui): Metabox 隐藏按原始数组键删除，避免大小写或清洗后的 ID 与原键不一致导致隐藏失效；改名同样按原始键定位。
+- fix(admin-ui): 管理工具栏在应用规则前按 `is_admin()` 过滤上下文，前后台分别生效；新增父子深度校验，避免非法层级。
+- fix(menu): 自定义菜单项只在 `custom` 标记存在时注入，URL / 权限 / 图标分别经 `esc_url_raw()` / `sanitize_key()` / 白名单清洗；子菜单移动在隐藏规则之前执行，避免目标父级被提前移除。
 
 ### 修复（Fixes）
 
@@ -17,9 +27,12 @@
 
 ### 测试与 CI（Tests & CI）
 
-- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充，PHPUnit **130 → 160 tests**、**496 → 720 assertions**；行覆盖率 **32.55% → 73.03%**（3046/4171 statements）。
-- test(admin-ui): 新增 `AdminUITest` 覆盖默认值合并、角色作用域解析、后台 CSS/页脚/标题/固定链接过滤、登录 CSS 入队与 head 链接移除；PHPUnit 更新为 **166 tests / 844 assertions**。
-- i18n(admin-ui): 重建 POT/PO/MO，语言包条目由 **221 → 254**，`zh_CN` 与 `en_US` 均 100% 已翻译、0 fuzzy、0 obsolete。
+- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充；当前 PHPUnit **172 tests / 868 assertions**，行覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为阻断。
+- test(plugin-check): 干净发布包（`git archive`，已排除测试桩与测试目录）Plugin Check **0 error**；PHPCS **193 文件 0 error / 0 warning**，PHP lint **193 文件 0 失败**。
+- i18n: POT/PO/MO 重建为 **305 条**，zh_CN 与 en_US 均 100% 已翻译、0 fuzzy、0 obsolete。
+- test(admin-ui): 新增 `AdminUiManagersTest` 覆盖 Metabox 规则清洗/隐藏/改名/默认折叠、工具栏上下文与深度、菜单跨父级移动与自定义链接；PHPUnit 更新为 **172 tests / 868 assertions**，行覆盖率 **71.80%**（3583/4990 statements）。
+- i18n(admin-ui): 重建 POT/PO/MO，语言包条目由 **254 → 305**，`zh_CN` 与 `en_US` 均 100% 已翻译、0 fuzzy。
+- test(runtime): 新增真实 WordPress 运行时冒烟：Metabox 隐藏/改名/折叠、工具栏隐藏/改名、菜单跨父级移动/自定义链接、设置页 9 Tab 与三个管理器面板 ID 全部通过；PHP 语法 **193 文件 0 失败**。
 - test(regression): 新增 oEmbed 非默认优先级移除、菜单核心排序过滤器两组回归测试。
 - ci(coverage): 覆盖率 job 移除 `continue-on-error`，阈值步骤改为 `exit $s` 并输出 `::error::`，门禁恢复为阻断（70%）。
 

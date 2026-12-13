@@ -8,14 +8,14 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T22:37:27+08:00\n"
-"Project-Id-Version: Admin Kit 3.1.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/AdminKit\n"
+"POT-Creation-Date: 2026-12-13T17:17:38+00:00\n"
+"Project-Id-Version: Admin Kit 3.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-kit\n"
 "X-Domain: admin-kit\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: admin-kit.php:5
+#: admin-kit.php:3
 #: includes/admin-kit-core-admin-functions.php:156
 #: includes/modules/admin/classes/class-admin-kit-dashboard-widget-tasks.php:46
 #: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:34
@@ -24,22 +24,22 @@ msgid "Admin Kit"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: admin-kit.php:7
+#: admin-kit.php:4
 msgid "https://github.com/sutchan/Admin-Kit"
 msgstr ""
 
 #. Description of the plugin
-#: admin-kit.php:9
+#: admin-kit.php:5
 msgid "A comprehensive WordPress admin cleanup and optimization plugin"
 msgstr ""
 
 #. Author of the plugin
-#: admin-kit.php:13
+#: admin-kit.php:7
 msgid "Tanox"
 msgstr ""
 
 #. Author URI of the plugin
-#: admin-kit.php:15
+#: admin-kit.php:8
 msgid "https://github.com/Tanox"
 msgstr ""
 
@@ -89,14 +89,136 @@ msgstr ""
 msgid "Reset Settings"
 msgstr ""
 
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:34
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:34
 #: includes/modules/admin/classes/class-admin-kit-dashboard-ajax-tasks.php:38
 #: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:39
 msgid "Invalid nonce"
 msgstr ""
 
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:39
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:39
 #: includes/modules/admin/classes/class-admin-kit-dashboard-ajax-tasks.php:43
 #: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:44
 msgid "Insufficient permissions"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:50
+msgid "Admin bar settings saved."
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:54
+msgid "Failed to save admin bar settings."
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:31
+msgid "Admin Toolbar"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:32
+msgid "Edit the toolbar shown on the front end and in wp-admin. Rows are read from the current toolbar; use the arrows to reorder, uncheck Hide to keep a node, or add a custom link below."
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:33
+msgid "Refresh node list"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:37
+msgid "Order"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:38
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:52
+msgid "Node ID"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:39
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:53
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:77
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:66
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:92
+msgid "Title"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:40
+msgid "Link"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:41
+msgid "Parent"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:42
+msgid "Context"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:43
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:78
+msgid "Hide"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:44
+msgid "New tab"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:45
+msgid "Actions"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:50
+msgid "Add custom node"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:55
+msgid "Parent ID (optional)"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:56
+msgid "Add node"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:59
+msgid "Save toolbar settings"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:50
+msgid "Metabox settings saved."
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:54
+msgid "Failed to save metabox settings."
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:31
+msgid "Dashboard"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:46
+msgid "Metabox Manager"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:47
+msgid "Hide, rename or collapse dashboard widgets and post editor boxes. Open the Dashboard or a post editor once so the plugin can discover available boxes."
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:76
+msgid "Box ID"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:79
+msgid "Collapse"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:102
+msgid "Add a rule manually:"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:109
+msgid "Add rule"
+msgstr ""
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:113
+msgid "Save Metabox settings"
 msgstr ""
 
 #: includes/modules/admin/classes/class-admin-kit-dashboard-data.php:56
@@ -328,6 +450,7 @@ msgid "Role duplicated successfully"
 msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:87
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:178
 msgid "Saving..."
 msgstr ""
 
@@ -370,6 +493,46 @@ msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:148
 msgid "Failed to reset menu settings."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:149
+msgid "Hide every visible menu and submenu? Use Reset to restore."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:179
+msgid "Saved."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:180
+msgid "Failed to save settings."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:181
+msgid "Open the Dashboard or a post editor once before adding a manual rule."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:182
+msgid "That metabox ID already exists in this scope."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:183
+msgid "No toolbar nodes were found. Reload the page and try again."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:184
+msgid "That node ID already exists."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:185
+msgid "All screens"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:186
+msgid "wp-admin only"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:187
+msgid "Front end only"
 msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:32
@@ -796,77 +959,137 @@ msgstr ""
 msgid "Load an extra stylesheet on the login page. Use a full URL to a CSS file."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:39
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:59
+msgid "Custom links and separators"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:60
+msgid "Add a top-level link or submenu link, or insert a separator. Capability defaults to read."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:64
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:117
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:163
+msgid "Show"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:65
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:91
+msgid "Slug"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:67
+msgid "URL"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:68
+msgid "Parent slug"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:69
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:95
+msgid "Separator"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:70
+msgid "Capability"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:71
+msgid "Remove"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:94
+msgid "Parent slug (optional)"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:96
+msgid "Add custom item"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:99
+msgid "Hide all visible items"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:100
+msgid "Hides every unprotected menu and submenu, then saves. Use Reset to restore."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:41
 msgid "Menu customizer is not available."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:53
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:55
 msgid "Admin Menu Manager"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:55
-msgid "Drag to reorder top-level menus, then uncheck items to hide them. Settings and this plugin page are protected from being hidden."
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:57
+msgid "Drag to reorder top-level menus, drag a submenu into another parent to move it, then uncheck items to hide them. Settings and this plugin page are protected from being hidden."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:59
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:66
+#, php-format
+msgid "Admin UI role scope: %s. Menu changes still apply to every role."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:67
+msgid "Admin UI role scope: all logged-in users."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:73
 msgid "Expand all"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:60
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:74
 msgid "Collapse all"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:65
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:79
 msgid "No admin menu items were found. Open this page after the admin menu is initialized."
 msgstr ""
 
 #. translators: %s: admin menu item title.
 #. translators: %s: admin submenu item title.
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:83
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:138
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:97
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:152
 #, php-format
 msgid "Show %s"
 msgstr ""
 
 #. translators: %d: number of submenu items.
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:85
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:99
 #, php-format
 msgid "%d submenus"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:92
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:106
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:94
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:108
 msgid "Toggle submenu"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:103
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:149
-msgid "Show"
-msgstr ""
-
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:108
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:154
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:122
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:168
 msgid "Protected"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:114
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:158
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:128
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:172
 msgid "Move up"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:115
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:159
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:129
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:173
 msgid "Move down"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:172
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:188
 msgid "Save menu settings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:173
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:189
 msgid "Reset menu settings"
 msgstr ""
 
@@ -903,7 +1126,7 @@ msgstr ""
 msgid "Admin UI"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-page.php:172
+#: includes/modules/admin/settings/class-admin-kit-settings-page.php:180
 msgid "Save Changes"
 msgstr ""
 

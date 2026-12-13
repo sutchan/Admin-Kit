@@ -1,22 +1,22 @@
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: Admin Kit 3.1.1\n"
-"Report-Msgid-Bugs-To: https://github.com/sutchan/Admin-Kit\n"
-"POT-Creation-Date: 2026-12-07 22:00+0800\n"
-"PO-Revision-Date: 2026-12-13T14:37:48+00:00\n"
-"Last-Translator: Tanox\n"
-"Language-Team: 简体中文\n"
-"Language: zh_CN\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+"Language-Team: 简体中文\n"
+"Last-Translator: Tanox\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-13T17:18:14+00:00\n"
+"POT-Creation-Date: 2026-12-07 22:00+0800\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: Admin Kit 3.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/sutchan/Admin-Kit\n"
 "X-Generator: polib 1.2.0\n"
 "X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e;esc_attr__;esc_attr_e;_x;_ex;_n:1,2;_nx:1,2;translate\n"
 
 #. Plugin Name of the plugin
-#: admin-kit.php:5 includes/admin-kit-core-admin-functions.php:156
+#: admin-kit.php:3
+#: includes/admin-kit-core-admin-functions.php:156
 #: includes/modules/admin/classes/class-admin-kit-dashboard-widget-tasks.php:46
 #: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:34
 #: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:35
@@ -24,22 +24,22 @@ msgid "Admin Kit"
 msgstr "Admin Kit"
 
 #. Plugin URI of the plugin
-#: admin-kit.php:7
+#: admin-kit.php:4
 msgid "https://github.com/sutchan/Admin-Kit"
 msgstr "https://github.com/sutchan/Admin-Kit"
 
 #. Description of the plugin
-#: admin-kit.php:9
+#: admin-kit.php:5
 msgid "A comprehensive WordPress admin cleanup and optimization plugin"
 msgstr "一个全面的 WordPress 后台清理与优化插件"
 
 #. Author of the plugin
-#: admin-kit.php:13
+#: admin-kit.php:7
 msgid "Tanox"
 msgstr "Tanox"
 
 #. Author URI of the plugin
-#: admin-kit.php:15
+#: admin-kit.php:8
 msgid "https://github.com/Tanox"
 msgstr "https://github.com/Tanox"
 
@@ -89,15 +89,137 @@ msgstr "资源优化"
 msgid "Reset Settings"
 msgstr "重置设置"
 
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:34
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:34
 #: includes/modules/admin/classes/class-admin-kit-dashboard-ajax-tasks.php:38
 #: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:39
 msgid "Invalid nonce"
 msgstr "安全令牌无效"
 
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:39
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:39
 #: includes/modules/admin/classes/class-admin-kit-dashboard-ajax-tasks.php:43
 #: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:44
 msgid "Insufficient permissions"
 msgstr "权限不足"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:50
+msgid "Admin bar settings saved."
+msgstr "工具栏设置已保存。"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:54
+msgid "Failed to save admin bar settings."
+msgstr "保存工具栏设置失败。"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:31
+msgid "Admin Toolbar"
+msgstr "管理工具栏"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:32
+msgid "Edit the toolbar shown on the front end and in wp-admin. Rows are read from the current toolbar; use the arrows to reorder, uncheck Hide to keep a node, or add a custom link below."
+msgstr "编辑前台与后台显示的管理工具栏。表格从当前工具栏读取节点；用箭头排序，取消勾选“隐藏”保留节点，或在下方添加自定义链接。"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:33
+msgid "Refresh node list"
+msgstr "刷新节点列表"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:37
+msgid "Order"
+msgstr "排序"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:38
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:52
+msgid "Node ID"
+msgstr "节点 ID"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:39
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:53
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:77
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:66
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:92
+msgid "Title"
+msgstr "标题"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:40
+msgid "Link"
+msgstr "链接"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:41
+msgid "Parent"
+msgstr "父级"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:42
+msgid "Context"
+msgstr "生效范围"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:43
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:78
+msgid "Hide"
+msgstr "隐藏"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:44
+msgid "New tab"
+msgstr "新窗口"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:45
+msgid "Actions"
+msgstr "操作"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:50
+msgid "Add custom node"
+msgstr "添加自定义节点"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:55
+msgid "Parent ID (optional)"
+msgstr "父级 ID（可选）"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:56
+msgid "Add node"
+msgstr "添加节点"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php:59
+msgid "Save toolbar settings"
+msgstr "保存工具栏设置"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:50
+msgid "Metabox settings saved."
+msgstr "Metabox 设置已保存。"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:54
+msgid "Failed to save metabox settings."
+msgstr "保存 Metabox 设置失败。"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:31
+msgid "Dashboard"
+msgstr "仪表盘"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:46
+msgid "Metabox Manager"
+msgstr "Metabox 管理器"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:47
+msgid "Hide, rename or collapse dashboard widgets and post editor boxes. Open the Dashboard or a post editor once so the plugin can discover available boxes."
+msgstr "隐藏、重命名或折叠仪表盘小工具与文章编辑页 Metabox。请先打开一次仪表盘或文章编辑页，插件才能发现可用项目。"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:76
+msgid "Box ID"
+msgstr "Metabox ID"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:79
+msgid "Collapse"
+msgstr "折叠"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:102
+msgid "Add a rule manually:"
+msgstr "手动添加规则："
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:109
+msgid "Add rule"
+msgstr "添加规则"
+
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php:113
+msgid "Save Metabox settings"
+msgstr "保存 Metabox 设置"
 
 #: includes/modules/admin/classes/class-admin-kit-dashboard-data.php:56
 msgid "Not available"
@@ -163,9 +285,7 @@ msgid "Two-Factor Authentication"
 msgstr "双重身份验证"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:48
-msgid ""
-"Please enter the 6-digit code from your authenticator app, or one unused "
-"recovery code, together with your username and password."
+msgid "Please enter the 6-digit code from your authenticator app, or one unused recovery code, together with your username and password."
 msgstr "请同时输入用户名、密码，以及验证器 App 的 6 位动态码或一个未使用的恢复码。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-auth-tasks.php:50
@@ -215,19 +335,15 @@ msgid "Two-factor authentication can only be managed by the account owner."
 msgstr "双重身份验证只能由账户本人管理。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:60
-msgid ""
-"Reset two-factor authentication for this account (use when the user has lost"
-" access to their authenticator)."
+msgid "Reset two-factor authentication for this account (use when the user has lost access to their authenticator)."
 msgstr "重置此账户的双重身份验证（用户无法访问验证器时使用）。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:102
-msgid ""
-"Disable two-factor authentication for this account (current code required)."
+msgid "Disable two-factor authentication for this account (current code required)."
 msgstr "为此账户禁用双重身份验证（需要当前验证码）。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:107
-msgid ""
-"Generate new recovery codes (current code required; old codes stop working)."
+msgid "Generate new recovery codes (current code required; old codes stop working)."
 msgstr "重新生成恢复码（需要当前动态码或恢复码；旧恢复码将失效）。"
 
 #. translators: %d: number of unused recovery codes.
@@ -241,9 +357,7 @@ msgid "Enable two-factor authentication for this account."
 msgstr "为此账户启用双重身份验证。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:127
-msgid ""
-"First save the profile to generate your secret, then add it to your "
-"authenticator app and enter the current 6-digit code to finish enabling."
+msgid "First save the profile to generate your secret, then add it to your authenticator app and enter the current 6-digit code to finish enabling."
 msgstr "请先保存个人资料以生成密钥，再将其添加到身份验证器应用，并输入当前的 6 位验证码完成启用。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:130
@@ -251,9 +365,7 @@ msgid "Authentication Code"
 msgstr "验证码"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:137
-msgid ""
-"Save these recovery codes now. Each code works once and will not be shown "
-"again."
+msgid "Save these recovery codes now. Each code works once and will not be shown again."
 msgstr "请立即保存这些恢复码。每个恢复码只能使用一次，关闭页面后不再显示。"
 
 #: includes/modules/admin/classes/class-admin-kit-login-two-factor-profile-tasks.php:144
@@ -338,6 +450,7 @@ msgid "Role duplicated successfully"
 msgstr "角色复制成功"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:87
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:178
 msgid "Saving..."
 msgstr "保存中…"
 
@@ -382,14 +495,52 @@ msgstr "菜单设置已重置，正在刷新…"
 msgid "Failed to reset menu settings."
 msgstr "重置菜单设置失败。"
 
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:149
+msgid "Hide every visible menu and submenu? Use Reset to restore."
+msgstr "隐藏所有可见的菜单与子菜单？可使用“重置”恢复。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:179
+msgid "Saved."
+msgstr "已保存。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:180
+msgid "Failed to save settings."
+msgstr "保存设置失败。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:181
+msgid "Open the Dashboard or a post editor once before adding a manual rule."
+msgstr "添加手动规则前，请先打开一次仪表盘或文章编辑页。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:182
+msgid "That metabox ID already exists in this scope."
+msgstr "该 Metabox ID 已存在于当前范围。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:183
+msgid "No toolbar nodes were found. Reload the page and try again."
+msgstr "未找到工具栏节点。请刷新页面后重试。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:184
+msgid "That node ID already exists."
+msgstr "该节点 ID 已存在。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:185
+msgid "All screens"
+msgstr "全部页面"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:186
+msgid "wp-admin only"
+msgstr "仅后台"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:187
+msgid "Front end only"
+msgstr "仅前台"
+
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:32
 msgid "Show Dashboard Widget"
 msgstr "显示仪表盘小部件"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:32
-msgid ""
-"Show the Admin Kit overview widget on the dashboard. Uncheck it to remove "
-"the widget entirely."
+msgid "Show the Admin Kit overview widget on the dashboard. Uncheck it to remove the widget entirely."
 msgstr "在仪表盘显示 Admin Kit 概览小部件。取消勾选可完全移除该小部件。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:35
@@ -429,9 +580,7 @@ msgid "Clean Admin Bar"
 msgstr "清理管理工具栏"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:50
-msgid ""
-"Remove site name, comments, new content and similar nodes from the admin "
-"bar."
+msgid "Remove site name, comments, new content and similar nodes from the admin bar."
 msgstr "从管理工具栏移除站点名称、评论、新建内容等节点。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:51
@@ -503,8 +652,7 @@ msgid "Restrict Admin Access"
 msgstr "限制后台访问"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:76
-msgid ""
-"Redirect users without the manage_options capability away from wp-admin."
+msgid "Redirect users without the manage_options capability away from wp-admin."
 msgstr "将没有 manage_options 权限的用户重定向离开后台。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:77
@@ -520,8 +668,7 @@ msgid "Restricted Pages"
 msgstr "受限页面"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:78
-msgid ""
-"One admin page slug per line (for example: tools.php, options-general.php)."
+msgid "One admin page slug per line (for example: tools.php, options-general.php)."
 msgstr "每行一个后台页面 slug（例如 tools.php、options-general.php）。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:79
@@ -529,9 +676,7 @@ msgid "Restrict Privileged Features"
 msgstr "限制特权功能"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:79
-msgid ""
-"Remove plugin, theme and import/export capabilities from users who cannot "
-"manage options."
+msgid "Remove plugin, theme and import/export capabilities from users who cannot manage options."
 msgstr "对不具备管理选项权限的用户移除插件、主题及导入导出能力。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:82
@@ -555,8 +700,7 @@ msgid "Restrict REST API"
 msgstr "限制 REST API"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:84
-msgid ""
-"Return 403 for anonymous REST requests; authenticated users are unaffected."
+msgid "Return 403 for anonymous REST requests; authenticated users are unaffected."
 msgstr "匿名 REST 请求返回 403；已登录用户不受影响。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:85
@@ -564,9 +708,7 @@ msgid "Enable Two-Factor Auth"
 msgstr "启用双重身份验证"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:85
-msgid ""
-"Require a TOTP code at login for accounts with two-factor enabled in their "
-"profile."
+msgid "Require a TOTP code at login for accounts with two-factor enabled in their profile."
 msgstr "对已在个人资料中启用双重身份验证的账户，登录时要求 TOTP 验证码。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:88
@@ -574,8 +716,7 @@ msgid "Login CAPTCHA"
 msgstr "登录验证码"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:88
-msgid ""
-"Require an image CAPTCHA on the login form (requires the GD extension)."
+msgid "Require an image CAPTCHA on the login form (requires the GD extension)."
 msgstr "登录表单要求图片验证码（需要 GD 扩展）。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:89
@@ -615,9 +756,7 @@ msgid "Login Background URL"
 msgstr "登录页背景地址"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:117
-msgid ""
-"Set a full background image for the login page. Leave empty to keep the "
-"default."
+msgid "Set a full background image for the login page. Leave empty to keep the default."
 msgstr "为登录页设置完整背景图，留空保持默认。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:118
@@ -665,9 +804,7 @@ msgid "Auto Run Diagnostics"
 msgstr "自动运行诊断"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:125
-msgid ""
-"Refresh the health report automatically on dashboard load (cached for 12 "
-"hours)."
+msgid "Refresh the health report automatically on dashboard load (cached for 12 hours)."
 msgstr "仪表盘加载时自动刷新健康报告（缓存 12 小时）。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:126
@@ -707,9 +844,7 @@ msgid "Role Scope"
 msgstr "应用角色"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:144
-msgid ""
-"One role slug per line (or comma separated). Leave empty to apply to every "
-"logged-in user. Only admin-side customizations are scoped."
+msgid "One role slug per line (or comma separated). Leave empty to apply to every logged-in user. Only admin-side customizations are scoped."
 msgstr "每行一个角色别名（也可用逗号分隔）。留空则对所有已登录用户生效；仅作用于后台界面。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:145
@@ -741,9 +876,7 @@ msgid "Admin Footer Text"
 msgstr "后台页脚文案"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:148
-msgid ""
-"Replace the default admin footer text. Basic HTML is allowed. Leave empty to"
-" keep the default."
+msgid "Replace the default admin footer text. Basic HTML is allowed. Leave empty to keep the default."
 msgstr "替换默认后台页脚文案，允许基础 HTML。留空则保留默认。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:149
@@ -775,9 +908,7 @@ msgid "Hide Extra Feed Links"
 msgstr "隐藏额外 Feed 链接"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:152
-msgid ""
-"Remove category, tag, author and other extra feed links from the front-end "
-"head."
+msgid "Remove category, tag, author and other extra feed links from the front-end head."
 msgstr "移除前台 head 中的分类、标签、作者等额外 Feed 链接。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:153
@@ -825,85 +956,140 @@ msgid "Login CSS URL"
 msgstr "登录页 CSS 地址"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:158
-msgid ""
-"Load an extra stylesheet on the login page. Use a full URL to a CSS file."
+msgid "Load an extra stylesheet on the login page. Use a full URL to a CSS file."
 msgstr "在登录页加载额外的样式表。请填写 CSS 文件的完整 URL。"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:39
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:59
+msgid "Custom links and separators"
+msgstr "自定义链接与分隔线"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:60
+msgid "Add a top-level link or submenu link, or insert a separator. Capability defaults to read."
+msgstr "添加顶级链接、子菜单链接或分隔线。权限默认 read。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:64
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:117
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:163
+msgid "Show"
+msgstr "显示"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:65
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:91
+msgid "Slug"
+msgstr "别名"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:67
+msgid "URL"
+msgstr "链接地址"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:68
+msgid "Parent slug"
+msgstr "父级别名"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:69
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:95
+msgid "Separator"
+msgstr "分隔线"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:70
+msgid "Capability"
+msgstr "权限"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:71
+msgid "Remove"
+msgstr "移除"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:94
+msgid "Parent slug (optional)"
+msgstr "父级别名（可选）"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:96
+msgid "Add custom item"
+msgstr "添加自定义项"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:99
+msgid "Hide all visible items"
+msgstr "隐藏所有可见项"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab-custom-tasks.php:100
+msgid "Hides every unprotected menu and submenu, then saves. Use Reset to restore."
+msgstr "隐藏所有未受保护的菜单与子菜单后保存。可使用“重置”恢复。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:41
 msgid "Menu customizer is not available."
 msgstr "菜单定制器不可用。"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:53
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:55
 msgid "Admin Menu Manager"
 msgstr "后台菜单管理"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:55
-msgid ""
-"Drag to reorder top-level menus, then uncheck items to hide them. Settings "
-"and this plugin page are protected from being hidden."
-msgstr "拖拽调整顶级菜单顺序，取消勾选即可隐藏；「设置」与本插件页面受保护，无法隐藏。"
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:57
+msgid "Drag to reorder top-level menus, drag a submenu into another parent to move it, then uncheck items to hide them. Settings and this plugin page are protected from being hidden."
+msgstr "拖拽调整顶级菜单顺序，把子菜单拖到其他父级即可移动，取消勾选可隐藏。设置页与本插件页面受保护，无法隐藏。"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:59
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:66
+#, php-format
+msgid "Admin UI role scope: %s. Menu changes still apply to every role."
+msgstr "后台界面角色范围：%s。菜单修改仍对所有角色生效。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:67
+msgid "Admin UI role scope: all logged-in users."
+msgstr "后台界面角色范围：所有已登录用户。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:73
 msgid "Expand all"
 msgstr "全部展开"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:60
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:74
 msgid "Collapse all"
 msgstr "全部收起"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:65
-msgid ""
-"No admin menu items were found. Open this page after the admin menu is "
-"initialized."
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:79
+msgid "No admin menu items were found. Open this page after the admin menu is initialized."
 msgstr "未找到后台菜单项，请在后台菜单初始化后打开此页面。"
 
 #. translators: %s: admin menu item title.
 #. translators: %s: admin submenu item title.
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:83
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:138
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:97
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:152
 #, php-format
 msgid "Show %s"
 msgstr "显示 %s"
 
 #. translators: %d: number of submenu items.
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:85
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:99
 #, php-format
 msgid "%d submenus"
 msgstr "%d 个子菜单"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:92
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:106
 msgid "Drag to reorder"
 msgstr "拖拽排序"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:94
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:108
 msgid "Toggle submenu"
 msgstr "展开/收起子菜单"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:103
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:149
-msgid "Show"
-msgstr "显示"
-
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:108
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:154
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:122
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:168
 msgid "Protected"
 msgstr "受保护"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:114
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:158
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:128
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:172
 msgid "Move up"
 msgstr "上移"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:115
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:159
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:129
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:173
 msgid "Move down"
 msgstr "下移"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:172
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:188
 msgid "Save menu settings"
 msgstr "保存菜单设置"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:173
+#: includes/modules/admin/settings/class-admin-kit-settings-menu-tab.php:189
 msgid "Reset menu settings"
 msgstr "重置菜单设置"
 
@@ -940,7 +1126,7 @@ msgstr "诊断"
 msgid "Admin UI"
 msgstr "界面定制"
 
-#: includes/modules/admin/settings/class-admin-kit-settings-page.php:172
+#: includes/modules/admin/settings/class-admin-kit-settings-page.php:180
 msgid "Save Changes"
 msgstr "保存更改"
 
@@ -985,8 +1171,7 @@ msgid "Configure performance optimization settings for Admin Kit plugin."
 msgstr "配置 Admin Kit 插件的性能优化设置。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:59
-msgid ""
-"Configure admin access and login attempt restrictions for Admin Kit plugin."
+msgid "Configure admin access and login attempt restrictions for Admin Kit plugin."
 msgstr "配置 Admin Kit 插件的后台访问与登录失败限制。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:68
@@ -1002,9 +1187,7 @@ msgid "Configure built-in site health diagnostics."
 msgstr "配置内置的站点健康诊断。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:95
-msgid ""
-"Customize the admin interface for selected roles. Empty role scope applies "
-"to every logged-in user."
+msgid "Customize the admin interface for selected roles. Empty role scope applies to every logged-in user."
 msgstr "按角色定制后台界面。角色范围留空时对所有已登录用户生效。"
 
 #: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:121
@@ -1020,27 +1203,19 @@ msgid "WordPress version is below the supported 5.0."
 msgstr "WordPress 版本低于支持的 5.0。"
 
 #: includes/modules/core/classes/class-admin-kit-diagnostics-health-checks-tasks.php:46
-msgid ""
-"Debug mode is displaying errors on screen; disable WP_DEBUG_DISPLAY in "
-"production."
+msgid "Debug mode is displaying errors on screen; disable WP_DEBUG_DISPLAY in production."
 msgstr "调试模式正在页面上显示错误；生产环境请关闭 WP_DEBUG_DISPLAY。"
 
 #: includes/modules/core/classes/class-admin-kit-diagnostics-health-checks-tasks.php:51
-msgid ""
-"Anonymous REST API requests are allowed; enable the REST restriction in "
-"Security settings."
+msgid "Anonymous REST API requests are allowed; enable the REST restriction in Security settings."
 msgstr "当前允许匿名 REST API 请求；请在「安全」设置中启用 REST 限制。"
 
 #: includes/modules/core/classes/class-admin-kit-diagnostics-health-checks-tasks.php:56
-msgid ""
-"Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA "
-"enforcement is skipped to avoid locking users out."
+msgid "Login CAPTCHA is enabled but the GD extension is unavailable; CAPTCHA enforcement is skipped to avoid locking users out."
 msgstr "登录验证码已启用，但服务器未安装 GD 扩展；为避免用户无法登录，已跳过验证码强制校验。"
 
 #: includes/modules/core/classes/class-admin-kit-diagnostics-health-checks-tasks.php:60
-msgid ""
-"XML-RPC is enabled; disable it in Security settings unless a client depends "
-"on it."
+msgid "XML-RPC is enabled; disable it in Security settings unless a client depends on it."
 msgstr "XML-RPC 已启用；除非有客户端依赖，否则请在「安全」设置中关闭。"
 
 #: includes/modules/core/classes/class-admin-kit-diagnostics-health.php:137

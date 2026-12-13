@@ -4,7 +4,7 @@
  * 拖拽排序、上下移动、子菜单展开、显示状态与设置表单联动。
  *
  * @package AdminKit
- * @version 3.1.1
+ * @version 3.2.0
  * @author Tanox
  * @since 1.10.0
  */
@@ -14,10 +14,14 @@
 
     var Menu = window.AdminKit && window.AdminKit.Menu;
     var dragged = null;
+    var subDragged = null;
 
     function clearDragState() {
         $('#admin-kit-menu-list .admin-kit-menu-item').removeClass('dragging drag-over-top drag-over-bottom');
+        $('#admin-kit-menu-list .admin-kit-menu-subitem').removeClass('dragging');
+        $('#admin-kit-menu-list .admin-kit-menu-sublist').removeClass('drag-over');
         dragged = null;
+        subDragged = null;
     }
 
     function bindDragAndDrop() {
@@ -66,6 +70,52 @@
                 $target.after(dragged);
             } else {
                 $target.before(dragged);
+            }
+
+            clearDragState();
+        });
+
+        $list.on('dragstart', '.admin-kit-menu-subitem', function (event) {
+            subDragged = this;
+            event.stopPropagation();
+
+            if (event.originalEvent && event.originalEvent.dataTransfer) {
+                event.originalEvent.dataTransfer.effectAllowed = 'move';
+            }
+
+            $(this).addClass('dragging');
+        });
+
+        $list.on('dragover', '.admin-kit-menu-sublist', function (event) {
+            if (!subDragged) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+            $(this).addClass('drag-over');
+        });
+
+        $list.on('dragleave', '.admin-kit-menu-sublist', function () {
+            $(this).removeClass('drag-over');
+        });
+
+        $list.on('drop', '.admin-kit-menu-sublist', function (event) {
+            if (!subDragged) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            var $listItem = $(this);
+            var parent = String($listItem.attr('data-parent') || '');
+            var child = String($(subDragged).attr('data-slug') || '');
+
+            if (parent && child && parent !== child) {
+                $(subDragged).attr('data-parent', parent);
+                $listItem.append(subDragged);
+                $listItem.prop('hidden', false);
             }
 
             clearDragState();
@@ -125,6 +175,44 @@
 
         $('#admin-kit-menu-list').on('change', '.admin-kit-menu-visible, .admin-kit-menu-sub-visible', function () {
             $(this).closest('li').toggleClass('is-hidden', !this.checked);
+        });
+
+        $('#admin-kit-menu-hide-all').on('click', function () {
+            if (!window.confirm(Menu.messages ? Menu.messages.confirmHideAll : 'Hide all visible menu items?')) {
+                return;
+            }
+
+            $('.admin-kit-menu-visible:not(:disabled), .admin-kit-menu-sub-visible:not(:disabled)')
+                .prop('checked', false)
+                .trigger('change');
+            Menu.save();
+        });
+
+        $('#admin-kit-menu-custom-add').on('click', function () {
+            var slug = $.trim(String($('#admin-kit-menu-custom-new-slug').val() || '')).replace(/[^a-zA-Z0-9_-]/g, '-');
+            var title = $.trim(String($('#admin-kit-menu-custom-new-title').val() || ''));
+            var url = $.trim(String($('#admin-kit-menu-custom-new-url').val() || ''));
+            var parent = $.trim(String($('#admin-kit-menu-custom-new-parent').val() || ''));
+
+            if (!slug || (!url && !$('#admin-kit-menu-custom-new-separator').is(':checked'))) {
+                return;
+            }
+
+            var $row = $($('#admin-kit-menu-custom-template').html());
+            $row.attr('data-slug', slug);
+            $row.find('.admin-kit-menu-custom-slug-text').text(slug);
+            $row.find('.admin-kit-menu-custom-title').val(title || slug);
+            $row.find('.admin-kit-menu-custom-url').val(url);
+            $row.find('.admin-kit-menu-custom-parent').val(parent);
+            $row.find('.admin-kit-menu-custom-separator').prop('checked', $('#admin-kit-menu-custom-new-separator').is(':checked'));
+            $('#admin-kit-menu-custom-list').append($row);
+
+            $('#admin-kit-menu-custom-new-slug, #admin-kit-menu-custom-new-title, #admin-kit-menu-custom-new-url, #admin-kit-menu-custom-new-parent').val('');
+            $('#admin-kit-menu-custom-new-separator').prop('checked', false);
+        });
+
+        $('#admin-kit-menu-custom-list').on('click', '.admin-kit-menu-custom-remove', function () {
+            $(this).closest('tr').remove();
         });
     }
 

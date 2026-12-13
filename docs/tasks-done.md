@@ -1,6 +1,6 @@
 # Admin Kit 已完成任务归档
 
-> **适用基线**：3.1.1　|　**更新日期**：2026-12-12　|　**状态**：历史归档
+> **适用基线**：3.2.0　|　**更新日期**：2026-12-12　|　**状态**：历史归档
 > 归档日期：2026-11-05 · 最近补充：2026-12-12 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见 `.github/CONTRIBUTING.md`（原根 `CONTRIBUTING.md` 已删除）；文档索引见 `docs/README.md`。
@@ -625,6 +625,22 @@
 | 修复 2 | `MenuCustomizerTreeOrderTasks::register_core_menu_order()` / `filter_core_menu_order()`：注册 `custom_menu_order` 与 `menu_order` 过滤器，解决 `wp-admin/includes/menu.php` 的 `sort_menu()` 覆盖已保存顺序的问题 |
 | 验证 | PHPUnit **160 tests / 720 assertions** 全绿；覆盖率 **73.03%**（3046/4171 statements）；PHPCS **174 文件 0 error / 0 warning**；修改文件 PHP lint 通过；CI run `49080014411` **11 个 job 全绿** |
 | 文档 | `CHANGELOG.md` `[Unreleased]` 记录两处修复与真机验证；`docs/tasks.md` 更新基线数字并归档本项 |
+
+---
+
+## 二十五、Admin UI 定制 P2/P3（AUI-008/009/010，已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-14 +08:00 |
+| 版本 | 3.2.0 |
+| Metabox（AUI-008） | `AdminUi_Metabox` 单例；`admin_kit_ui_metabox_rules` 规则、`admin_kit_ui_metabox_registry` 发现结果；仪表盘 `wp_dashboard_setup` 998/999 与编辑页 `add_meta_boxes` 998/999 收集/应用；按角色作用域隐藏、改名、默认折叠；AJAX `admin_kit_save_ui_metabox_rules`；设置页表格与手动加规则 |
+| 管理工具栏（AUI-009） | `AdminUi_Admin_Bar`；`admin_kit_ui_admin_bar_items`；`admin_bar_menu` 9999 隐藏/改名/链接/父子节点/自定义节点，移除后按序重建；`context` 支持 all/admin/front；父子深度 >3 自动回退顶级；AJAX `admin_kit_save_ui_admin_bar_items` |
+| 侧边菜单（AUI-010） | `MenuCustomizerTreeAdvancedTasks` 提供 `apply_submenu_moves()` 与 `add_custom_items()`；`submenu_parent` 支持跨父级移动；自定义链接、分隔线、自定义子菜单、`capability`；导出/导入兼容 `submenu_parent` |
+| 拆分 | `apply_menu_groups` 从 `class-admin-kit-menu-customizer-tree-order-tasks.php` 拆至 `class-admin-kit-menu-customizer-tree-group-tasks.php`；`Menu_Customizer_Tree` 引入 `MenuCustomizerTreeGroupTasks`；非测试 PHP 文件均 ≤200 行 |
+| 验证 | PHPUnit **172 tests / 868 assertions**；PHPCS **193 文件 0 error / 0 warning**；PHP lint **193 文件 0 失败**；覆盖率 **71.80%**（3583/4990 statements）；真实 WordPress + SQLite 冒烟：Metabox 隐藏/改名/折叠、工具栏隐藏/改名、菜单自定义、设置页区块全部 PASS |
+| 语言与文档 | 语言包 POT/PO/MO **305 条**，zh_CN 与 en_US 均 100% 已翻译、0 fuzzy、0 obsolete；`CHANGELOG.md`、`AdminKit/readme.txt`、`docs/specs/admin-ui-customization/spec.md` 与 `docs/tasks.md` 同步 |
+| 文档 | `docs/tasks.md` 移除 AUI-008/009/010，未完成项由 7 项收敛为 4 项 |
 
 ---
 

@@ -6,7 +6,7 @@
  * 显示/隐藏与受保护菜单提示。数据读写统一走 Menu_Customizer。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.1.1
+ * @version 3.2.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0
@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/class-admin-kit-settings-menu-tab-support-tasks.php';
+require_once __DIR__ . '/class-admin-kit-settings-menu-tab-custom-tasks.php';
 
 /**
  * 菜单管理 Tab 渲染类
@@ -26,6 +27,7 @@ require_once __DIR__ . '/class-admin-kit-settings-menu-tab-support-tasks.php';
 class Settings_Menu_Tab {
 
     use SettingsMenuTabSupportTasks;
+    use SettingsMenuTabCustomTasks;
 
     /**
      * 渲染菜单管理 Tab。
@@ -52,7 +54,19 @@ class Settings_Menu_Tab {
                 <div>
                     <h2><?php echo \esc_html__( 'Admin Menu Manager', 'admin-kit' ); ?></h2>
                     <p class="description">
-                        <?php echo \esc_html__( 'Drag to reorder top-level menus, then uncheck items to hide them. Settings and this plugin page are protected from being hidden.', 'admin-kit' ); ?>
+                        <?php echo \esc_html__( 'Drag to reorder top-level menus, drag a submenu into another parent to move it, then uncheck items to hide them. Settings and this plugin page are protected from being hidden.', 'admin-kit' ); ?>
+                    </p>
+                    <p class="description">
+                        <?php
+                        $all_settings = function_exists( 'admin_kit_get_settings' ) ? \admin_kit_get_settings() : array();
+                        $role_scope   = isset( $all_settings['ui']['role_scope'] ) ? (string) $all_settings['ui']['role_scope'] : '';
+                        echo \esc_html(
+                            '' !== $role_scope
+                                /* translators: %s: comma-separated role slugs. */
+                                ? sprintf( __( 'Admin UI role scope: %s. Menu changes still apply to every role.', 'admin-kit' ), $role_scope )
+                                : __( 'Admin UI role scope: all logged-in users.', 'admin-kit' )
+                        );
+                        ?>
                     </p>
                 </div>
                 <div class="admin-kit-menu-manager-tools">
@@ -117,7 +131,7 @@ class Settings_Menu_Tab {
                             </div>
 
                             <?php if ( ! empty( $children ) ) : ?>
-                                <ul class="admin-kit-menu-sublist" id="<?php echo \esc_attr( $sub_id ); ?>" hidden>
+                                <ul class="admin-kit-menu-sublist" id="<?php echo \esc_attr( $sub_id ); ?>" data-parent="<?php echo \esc_attr( $slug ); ?>" hidden>
                                     <?php foreach ( $children as $child_index => $child ) : ?>
                                         <?php
                                         if ( ! is_array( $child ) ) {
@@ -167,6 +181,8 @@ class Settings_Menu_Tab {
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
+
+            <?php $this->render_custom_items( $menu_items, $sub_items ); ?>
 
             <div class="admin-kit-menu-manager-actions">
                 <button type="button" class="button button-primary" id="admin-kit-menu-save"><?php echo \esc_html__( 'Save menu settings', 'admin-kit' ); ?></button>

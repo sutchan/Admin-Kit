@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.2.0
+Stable tag: 3.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,12 +80,16 @@ removed when the plugin is uninstalled.
 
 == Changelog ==
 
+= 3.2.1 =
+* Feature: optional settings-page capability switch (off by default) so site owners can delegate the settings page and the menu/Metabox/toolbar AJAX endpoints to a whitelisted capability such as edit_pages; with the switch off everything stays restricted to manage_options and unknown values fall back to manage_options.
+* Fix: the 3.2.0 package was built before this feature landed; 3.2.1 re-releases the same feature set with the capability switch included.
+* Tested: PHPUnit 177 tests / 893 assertions, PHPCS 0 errors / 0 warnings, Plugin Check 0 errors, coverage 71.80%.
+
 = 3.2.0 =
 * Feature: new "Admin UI" settings tab with role scoping, 15 appearance toggles, admin footer/title/CSS controls, head cleanup and login CSS.
 * Feature: Metabox Manager to hide, rename or collapse dashboard widgets and post editor boxes.
 * Feature: Admin Toolbar customizer with ordering, hiding, renaming, links, parent/child nodes, custom nodes and admin/front-end context.
 * Feature: advanced menu manager with cross-parent submenu drag, custom links, separators, custom submenu items and bulk hide.
-* Feature: optional settings-page capability switch (off by default) so site owners can delegate the settings page to a whitelisted capability such as edit_pages; the page stays restricted to manage_options when the switch is off.
 * Fix: menu group logic moved to its own trait; no runtime PHP file exceeds 200 lines.
 * Tested: PHPUnit 172 tests / 868 assertions, PHPCS 0 errors / 0 warnings, coverage 71.80%.
 

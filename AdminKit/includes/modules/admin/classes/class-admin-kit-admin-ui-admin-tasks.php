@@ -5,7 +5,7 @@
  * 后台外观、外观菜单、文章编辑页、登录页 CSS 的过滤器/动作实现。
  *
  * @package AdminKit
- * @version 3.2.0
+ * @version 3.2.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.2

@@ -3,6 +3,24 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.2.1] - 2026-12-16
+
+### 新增（Added）
+
+- feat(access): 新增设置页访问能力配置（R-UI-24 / AUI-013）：`settings_capability_enabled` 开关默认关闭，关闭时设置页、渲染守卫与菜单定制 / Metabox / 管理工具栏三处 AJAX 一律要求 `manage_options`；开启后可按白名单（`manage_options` / `list_users` / `edit_others_posts` / `edit_pages` / `publish_pages`）指定所需能力，非法值回退 `manage_options`。
+- feat(access): 新增 `admin_kit_get_settings_capability()` / `admin_kit_current_user_can_manage_settings()` / `admin_kit_settings_capability_choices()` 三个函数，白名单可通过 `admin_kit_settings_capability_choices` 过滤器扩展；访问 Tab 字段由 7 个增至 9 个，全插件设置字段 48 → 50。
+
+### 修复（Fixes）
+
+- fix(release): 3.2.0 发布包构建于功能提交之前，未包含上述能力开关；本版本为同一功能集的补发发布，代码与 `3.2.0` 的其余内容一致。
+
+### 测试与 CI（Tests & CI）
+
+- test(access): 新增 `SettingsCapabilityTest`（5 例：开关关闭回退、白名单生效、非法值回退、白名单内容、访问判定），PHPUnit **177 tests / 893 assertions** 全绿。
+- test(runtime): 真实 WordPress 运行时探针确认开关关闭返回 `manage_options`、开启后返回所选能力、非法值回退、过滤器扩展生效，管理员访问判定保持为真。
+- test(plugin-check): 干净发布包（`git archive`）Plugin Check **0 error / 0 warning**；PHPCS **194 文件 0 error / 0 warning**，PHP lint **195 文件 0 失败**。
+- i18n: POT/PO/MO 重建为 **315 条**，`zh_CN` 与 `en_US` 均 100% 已翻译、0 fuzzy、0 obsolete。
+
 ## [3.2.0] - 2026-12-14
 
 ### 新增（Added）
@@ -13,23 +31,18 @@
 - feat(admin-ui): 新增管理工具栏定制（`admin_kit_ui_admin_bar_items`），支持节点排序、隐藏、改名、链接、父子层级、自定义节点、新窗口与「全部/仅后台/仅前台」生效范围；父子层级超过 4 级时自动回退为顶级节点。
 - feat(menu): 侧边菜单支持子菜单跨父级拖拽、自定义链接、分隔线、自定义子菜单、权限声明与「隐藏所有可见项」批量操作；保存时同步 `submenu_parent`，导入/导出加入该键。
 - feat(menu): `apply_menu_groups` 从排序 trait 拆分为 `MenuCustomizerTreeGroupTasks`，保持公开 API 不变并将单文件控制在 200 行以内。
-- feat(access): 新增设置页访问能力配置（R-UI-24）：`settings_capability_enabled` 开关默认关闭，关闭时设置页、渲染守卫与菜单/Metabox/工具栏 AJAX 一律要求 `manage_options`；开启后可按白名单（`manage_options` / `list_users` / `edit_others_posts` / `edit_pages` / `publish_pages`）指定所需能力，非法值回退 `manage_options`。
-- feat(access): 新增 `admin_kit_get_settings_capability()` / `admin_kit_current_user_can_manage_settings()` / `admin_kit_settings_capability_choices()` 三个函数，白名单可通过 `admin_kit_settings_capability_choices` 过滤器扩展。
 
 ### 修复（Fixes）
 
 - fix(admin-ui): Metabox 隐藏按原始数组键删除，避免大小写或清洗后的 ID 与原键不一致导致隐藏失效；改名同样按原始键定位。
 - fix(admin-ui): 管理工具栏在应用规则前按 `is_admin()` 过滤上下文，前后台分别生效；新增父子深度校验，避免非法层级。
 - fix(menu): 自定义菜单项只在 `custom` 标记存在时注入，URL / 权限 / 图标分别经 `esc_url_raw()` / `sanitize_key()` / 白名单清洗；子菜单移动在隐藏规则之前执行，避免目标父级被提前移除。
-
-### 修复（Fixes）
-
 - fix(resources): WordPress 7.x 将 `wp_oembed_add_discovery_links` 同时注册在 `wp_head` 优先级 4 与 10，原 `remove_action()` 只移除默认优先级 10，前台仍输出 oEmbed discovery 链接；改为循环探测 `has_action()` 并逐个优先级移除，host JS 与 discovery 链接均不再输出。
 - fix(menu): 后台菜单定制保存的顺序会被 `wp-admin/includes/menu.php` 的 `sort_menu()` 依据全局 `$menu_order` 覆盖；新增 `custom_menu_order` / `menu_order` 过滤器合并已保存顺序（已保存项优先，其余保持核心默认），排序与隐藏现在在真实后台生效。
 
 ### 测试与 CI（Tests & CI）
 
-- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充；当前 PHPUnit **177 tests / 893 assertions**，行覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为阻断。
+- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充；当前 PHPUnit **172 tests / 868 assertions**，行覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为阻断。
 - test(plugin-check): 干净发布包（`git archive`，已排除测试桩与测试目录）Plugin Check **0 error**；PHPCS **193 文件 0 error / 0 warning**，PHP lint **193 文件 0 失败**。
 - i18n: POT/PO/MO 重建为 **305 条**，zh_CN 与 en_US 均 100% 已翻译、0 fuzzy、0 obsolete。
 - test(admin-ui): 新增 `AdminUiManagersTest` 覆盖 Metabox 规则清洗/隐藏/改名/默认折叠、工具栏上下文与深度、菜单跨父级移动与自定义链接；PHPUnit 更新为 **172 tests / 868 assertions**，行覆盖率 **71.80%**（3583/4990 statements）。

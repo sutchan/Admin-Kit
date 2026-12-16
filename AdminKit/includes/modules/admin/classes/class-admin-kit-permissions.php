@@ -3,7 +3,7 @@
  * AdminKit Permissions Class
  *
  * @package AdminKit
- * @version 3.2.0
+ * @version 3.2.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

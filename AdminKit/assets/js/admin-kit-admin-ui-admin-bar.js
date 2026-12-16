@@ -2,7 +2,7 @@
  * Admin Kit — Admin toolbar customizer UI
  *
  * @package AdminKit
- * @version 3.2.0
+ * @version 3.2.1
  */
 (function ($) {
     'use strict';

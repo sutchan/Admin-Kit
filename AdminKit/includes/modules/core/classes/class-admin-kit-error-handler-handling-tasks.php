@@ -6,7 +6,7 @@
  * 主类 `Error_Handler` 通过 `use ErrorHandlingTasks;` 组合。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.2.0
+ * @version 3.2.1
  * @author Tanox
  * @since 1.8.0
  */

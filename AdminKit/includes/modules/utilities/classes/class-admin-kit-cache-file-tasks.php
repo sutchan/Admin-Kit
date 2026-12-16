@@ -6,7 +6,7 @@
  * 过期回收与临时文件清理由 CacheFileCleanupTasks 承担。
  *
  * @package AdminKit
- * @version  3.2.0
+ * @version  3.2.1
  * @author Tanox
  * @since 1.9.14
  */

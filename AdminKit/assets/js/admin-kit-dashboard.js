@@ -2,7 +2,7 @@
  * Admin Kit Dashboard JS
  *
  * @package Admin Kit
- * @version 3.2.0
+ * @version 3.2.1
  */
 jQuery(document).ready(function($) {
     /**

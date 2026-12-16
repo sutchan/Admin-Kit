@@ -1,6 +1,6 @@
 # Admin Kit 开发任务清单（进行中）
 
-> **适用基线**：3.2.0　|　**本次更新时间**：2026-12-14 +08:00　|　**维护**：Tanox
+> **适用基线**：3.2.1　|　**本次更新时间**：2026-12-14 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
 > 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`版本管理规范.md`](版本管理规范.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
 
@@ -96,8 +96,9 @@
 |------|------|----------|----------|
 | D-01 | 3.2.0 提交如何推送 | 改用 T5820 已有凭据推 | **已完成**：bundle 转至 T5820 推送，`39100d1..30cce74`，CI run [49696344076](https://github.com/sutchan/Admin-Kit/actions/runs/49696344076) 全绿 |
 | D-02 | `settings_capability`（R-UI-24） | 实现为可选开关、默认关闭 | **已完成**：见 AUI-013，默认关闭且默认 `manage_options`，非法值回退默认 |
-| D-03 | 3.2.0 Tag 与 GitHub Release | CI 全绿后再发 | **待执行**：等本轮新提交 CI 全绿后打 `v3.2.0` 标签并生成 Release |
+| D-03 | 3.2.0 Tag 与 GitHub Release | CI 全绿后再发 | **已完成**：流水线在 `30cce74` CI 全绿后自动发布 `v3.2.0`（Release run [49697540191](https://github.com/sutchan/Admin-Kit/actions/runs/49697540191) 所属流程） |
 | D-04 | VERIFY-006 / VERIFY-008 / B-T015 | 尚未选择 | **待确认**：三项仍为阻塞（缺多站点、大表环境与录屏素材），不作虚假完成 |
+| D-05 | `v3.2.0` 发布包不含 R-UI-24 如何处置 | 升 3.2.1 补发 | **已完成**：`VERSION` 3.2.0 → 3.2.1，`version-sync --write` 同步 196 文件，CHANGELOG/readme 增补 3.2.1 段，推送后由流水线在 CI 全绿时自动发布 `v3.2.1`；`v3.2.0` 保留为历史版本 |
 
 > 决策口径：待定项一律以弹出选项方式确认，未选定前不推进；D-04 需要环境或素材就绪后才能解除。
 

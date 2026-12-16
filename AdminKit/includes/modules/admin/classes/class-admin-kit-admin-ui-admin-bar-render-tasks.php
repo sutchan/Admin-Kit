@@ -3,7 +3,7 @@
  * AdminKit Admin UI — Admin bar settings panel
  *
  * @package AdminKit
- * @version 3.2.0
+ * @version 3.2.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.2.0

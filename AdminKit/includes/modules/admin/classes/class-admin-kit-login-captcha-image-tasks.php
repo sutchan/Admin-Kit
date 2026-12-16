@@ -6,7 +6,7 @@
  * 主类 `Login_Captcha` 通过 `use LoginCaptchaImageTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.2.0
+ * @version 3.2.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

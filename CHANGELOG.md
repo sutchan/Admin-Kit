@@ -13,6 +13,8 @@
 - feat(admin-ui): 新增管理工具栏定制（`admin_kit_ui_admin_bar_items`），支持节点排序、隐藏、改名、链接、父子层级、自定义节点、新窗口与「全部/仅后台/仅前台」生效范围；父子层级超过 4 级时自动回退为顶级节点。
 - feat(menu): 侧边菜单支持子菜单跨父级拖拽、自定义链接、分隔线、自定义子菜单、权限声明与「隐藏所有可见项」批量操作；保存时同步 `submenu_parent`，导入/导出加入该键。
 - feat(menu): `apply_menu_groups` 从排序 trait 拆分为 `MenuCustomizerTreeGroupTasks`，保持公开 API 不变并将单文件控制在 200 行以内。
+- feat(access): 新增设置页访问能力配置（R-UI-24）：`settings_capability_enabled` 开关默认关闭，关闭时设置页、渲染守卫与菜单/Metabox/工具栏 AJAX 一律要求 `manage_options`；开启后可按白名单（`manage_options` / `list_users` / `edit_others_posts` / `edit_pages` / `publish_pages`）指定所需能力，非法值回退 `manage_options`。
+- feat(access): 新增 `admin_kit_get_settings_capability()` / `admin_kit_current_user_can_manage_settings()` / `admin_kit_settings_capability_choices()` 三个函数，白名单可通过 `admin_kit_settings_capability_choices` 过滤器扩展。
 
 ### 修复（Fixes）
 
@@ -27,7 +29,7 @@
 
 ### 测试与 CI（Tests & CI）
 
-- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充；当前 PHPUnit **172 tests / 868 assertions**，行覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为阻断。
+- test(coverage): 新增设置页、用户角色、两步验证、仪表盘/菜单/权限、缓存、Helpers/Resources、错误处理与文件日志七组覆盖率测试及三份测试填充；当前 PHPUnit **177 tests / 893 assertions**，行覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为阻断。
 - test(plugin-check): 干净发布包（`git archive`，已排除测试桩与测试目录）Plugin Check **0 error**；PHPCS **193 文件 0 error / 0 warning**，PHP lint **193 文件 0 失败**。
 - i18n: POT/PO/MO 重建为 **305 条**，zh_CN 与 en_US 均 100% 已翻译、0 fuzzy、0 obsolete。
 - test(admin-ui): 新增 `AdminUiManagersTest` 覆盖 Metabox 规则清洗/隐藏/改名/默认折叠、工具栏上下文与深度、菜单跨父级移动与自定义链接；PHPUnit 更新为 **172 tests / 868 assertions**，行覆盖率 **71.80%**（3583/4990 statements）。

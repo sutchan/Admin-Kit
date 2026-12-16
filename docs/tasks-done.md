@@ -644,5 +644,22 @@
 
 ---
 
+---
+
+## 二十六、设置页访问能力（AUI-013 / R-UI-24，已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-16 +08:00 |
+| 版本 | 3.2.0（同版本内新增功能，未发 Release 前不重切版本） |
+| 用户决策 | D-02 选定「实现为可选开关、默认关闭」，明确不做默认开启 |
+| 新增设置 | `permissions.settings_capability_enabled`（checkbox，默认 0）、`permissions.settings_capability`（select，默认 `manage_options`） |
+| 白名单 | `manage_options` / `list_users` / `edit_others_posts` / `edit_pages` / `publish_pages`，可通过 `admin_kit_settings_capability_choices` 过滤器扩展 |
+| 解析函数 | `admin_kit_get_settings_capability()`：开关关闭或取值非法一律回退 `manage_options`；`admin_kit_current_user_can_manage_settings()` 用于统一守卫 |
+| 生效范围 | 设置页 `add_options_page` 能力、`render_settings_page()` 二次守卫、菜单定制 AJAX、Metabox AJAX、管理工具栏 AJAX |
+| 安全边界 | 开关关闭时行为与旧版完全一致；未扩大 `admin_kit_current_user_can()`（仪表盘、2FA 重置等仍要求 `manage_options`） |
+| 验证 | PHPUnit **177 tests / 893 assertions** 全绿（新增 `SettingsCapabilityTest` 5 例）；PHPCS 0 error；PHP lint 195 文件 0 失败；语言包 POT/PO/MO **315 条**，zh_CN 与 en_US 均 100% 已翻译、0 fuzzy |
+| 文档 | `docs/specs/admin-ui-customization/spec.md` 更新 R-UI-24 行为与验收、P2/P3 状态；`CHANGELOG.md`、`AdminKit/readme.txt` 同步 |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
+
 

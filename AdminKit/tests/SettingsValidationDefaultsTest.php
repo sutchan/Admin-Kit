@@ -139,7 +139,7 @@ class SettingsValidationDefaultsTest extends TestCase {
                 'general'     => 2,
                 'cleanup'     => 8,
                 'performance' => 5,
-                'access'      => 7,
+                'access'      => 9,
                 'security'    => 4,
                 'login'       => 7,
                 'diagnostics' => 4,
@@ -147,8 +147,10 @@ class SettingsValidationDefaultsTest extends TestCase {
             ),
             $counts
         );
-        $this->assertSame( 48, array_sum( $counts ) );
+        $this->assertSame( 50, array_sum( $counts ) );
         $this->assertSame( 'access', $tabs_by_id['restrict_admin_access'] );
+        $this->assertSame( 'access', $tabs_by_id['settings_capability_enabled'] );
+        $this->assertSame( 'access', $tabs_by_id['settings_capability'] );
         $this->assertSame( 'access', $tabs_by_id['restrict_login_attempts'] );
         $this->assertSame( 'access', $tabs_by_id['max_login_attempts'] );
         $this->assertSame( 'access', $tabs_by_id['lockout_duration'] );

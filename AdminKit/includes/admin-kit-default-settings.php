@@ -55,6 +55,8 @@ if ( ! function_exists( 'admin_kit_default_settings' ) ) {
                 'restrict_specific_pages' => 0,
                 'restricted_pages'        => '',
                 'restrict_features'       => 0,
+                'settings_capability_enabled' => 0,
+                'settings_capability'         => 'manage_options',
             ),
             'security'    => array(
                 'hide_wp_version'   => 0,

@@ -77,6 +77,23 @@ trait SettingsFieldDefinitionsFields {
                 self::field( 'restrict_specific_pages', \__( 'Restrict Specific Pages', 'admin-kit' ), 'checkbox', \__( 'Redirect non-administrators away from the admin pages listed below.', 'admin-kit' ) ),
                 self::field( 'restricted_pages', \__( 'Restricted Pages', 'admin-kit' ), 'textarea', \__( 'One admin page slug per line (for example: tools.php, options-general.php).', 'admin-kit' ) ),
                 self::field( 'restrict_features', \__( 'Restrict Privileged Features', 'admin-kit' ), 'checkbox', \__( 'Remove plugin, theme and import/export capabilities from users who cannot manage options.', 'admin-kit' ) ),
+                self::field( 'settings_capability_enabled', \__( 'Custom Settings Capability', 'admin-kit' ), 'checkbox', \__( 'Allow a role other than administrators to open the Admin Kit settings page. Off by default; the page stays restricted to manage_options.', 'admin-kit' ) ),
+                self::field(
+                    'settings_capability',
+                    \__( 'Required Capability', 'admin-kit' ),
+                    'select',
+                    \__( 'Capability required to open the Admin Kit settings page when the switch above is on. Invalid values fall back to manage_options.', 'admin-kit' ),
+                    array(
+                        'value'   => 'manage_options',
+                        'options' => array(
+                            'manage_options'    => \__( 'manage_options (administrators)', 'admin-kit' ),
+                            'list_users'        => \__( 'list_users', 'admin-kit' ),
+                            'edit_others_posts' => \__( 'edit_others_posts (editors)', 'admin-kit' ),
+                            'edit_pages'        => \__( 'edit_pages', 'admin-kit' ),
+                            'publish_pages'     => \__( 'publish_pages', 'admin-kit' ),
+                        ),
+                    )
+                ),
             ),
             'security'    => array(
                 self::field( 'hide_wp_version', \__( 'Hide WP Version', 'admin-kit' ), 'checkbox', \__( 'Remove the generator meta tag from the front end.', 'admin-kit' ) ),

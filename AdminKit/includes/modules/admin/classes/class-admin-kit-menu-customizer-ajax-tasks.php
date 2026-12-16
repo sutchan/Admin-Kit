@@ -40,7 +40,8 @@ trait MenuCustomizerAjaxTasks {
             return false;
         }
 
-        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) {
+        $required_capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
+        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( $required_capability ) ) {
             Response::error( ADMIN_KIT_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit' ) );
             return false;
         }

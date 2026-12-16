@@ -85,6 +85,7 @@ removed when the plugin is uninstalled.
 * Feature: Metabox Manager to hide, rename or collapse dashboard widgets and post editor boxes.
 * Feature: Admin Toolbar customizer with ordering, hiding, renaming, links, parent/child nodes, custom nodes and admin/front-end context.
 * Feature: advanced menu manager with cross-parent submenu drag, custom links, separators, custom submenu items and bulk hide.
+* Feature: optional settings-page capability switch (off by default) so site owners can delegate the settings page to a whitelisted capability such as edit_pages; the page stays restricted to manage_options when the switch is off.
 * Fix: menu group logic moved to its own trait; no runtime PHP file exceeds 200 lines.
 * Tested: PHPUnit 172 tests / 868 assertions, PHPCS 0 errors / 0 warnings, coverage 71.80%.
 

@@ -115,7 +115,7 @@ modules/admin/classes/
 | R-UI-21 | 菜单改名/分隔线/自定义 URL | 复用现有 `menu_items` / `menu_groups` 后端能力并在 UI 暴露 | 改名、分隔线、自定义链接可见 |
 | R-UI-22 | 清空当前菜单 | 一键清空当前角色可见菜单 | 操作前确认，可重置恢复 |
 | R-UI-23 | 登录页 Logo/标题/图片 | 复用现有登录设置，补充 CSS 与标题 | 登录页显示配置值 |
-| R-UI-24 | 设置页 capability | 可配置访问设置页所需 capability | 默认 `manage_options`；非法值回退默认 |
+| R-UI-24 | 设置页 capability | 可选开关 + 白名单能力（`manage_options` / `list_users` / `edit_others_posts` / `edit_pages` / `publish_pages`），作用于设置页注册、渲染守卫与设置页相关 AJAX（菜单定制、Metabox、管理工具栏） | 默认关闭且默认 `manage_options`；非法值回退默认；开关关闭时行为与旧版一致 |
 
 多站点网络后台菜单定制（R-UI-25）列入 P3 后续，单独评估。
 
@@ -138,9 +138,9 @@ modules/admin/classes/
 
 | 阶段 | 内容 | 状态 |
 |------|------|------|
-| P1 | 第 9 个 Tab、角色作用域、R-UI-02 ~ R-UI-12 | 已完成（3.1.1 工作区，待 CI 与版本发布） |
-| P2 | Metabox 管理器、管理工具栏 | 待办 |
-| P3 | 侧边菜单高级交互、登录 CSS 完善、capability、多站点 | 待办 |
+| P1 | 第 9 个 Tab、角色作用域、R-UI-02 ~ R-UI-12 | 已完成（3.1.1 起随 CI 全绿发布） |
+| P2 | Metabox 管理器（R-UI-13 ~ R-UI-17）、管理工具栏（R-UI-18 ~ R-UI-19） | 已完成（3.2.0） |
+| P3 | 侧边菜单高级交互（R-UI-20 ~ R-UI-22）、登录 CSS（R-UI-23）、设置页 capability（R-UI-24） | 已完成（3.2.0）；多站点网络菜单（R-UI-25）仍待单独评估 |
 
 ## 7. 相关文档
 

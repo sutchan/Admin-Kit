@@ -8,18 +8,18 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T17:17:38+00:00\n"
+"POT-Creation-Date: 2026-12-16T09:54:48+08:00\n"
 "Project-Id-Version: Admin Kit 3.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-kit\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/AdminKit\n"
 "X-Domain: admin-kit\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: admin-kit.php:3
-#: includes/admin-kit-core-admin-functions.php:156
+#: includes/admin-kit-core-admin-functions.php:218
 #: includes/modules/admin/classes/class-admin-kit-dashboard-widget-tasks.php:46
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:34
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:35
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:36
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:37
 msgid "Admin Kit"
 msgstr ""
 
@@ -47,45 +47,45 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:144
+#: includes/admin-kit-core-admin-functions.php:206
 msgid "Admin Kit Dashboard"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:145
+#: includes/admin-kit-core-admin-functions.php:207
 msgid "Admin Kit Settings"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:146
+#: includes/admin-kit-core-admin-functions.php:208
 msgid "Database Optimization"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:147
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:64
+#: includes/admin-kit-core-admin-functions.php:209
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:66
 msgid "Performance Settings"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:148
+#: includes/admin-kit-core-admin-functions.php:210
 msgid "Menu Management"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:149
+#: includes/admin-kit-core-admin-functions.php:211
 msgid "Permissions"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:150
+#: includes/admin-kit-core-admin-functions.php:212
 msgid "Login Customization"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:151
+#: includes/admin-kit-core-admin-functions.php:213
 #: includes/modules/admin/settings/class-admin-kit-settings-page.php:57
 msgid "Cleanup"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:152
+#: includes/admin-kit-core-admin-functions.php:214
 msgid "Resource Optimization"
 msgstr ""
 
-#: includes/admin-kit-core-admin-functions.php:153
+#: includes/admin-kit-core-admin-functions.php:215
 msgid "Reset Settings"
 msgstr ""
 
@@ -96,18 +96,18 @@ msgstr ""
 msgid "Invalid nonce"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:39
-#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:39
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:40
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:40
 #: includes/modules/admin/classes/class-admin-kit-dashboard-ajax-tasks.php:43
-#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:44
+#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:45
 msgid "Insufficient permissions"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:50
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:51
 msgid "Admin bar settings saved."
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:54
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php:55
 msgid "Failed to save admin bar settings."
 msgstr ""
 
@@ -181,11 +181,11 @@ msgstr ""
 msgid "Save toolbar settings"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:50
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:51
 msgid "Metabox settings saved."
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:54
+#: includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php:55
 msgid "Failed to save metabox settings."
 msgstr ""
 
@@ -372,27 +372,27 @@ msgstr ""
 msgid "Secret:"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:68
+#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:69
 msgid "Menu customizer settings saved successfully"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:72
+#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:73
 msgid "Failed to save menu customizer settings"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:86
+#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:87
 msgid "Menu customizer settings reset to default"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:90
+#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:91
 msgid "Failed to reset menu customizer settings"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:127
+#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:128
 msgid "Menu customizer settings imported successfully"
 msgstr ""
 
-#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:131
+#: includes/modules/admin/classes/class-admin-kit-menu-customizer-ajax-tasks.php:132
 msgid "Failed to import menu customizer settings"
 msgstr ""
 
@@ -679,283 +679,319 @@ msgstr ""
 msgid "Remove plugin, theme and import/export capabilities from users who cannot manage options."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:82
-msgid "Hide WP Version"
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:80
+msgid "Custom Settings Capability"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:82
-msgid "Remove the generator meta tag from the front end."
-msgstr ""
-
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:83
-msgid "Disable XML-RPC"
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:80
+msgid "Allow a role other than administrators to open the Admin Kit settings page. Off by default; the page stays restricted to manage_options."
 msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:83
-msgid "Reject XML-RPC authentication and drop the XML-RPC method table."
-msgstr ""
-
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:84
-msgid "Restrict REST API"
-msgstr ""
-
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:84
-msgid "Return 403 for anonymous REST requests; authenticated users are unaffected."
+msgid "Required Capability"
 msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:85
-msgid "Enable Two-Factor Auth"
-msgstr ""
-
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:85
-msgid "Require a TOTP code at login for accounts with two-factor enabled in their profile."
-msgstr ""
-
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:88
-msgid "Login CAPTCHA"
-msgstr ""
-
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:88
-msgid "Require an image CAPTCHA on the login form (requires the GD extension)."
+msgid "Capability required to open the Admin Kit settings page when the switch above is on. Invalid values fall back to manage_options."
 msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:89
-msgid "Limit Login Attempts"
+msgid "manage_options (administrators)"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:89
-msgid "Lock out an IP address after too many failed login attempts."
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:90
+msgid "list_users"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:91
+msgid "edit_others_posts (editors)"
 msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:92
-msgid "Max Login Attempts"
+msgid "edit_pages"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:94
-msgid "Failed attempts allowed per IP before lock-out (1 - 20)."
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:93
+msgid "publish_pages"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:99
+msgid "Hide WP Version"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:99
+msgid "Remove the generator meta tag from the front end."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:100
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:100
+msgid "Reject XML-RPC authentication and drop the XML-RPC method table."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:101
+msgid "Restrict REST API"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:101
+msgid "Return 403 for anonymous REST requests; authenticated users are unaffected."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:102
+msgid "Enable Two-Factor Auth"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:102
+msgid "Require a TOTP code at login for accounts with two-factor enabled in their profile."
 msgstr ""
 
 #: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:105
+msgid "Login CAPTCHA"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:105
+msgid "Require an image CAPTCHA on the login form (requires the GD extension)."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:106
+msgid "Limit Login Attempts"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:106
+msgid "Lock out an IP address after too many failed login attempts."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:109
+msgid "Max Login Attempts"
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:111
+msgid "Failed attempts allowed per IP before lock-out (1 - 20)."
+msgstr ""
+
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:122
 msgid "Lockout Duration"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:107
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:124
 msgid "Lock-out window in seconds (60 - 86400)."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:116
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:133
 msgid "Login Logo URL"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:116
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:133
 msgid "Replace the WordPress login logo. Leave empty to keep the default."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:117
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:134
 msgid "Login Background URL"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:117
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:134
 msgid "Set a full background image for the login page. Leave empty to keep the default."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:118
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:135
 msgid "Login Header URL"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:118
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:135
 msgid "Target URL of the login page logo link."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:119
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:136
 msgid "Login Header Title"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:119
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:136
 msgid "Title attribute of the login page logo link."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:120
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:137
 msgid "Login Footer Content"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:120
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:137
 msgid "Optional text or basic HTML shown below the login form."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:121
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:138
 msgid "Login Body Class"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:121
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:138
 msgid "Extra CSS class added to the login page body."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:124
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:141
 msgid "Enable Diagnostics"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:124
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:141
 msgid "Run the built-in site health checks."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:125
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:142
 msgid "Auto Run Diagnostics"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:125
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:142
 msgid "Refresh the health report automatically on dashboard load (cached for 12 hours)."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:126
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:143
 msgid "Show Warnings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:126
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:143
 msgid "Show an admin notice when the health check finds problems."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:129
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:146
 msgid "Severity Filter"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:131
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:148
 msgid "Minimum severity shown in the admin notice."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:135
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:152
 msgid "All severities"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:136
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:153
 msgid "Critical only"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:137
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:154
 msgid "Critical and high"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:138
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:155
 msgid "Medium and above"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:144
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:161
 msgid "Role Scope"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:144
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:161
 msgid "One role slug per line (or comma separated). Leave empty to apply to every logged-in user. Only admin-side customizations are scoped."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:145
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:162
 msgid "Hide Update Notices"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:145
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:162
 msgid "Hide core, plugin and theme update nag messages in wp-admin."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:146
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:163
 msgid "Hide Screen Options"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:146
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:163
 msgid "Remove the Screen Options button from admin screens."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:147
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:164
 msgid "Hide Help Tabs"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:147
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:164
 msgid "Remove contextual help tabs from admin screens."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:148
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:165
 msgid "Admin Footer Text"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:148
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:165
 msgid "Replace the default admin footer text. Basic HTML is allowed. Leave empty to keep the default."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:149
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:166
 msgid "Admin CSS URL"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:149
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:166
 msgid "Load an extra stylesheet in wp-admin. Use a full URL to a CSS file."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:150
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:167
 msgid "Remove WordPress From Title"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:150
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:167
 msgid "Remove the “— WordPress” suffix from admin page titles."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:151
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:168
 msgid "Hide Feed Links"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:151
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:168
 msgid "Remove the main RSS feed links from the front-end head."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:152
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:169
 msgid "Hide Extra Feed Links"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:152
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:169
 msgid "Remove category, tag, author and other extra feed links from the front-end head."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:153
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:170
 msgid "Hide WLW Manifest"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:153
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:170
 msgid "Remove the Windows Live Writer manifest link from the front-end head."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:154
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:171
 msgid "Hide RSD Link"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:154
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:171
 msgid "Remove the Really Simple Discovery link from the front-end head."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:155
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:172
 msgid "Hide “Create Menu”"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:155
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:172
 msgid "Hide the “create a new menu” link on Appearance → Menus."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:156
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:173
 msgid "Hide “Delete Menu”"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:156
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:173
 msgid "Hide the delete menu action on Appearance → Menus."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:157
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:174
 msgid "Hide Permalink Button"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:157
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:174
 msgid "Hide the “Change Permalinks” button on the post editor."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:158
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:175
 msgid "Login CSS URL"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:158
+#: includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php:175
 msgid "Load an extra stylesheet on the login page. Use a full URL to a CSS file."
 msgstr ""
 
@@ -1130,31 +1166,31 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:54
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:56
 msgid "General Settings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:59
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:61
 msgid "Cleanup Settings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:69
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:71
 msgid "Access Settings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:74
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:76
 msgid "Security Settings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:79
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:81
 msgid "Login Settings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:84
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:86
 msgid "Diagnostics Settings"
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:89
+#: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:91
 msgid "Admin UI Settings"
 msgstr ""
 
@@ -1190,7 +1226,7 @@ msgstr ""
 msgid "Customize the admin interface for selected roles. Empty role scope applies to every logged-in user."
 msgstr ""
 
-#: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:121
+#: includes/modules/admin/settings/class-admin-kit-settings-render-tasks.php:122
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 

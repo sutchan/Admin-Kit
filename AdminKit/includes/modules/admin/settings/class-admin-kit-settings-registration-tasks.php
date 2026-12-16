@@ -30,10 +30,12 @@ trait SettingsRegistrationTasks {
      */
     public function register_settings_page() {
         if ( function_exists( 'add_options_page' ) ) {
+            $capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
+
             \add_options_page(
                 \__( 'Admin Kit', 'admin-kit' ),
                 \__( 'Admin Kit', 'admin-kit' ),
-                'manage_options',
+                $capability,
                 'admin-kit',
                 array( $this, 'render_settings_page' )
             );

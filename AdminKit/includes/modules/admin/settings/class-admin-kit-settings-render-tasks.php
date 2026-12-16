@@ -117,7 +117,8 @@ trait SettingsRenderTasks {
      */
     public function render_settings_page() {
         // 菜单注册已带能力校验，这里再次显式校验，防止直接调用渲染入口时越权。
-        if ( ! \current_user_can( 'manage_options' ) ) {
+        $required_capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
+        if ( ! \current_user_can( $required_capability ) ) {
             \wp_die( \esc_html__( 'You do not have sufficient permissions to access this page.', 'admin-kit' ) );
         }
 

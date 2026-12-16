@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 已完成并归档 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页九 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；3.2.0 归档 AUI-008/009/010（Metabox、管理工具栏、侧边菜单高级交互）；当前保留 **4 项**未完成项（WPORG-001、VERIFY-006、VERIFY-008、B-T015） |
-| CI / 本地门禁 | 3.2.0 实测：PHPUnit **172 tests / 868 assertions**、PHPCS **193 文件 0 error / 0 warning**、PHP lint **193 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **305 条**一致且 100% 已翻译；干净发布包 Plugin Check **0 error**；真机 WordPress + SQLite 回归通过（设置页 9 个 tabpanel、Metabox 隐藏/改名/折叠、工具栏隐藏/改名、菜单跨父级移动/自定义链接）；GitHub Actions 待本轮推送后复跑 |
+| CI / 本地门禁 | 3.2.0 实测：PHPUnit **177 tests / 893 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **315 条**一致且 100% 已翻译；干净发布包 Plugin Check **0 error**；真机 WordPress + SQLite 回归通过（设置页 9 个 tabpanel、Metabox 隐藏/改名/折叠、工具栏隐藏/改名、菜单跨父级移动/自定义链接）；GitHub Actions 待本轮推送后复跑 |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；WordPress.org 账号 `xepin`（显示名 Sut）与目录素材均已就绪，WPORG-001 仅剩首次提交与官方审核；相关项不作虚假完成标记 |
 
 ---
@@ -37,7 +37,7 @@
 ### 2.1 当前口径说明（2026-12-14 3.2.0 收口后复核）
 
 - **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.2.0` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
-- **3.2.0 验证基线**：PHPUnit **172 tests / 868 assertions**、PHPCS **193 文件 0 error / 0 warning**、PHP lint **193 文件 0 失败**、版本一致性通过、语言包 **305 条**三方一致且 100% 已翻译；真机 WordPress + SQLite 回归通过；覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为**阻断**。
+- **3.2.0 验证基线**：PHPUnit **177 tests / 893 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；真机 WordPress + SQLite 回归通过；覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为**阻断**。
 - **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；REFACTOR-020 见 `tasks-done.md §二十二`；VERIFY-005 / TASK-DOC-012A 见 `tasks-done.md §二十三`；VERIFY-011 见 `tasks-done.md §二十四`；AUI-008/009/010 见 `tasks-done.md §二十五`；WPORG-001 账号已确认为 `xepin`（显示名 Sut）、目录素材已齐备，剩余首次提交与官方审核。
 - **未完成项**：共 **4 项**（WPORG-001、VERIFY-006、VERIFY-008、B-T015）；外部审核/环境约束继续保持未完成，不作虚假完成标记。
 - **环境边界**：本机已具备 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率已越过 70% 阈值，后续新增代码须同步补测以维持门禁。
@@ -59,7 +59,7 @@
 ## 四、统计摘要（2026-12-14 3.2.0 收口后）
 
 - 当前未完成 **4 项**（P0×0 / P1×1 / P2×3）：WPORG-001、VERIFY-006、VERIFY-008、B-T015。
-- 3.2.0 验证基线：PHPUnit **172 tests / 868 assertions**、PHPCS **193 文件 0 error / 0 warning**、PHP lint **193 文件 0 失败**、版本一致性通过、语言包 **305 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements）且 CI 已阻断；真机 WordPress + SQLite 回归通过（9 个 tabpanel、Metabox、工具栏、菜单高级交互）。
+- 3.2.0 验证基线：PHPUnit **177 tests / 893 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements）且 CI 已阻断；真机 WordPress + SQLite 回归通过（9 个 tabpanel、Metabox、工具栏、菜单高级交互）。
 - 未达标项：多站点与大表压测项仍未完成；WordPress.org 账号已确认为 `xepin`（显示名 Sut），不再构成提交阻塞。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境。
 - `>200` 行源文件：**0 个**（统计口径为非测试源码；测试文件按用例聚合，单文件可超过 200 行）；REFACTOR-020 已完成归档，拆分后公开 API 保持不变。
@@ -83,25 +83,23 @@
 | AUI-008 | 功能 | 仪表盘与文章/页面/CPT Metabox 管理器：发现、隐藏、改名、默认折叠 | P2 | 已完成 | Tanox | 2026-12-14 |
 | AUI-009 | 功能 | 管理工具栏可视化定制：前台/后台节点、排序、隐藏、改名、自定义链接、最多 4 级 | P2 | 已完成 | Tanox | 2026-12-14 |
 | AUI-010 | 功能 | 侧边菜单高级交互：跨父级拖拽、分隔线、自定义 URL、清空菜单、角色权限提示 | P3 | 已完成 | Tanox | 2026-12-14 |
-| AUI-011 | 文档 | 同步中文语言包/POT、README、CHANGELOG 与本任务清单 | P1 | 已完成 | Tanox | 2026-12-13 |
-| AUI-012 | 验证 | 真机验证角色作用域、后台/前台/登录页效果，回归 PHPUnit/PHPCS/Plugin Check | P1 | 已完成（PHPUnit 172/868、PHPCS 193 文件 0/0、PHP lint 0 失败、覆盖率 71.80%、真机 WordPress + SQLite 通过、干净包 Plugin Check 0 error；GitHub Actions 待推送后复跑） | Tanox | 2026-12-14 |
+| AUI-011 | 文档 | 同步中文语言包/POT、README、CHANGELOG 与本任务清单 | P1 | 已完成 | Tanox | 2026-12-13 || AUI-012 | 验证 | 真机验证角色作用域、后台/前台/登录页效果，回归 PHPUnit/PHPCS/Plugin Check | P1 | 已完成（PHPUnit 177/893、PHPCS 0 error、PHP lint 0 失败、真机 WordPress + SQLite 通过、干净包 Plugin Check 0 error；CI run 49696344076 全绿） | Tanox | 2026-12-16 |
+| AUI-013 | 功能 | 设置页访问能力（R-UI-24）：可选开关 + 白名单能力，默认关闭且默认 `manage_options`，作用于设置页注册、渲染守卫与菜单/Metabox/工具栏 AJAX | P3 | 已完成（新增 `admin_kit_get_settings_capability()`、`SettingsCapabilityTest` 5 例；开关关闭时行为与旧版一致） | Tanox | 2026-12-16 |
 
 > 完成口径：AUI-002 ~ AUI-007 需代码、测试、语言包与真机验证同时满足；AUI-008 起为结构化功能，须先落 option 清洗与 UI，再补测试。
 
 ---
 
-## 六、待决事项（需用户确认，2026-12-16 登记）
+## 六、决策记录（2026-12-16 用户选定后回填）
 
-以下四项阻塞在没有明确结论前不推进，默认按「保守选项」保持现状；用户确认后回填结论并解除或调整。
+| 编号 | 问题 | 用户选择 | 执行结果 |
+|------|------|----------|----------|
+| D-01 | 3.2.0 提交如何推送 | 改用 T5820 已有凭据推 | **已完成**：bundle 转至 T5820 推送，`39100d1..30cce74`，CI run [49696344076](https://github.com/sutchan/Admin-Kit/actions/runs/49696344076) 全绿 |
+| D-02 | `settings_capability`（R-UI-24） | 实现为可选开关、默认关闭 | **已完成**：见 AUI-013，默认关闭且默认 `manage_options`，非法值回退默认 |
+| D-03 | 3.2.0 Tag 与 GitHub Release | CI 全绿后再发 | **待执行**：等本轮新提交 CI 全绿后打 `v3.2.0` 标签并生成 Release |
+| D-04 | VERIFY-006 / VERIFY-008 / B-T015 | 尚未选择 | **待确认**：三项仍为阻塞（缺多站点、大表环境与录屏素材），不作虚假完成 |
 
-| 编号 | 待决问题 | 可选项 | 默认（未确认时） |
-|------|----------|--------|------------------|
-| D-01 | GitHub 推送凭据 | ① 由我代你在本机完成 GitHub 登录后推送；② 你稍后自行登录再让我推；③ 提供 PAT；④ 暂不推送 | ④ 暂不推送：保留本地提交 `6d72a0f`，远端仍为 `39100d1`，不改远端状态 |
-| D-02 | `settings_capability`（R-UI-24 设置页按角色授权） | ① 不实现，保持 `manage_options`；② 实现为可选开关、默认关闭；③ 实现并默认开启 | ① 不实现：避免低权限角色获得设置写权限，规范中标注为「不采纳」 |
-| D-03 | 3.2.0 Tag 与 GitHub Release | ① CI 全绿后再发；② 推送后立刻发；③ 暂不发版 | ① CI 全绿后再发：版本号已 bump 3.2.0，但不打 Tag、不发 Release |
-| D-04 | VERIFY-006 / VERIFY-008 / B-T015 | ① 保持阻塞并归档说明；② 本机搭多站点 + 大表继续验；③ 只做多站点验证 | ① 保持阻塞：环境与素材缺失，不虚假完成 |
-
-> 决策口径：任何一项都不影响已完成的 AUI-008/009/010 代码与本地验证结论；D-01 解除后即可推送并触发 GitHub Actions（11 个 job），届时再按 CI 结果决定 D-03。
+> 决策口径：待定项一律以弹出选项方式确认，未选定前不推进；D-04 需要环境或素材就绪后才能解除。
 
 ---
 

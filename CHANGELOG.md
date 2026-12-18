@@ -160,6 +160,7 @@
 
 ### 文档（Docs）
 
+- docs(tasks): 2026-12-18 审查后修正口径漂移——`docs/tasks.md` 概览版本 `3.2.0` → `3.2.1`、刷新 3.2.1 基线与 CI/Release 状态、覆盖率统一为 **71.80%**（3583/4990，3.2.0 基线，移除旧值 73.03%）、修复 AUI-011/AUI-012 表格断行；登记决策 D-04（三项阻塞维持并限期补资源）与 D-06（WPORG-001 立即提交）、D-07（本修正）；纯文档变更不提升插件版本
 - docs(readme): 校正 `README.md` / `README.en.md` 的事实错误——「常规」页签字段数 1 → 2（总数仍 33）、字段前缀统一时间 2.0.0 → 3.0.0、2.0.0 改名对象更正为 Admin Kit Chan（`admin-kit-chan`）、项目速览插件名去重、AI 摘要的破坏性版本指向 3.0.0；新增「默认开启 / 默认关闭」事实行、「不做什么」边界、1.x / 2.x / 3.x 前缀迁移表、从 1.x 直接升级、升级后设置保留说明与直接入口 URL；同步 `llms.txt` 默认状态与入口文案、`docs/SEO-GEO.md` 复核记录与版本表；`AdminKit/readme.txt` 的「opt-in toggles」改为「individual toggles」并提示先复核默认值。纯文档变更不提升插件版本
 
 - docs(wporg): 用户提供 WordPress.org 账号 `https://profiles.wordpress.org/xepin/`，实测 `profiles.wordpress.org/xepin` 与 `wordpress.org/support/users/xepin` 均返回 200；`readme.txt` 的 `Contributors` 由 `sutchan`（404）改为 `xepin`，解除 WPORG-001 的账号阻塞；官方 Readme Validator 复跑 **0 error / 0 warning / 2 notes**（账号 warning 清零）；`插件提交规范.md` §3/§6/§6.1/版本表与 `docs/tasks.md` WPORG-001 同步更新。账号变更不影响版本号

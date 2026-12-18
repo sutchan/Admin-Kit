@@ -1,6 +1,6 @@
 # Admin Kit 开发任务清单（进行中）
 
-> **适用基线**：3.2.1　|　**本次更新时间**：2026-12-14 +08:00　|　**维护**：Tanox
+> **适用基线**：3.2.1　|　**本次更新时间**：2026-12-18 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
 > 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`版本管理规范.md`](版本管理规范.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
 
@@ -8,15 +8,15 @@
 
 ## 一、当前状态概览
 
-| 维度 | 状态（2026-12-13 全功能真机回归后） |
+| 维度 | 状态（2026-12-18 审查后，3.2.1 已发布） |
 |------|--------------------------------------|
-| 版本 | **3.2.0**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过） |
+| 版本 | **3.2.1**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过） |
 | 架构 | `AdminKit\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/admin-kit-default-settings.php` 单一来源 |
-| 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **179 文件 0 error / 0 warning**，覆盖率 **73.03%**（3046/4171 statements），CI 覆盖率门禁为阻断 |
+| 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **194 文件 0 error / 0 warning**（3.2.1 基线），覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线），CI 覆盖率门禁为阻断 |
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 已完成并归档 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页九 Tab/语义化 ID 已复验 |
-| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；3.2.0 归档 AUI-008/009/010（Metabox、管理工具栏、侧边菜单高级交互）；当前保留 **4 项**未完成项（WPORG-001、VERIFY-006、VERIFY-008、B-T015） |
-| CI / 本地门禁 | 3.2.0 实测：PHPUnit **177 tests / 893 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **315 条**一致且 100% 已翻译；干净发布包 Plugin Check **0 error**；真机 WordPress + SQLite 回归通过（设置页 9 个 tabpanel、Metabox 隐藏/改名/折叠、工具栏隐藏/改名、菜单跨父级移动/自定义链接）；GitHub Actions 待本轮推送后复跑 |
+| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；3.2.0 归档 AUI-008/009/010（Metabox、管理工具栏、侧边菜单高级交互）；3.2.1 发布设置页访问能力（AUI-013）；当前保留 **4 项**未完成项（WPORG-001、VERIFY-006、VERIFY-008、B-T015） |
+| CI / 本地门禁 | 3.2.1 实测：PHPUnit **177 tests / 893 assertions**、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **315 条**一致且 100% 已翻译；干净发布包 Plugin Check **0 error**；真机 WordPress + SQLite 回归通过（设置页 9 个 tabpanel、Metabox 隐藏/改名/折叠、工具栏隐藏/改名、菜单跨父级移动/自定义链接）；HEAD `2f227be` 的 CI 与 Release 流水线均成功，`v3.2.1` Release 已发布 |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；WordPress.org 账号 `xepin`（显示名 Sut）与目录素材均已就绪，WPORG-001 仅剩首次提交与官方审核；相关项不作虚假完成标记 |
 
 ---
@@ -27,24 +27,25 @@
 
 | 编号 | 类型 | 任务 / 待验证细节 | 优先级 | 状态 | 责任人 | 计划完成时间 |
 |------|------|-------------------|--------|------|--------|--------------|
-| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**剩余前置**：提交 zip 并通过官方审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（素材齐备，待提交审核） | Tanox | 2026-12-31 |
-| VERIFY-006 | 验证 | 多站点逐站配置与卸载残留复核；需 WordPress 多站点环境（本次重评 2026-12-13：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 多站点） | Tanox | 2027-01-15 |
-| VERIFY-008 | 验证 | 大表站点压测：缓存清理耗时、仪表盘首屏时间实测基线；需大表 WordPress 环境（本次重评 2026-12-13：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 大表环境） | Tanox | 2027-01-15 |
-| B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)；录制资源未就位，维持 P2） | P2 | 阻塞（待录制资源） | 待指派 | 2027-01-31 |
+| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**剩余前置**：提交 zip 并通过官方审核（2026-12-18 决策立即提交）；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（素材齐备，立即提交审核） | Tanox | 2026-12-31 |
+| VERIFY-006 | 验证 | 多站点逐站配置与卸载残留复核；需 WordPress 多站点环境（本次重评 2026-12-13：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 多站点；限期 2027 年 1 月上旬落实环境） | Tanox | 2027-01-15 |
+| VERIFY-008 | 验证 | 大表站点压测：缓存清理耗时、仪表盘首屏时间实测基线；需大表 WordPress 环境（本次重评 2026-12-13：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 大表环境；限期 2027 年 1 月上旬落实环境） | Tanox | 2027-01-15 |
+| B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)；录制资源未就位，维持 P2） | P2 | 阻塞（待录制资源；限期 2027 年 1 月上旬落实资源） | Tanox | 2027-01-31 |
 
 > 详细背景、实施方案、量化预期与优先级分析见 [`优化建议.md`](优化建议.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
 
-### 2.1 当前口径说明（2026-12-14 3.2.0 收口后复核）
+### 2.1 当前口径说明（2026-12-18 3.2.1 审查后复核）
 
-- **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.2.0` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
-- **3.2.0 验证基线**：PHPUnit **177 tests / 893 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；真机 WordPress + SQLite 回归通过；覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为**阻断**。
+- **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.2.1` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
+- **3.2.1 验证基线**：PHPUnit **177 tests / 893 assertions**、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；HEAD `2f227be` 的 CI 与 Release 均成功，`v3.2.1` Release 已发布（2026-12-16）。
+- **3.2.0 验证基线**：PHPUnit **172 tests / 868 assertions**、PHPCS **193 文件 0 error / 0 warning**、PHP lint **193 文件 0 失败**、版本一致性通过、语言包 **305 条**三方一致且 100% 已翻译；真机 WordPress + SQLite 回归通过；覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为**阻断**。
 - **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；REFACTOR-020 见 `tasks-done.md §二十二`；VERIFY-005 / TASK-DOC-012A 见 `tasks-done.md §二十三`；VERIFY-011 见 `tasks-done.md §二十四`；AUI-008/009/010 见 `tasks-done.md §二十五`；WPORG-001 账号已确认为 `xepin`（显示名 Sut）、目录素材已齐备，剩余首次提交与官方审核。
 - **未完成项**：共 **4 项**（WPORG-001、VERIFY-006、VERIFY-008、B-T015）；外部审核/环境约束继续保持未完成，不作虚假完成标记。
 - **环境边界**：本机已具备 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率已越过 70% 阈值，后续新增代码须同步补测以维持门禁。
 
 ---
 
-## 三、优先级建议（3.2.0 基线，更新于 2026-12-14）
+## 三、优先级建议（3.2.1 基线，更新于 2026-12-18）
 
 | 优先级 | 范围 | 说明 |
 |--------|------|------|
@@ -56,10 +57,10 @@
 
 ---
 
-## 四、统计摘要（2026-12-14 3.2.0 收口后）
+## 四、统计摘要（2026-12-18 复核，3.2.1 基线）
 
 - 当前未完成 **4 项**（P0×0 / P1×1 / P2×3）：WPORG-001、VERIFY-006、VERIFY-008、B-T015。
-- 3.2.0 验证基线：PHPUnit **177 tests / 893 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements）且 CI 已阻断；真机 WordPress + SQLite 回归通过（9 个 tabpanel、Metabox、工具栏、菜单高级交互）。
+- 3.2.1 验证基线：PHPUnit **177 tests / 893 assertions**、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线）且 CI 已阻断；HEAD `2f227be` 的 CI 与 Release 均成功、`v3.2.1` Release 已发布；真机 WordPress + SQLite 回归通过（9 个 tabpanel、Metabox、工具栏、菜单高级交互）。
 - 未达标项：多站点与大表压测项仍未完成；WordPress.org 账号已确认为 `xepin`（显示名 Sut），不再构成提交阻塞。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境。
 - `>200` 行源文件：**0 个**（统计口径为非测试源码；测试文件按用例聚合，单文件可超过 200 行）；REFACTOR-020 已完成归档，拆分后公开 API 保持不变。
@@ -83,7 +84,8 @@
 | AUI-008 | 功能 | 仪表盘与文章/页面/CPT Metabox 管理器：发现、隐藏、改名、默认折叠 | P2 | 已完成 | Tanox | 2026-12-14 |
 | AUI-009 | 功能 | 管理工具栏可视化定制：前台/后台节点、排序、隐藏、改名、自定义链接、最多 4 级 | P2 | 已完成 | Tanox | 2026-12-14 |
 | AUI-010 | 功能 | 侧边菜单高级交互：跨父级拖拽、分隔线、自定义 URL、清空菜单、角色权限提示 | P3 | 已完成 | Tanox | 2026-12-14 |
-| AUI-011 | 文档 | 同步中文语言包/POT、README、CHANGELOG 与本任务清单 | P1 | 已完成 | Tanox | 2026-12-13 || AUI-012 | 验证 | 真机验证角色作用域、后台/前台/登录页效果，回归 PHPUnit/PHPCS/Plugin Check | P1 | 已完成（PHPUnit 177/893、PHPCS 0 error、PHP lint 0 失败、真机 WordPress + SQLite 通过、干净包 Plugin Check 0 error；CI run 49696344076 全绿） | Tanox | 2026-12-16 |
+| AUI-011 | 文档 | 同步中文语言包/POT、README、CHANGELOG 与本任务清单 | P1 | 已完成 | Tanox | 2026-12-13 |
+| AUI-012 | 验证 | 真机验证角色作用域、后台/前台/登录页效果，回归 PHPUnit/PHPCS/Plugin Check | P1 | 已完成（PHPUnit 177/893、PHPCS 0 error、PHP lint 0 失败、真机 WordPress + SQLite 通过、干净包 Plugin Check 0 error；CI run 49696344076 全绿） | Tanox | 2026-12-16 |
 | AUI-013 | 功能 | 设置页访问能力（R-UI-24）：可选开关 + 白名单能力，默认关闭且默认 `manage_options`，作用于设置页注册、渲染守卫与菜单/Metabox/工具栏 AJAX | P3 | 已完成（新增 `admin_kit_get_settings_capability()`、`SettingsCapabilityTest` 5 例；开关关闭时行为与旧版一致） | Tanox | 2026-12-16 |
 
 > 完成口径：AUI-002 ~ AUI-007 需代码、测试、语言包与真机验证同时满足；AUI-008 起为结构化功能，须先落 option 清洗与 UI，再补测试。
@@ -97,8 +99,10 @@
 | D-01 | 3.2.0 提交如何推送 | 改用 T5820 已有凭据推 | **已完成**：bundle 转至 T5820 推送，`39100d1..30cce74`，CI run [49696344076](https://github.com/sutchan/Admin-Kit/actions/runs/49696344076) 全绿 |
 | D-02 | `settings_capability`（R-UI-24） | 实现为可选开关、默认关闭 | **已完成**：见 AUI-013，默认关闭且默认 `manage_options`，非法值回退默认 |
 | D-03 | 3.2.0 Tag 与 GitHub Release | CI 全绿后再发 | **已完成**：流水线在 `30cce74` CI 全绿后自动发布 `v3.2.0`（Release run [49697540191](https://github.com/sutchan/Admin-Kit/actions/runs/49697540191) 所属流程） |
-| D-04 | VERIFY-006 / VERIFY-008 / B-T015 | 尚未选择 | **待确认**：三项仍为阻塞（缺多站点、大表环境与录屏素材），不作虚假完成 |
+| D-04 | VERIFY-006 / VERIFY-008 / B-T015 | 维持阻塞并限期补资源 | **已确认（2026-12-18）**：保留原计划时间（VERIFY-006/008 为 2027-01-15，B-T015 为 2027-01-31），限期 2027 年 1 月上旬落实多站点/大表环境与录屏资源，B-T015 负责人指定为 Tanox；资源未就绪前保持阻塞，不作虚假完成 |
 | D-05 | `v3.2.0` 发布包不含 R-UI-24 如何处置 | 升 3.2.1 补发 | **已完成**：`VERSION` 3.2.0 → 3.2.1，`version-sync --write` 同步 196 文件，CHANGELOG/readme 增补 3.2.1 段，推送后由流水线在 CI 全绿时自动发布 `v3.2.1`；`v3.2.0` 保留为历史版本 |
+| D-06 | 3.2.1 发布后 WPORG-001 推进方式 | 立即提交首发申请 | **待执行**：使用 `xepin` 账号上传 `admin-kit-v3.2.1.zip`（v3.2.1 Release 资产）并提交官方审核；审核通过后配置 `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` |
+| D-07 | `docs/tasks.md` 口径漂移修正 | 修正并同步 | **已完成（2026-12-18）**：概览与优先级口径更新为 3.2.1、覆盖率统一为 71.80%（3583/4990，3.2.0 基线）、修复 AUI-011/AUI-012 断行、同步 `CHANGELOG.md` `[Unreleased]` |
 
 > 决策口径：待定项一律以弹出选项方式确认，未选定前不推进；D-04 需要环境或素材就绪后才能解除。
 

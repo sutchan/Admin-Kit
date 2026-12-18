@@ -27,7 +27,7 @@
 
 | 编号 | 类型 | 任务 / 待验证细节 | 优先级 | 状态 | 责任人 | 计划完成时间 |
 |------|------|-------------------|--------|------|--------|--------------|
-| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**剩余前置**：提交 zip 并通过官方审核（2026-12-18 决策立即提交）；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（素材齐备，立即提交审核） | Tanox | 2026-12-31 |
+| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**2026-12-18 复核**：WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（尚未提交）；**剩余前置**：由用户手动提交 zip 并通过官方审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（素材与官方工具复核通过，待用户手动提交） | Tanox | 2026-12-31 |
 | VERIFY-006 | 验证 | 多站点逐站配置与卸载残留复核；需 WordPress 多站点环境（本次重评 2026-12-13：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 多站点；限期 2027 年 1 月上旬落实环境） | Tanox | 2027-01-15 |
 | VERIFY-008 | 验证 | 大表站点压测：缓存清理耗时、仪表盘首屏时间实测基线；需大表 WordPress 环境（本次重评 2026-12-13：环境仍不具备，维持 P2） | P2 | 阻塞（缺 WP 大表环境；限期 2027 年 1 月上旬落实环境） | Tanox | 2027-01-15 |
 | B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)；录制资源未就位，维持 P2） | P2 | 阻塞（待录制资源；限期 2027 年 1 月上旬落实资源） | Tanox | 2027-01-31 |
@@ -101,7 +101,7 @@
 | D-03 | 3.2.0 Tag 与 GitHub Release | CI 全绿后再发 | **已完成**：流水线在 `30cce74` CI 全绿后自动发布 `v3.2.0`（Release run [49697540191](https://github.com/sutchan/Admin-Kit/actions/runs/49697540191) 所属流程） |
 | D-04 | VERIFY-006 / VERIFY-008 / B-T015 | 维持阻塞并限期补资源 | **已确认（2026-12-18）**：保留原计划时间（VERIFY-006/008 为 2027-01-15，B-T015 为 2027-01-31），限期 2027 年 1 月上旬落实多站点/大表环境与录屏资源，B-T015 负责人指定为 Tanox；资源未就绪前保持阻塞，不作虚假完成 |
 | D-05 | `v3.2.0` 发布包不含 R-UI-24 如何处置 | 升 3.2.1 补发 | **已完成**：`VERSION` 3.2.0 → 3.2.1，`version-sync --write` 同步 196 文件，CHANGELOG/readme 增补 3.2.1 段，推送后由流水线在 CI 全绿时自动发布 `v3.2.1`；`v3.2.0` 保留为历史版本 |
-| D-06 | 3.2.1 发布后 WPORG-001 推进方式 | 立即提交首发申请 | **待执行**：使用 `xepin` 账号上传 `admin-kit-v3.2.1.zip`（v3.2.1 Release 资产）并提交官方审核；审核通过后配置 `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` |
+| D-06 | 3.2.1 发布后 WPORG-001 推进方式 | 立即提交首发申请 | **待执行（用户选择自行手动提交）**：2026-12-18 已用 WP-CLI 官方 Plugin Check 复验 0 error / 0 warning、功能探针 15/15 通过；本地 WordPress 提交页显示 `please log in`，需用户用 `xepin` 账号上传 `admin-kit-v3.2.1.zip` 并提交官方审核；审核通过后配置 `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` |
 | D-07 | `docs/tasks.md` 口径漂移修正 | 修正并同步 | **已完成（2026-12-18）**：概览与优先级口径更新为 3.2.1、覆盖率统一为 71.80%（3583/4990，3.2.0 基线）、修复 AUI-011/AUI-012 断行、同步 `CHANGELOG.md` `[Unreleased]` |
 
 > 决策口径：待定项一律以弹出选项方式确认，未选定前不推进；D-04 需要环境或素材就绪后才能解除。

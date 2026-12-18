@@ -160,6 +160,7 @@
 
 ### 文档（Docs）
 
+- docs(verify): 登记 2026-12-18 WordPress 官方工具复核实证——WP-CLI `plugin check` **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（设置、字段钳制、能力开关、AJAX 钩子、UI 清洗、菜单、2FA、诊断、仪表盘、安全过滤），同步更新 `docs/tasks.md` WPORG-001/D-06 与 `docs/STATE.md`；纯文档变更不提升插件版本
 - docs(prompt): 新增根目录 `PROMPT.md` 项目接力执行指令（适配 Admin Kit 的任务清单、决策选项、版本纪律、临时文件规范与本机验收命令），并在 `docs/README.md` 文档索引登记；纯文档变更不提升插件版本
 - docs(state): 新增 `docs/STATE.md` 项目进度快照（已完成事项、进行中事项、下一步计划、已知坑与注意事项），并在 `docs/README.md` 文档索引登记；纯文档变更不提升插件版本
 - docs(tasks): 2026-12-18 审查后修正口径漂移——`docs/tasks.md` 概览版本 `3.2.0` → `3.2.1`、刷新 3.2.1 基线与 CI/Release 状态、覆盖率统一为 **71.80%**（3583/4990，3.2.0 基线，移除旧值 73.03%）、修复 AUI-011/AUI-012 表格断行；登记决策 D-04（三项阻塞维持并限期补资源）与 D-06（WPORG-001 立即提交）、D-07（本修正）；纯文档变更不提升插件版本

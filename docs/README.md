@@ -17,6 +17,7 @@
 | [`README.en.md`](../README.en.md) | 英文用户 | `README.md` 的英文镜像，功能列表与版本号须同步 | 用户文档 |
 | [`DEVELOPMENT.md`](../DEVELOPMENT.md) | 开发者 | 环境搭建、常用命令（快速参考） | 快速参考 |
 | [`AGENTS.md`](../AGENTS.md) | AI 助手 | 工作指南、目录边界、规范与提案流程 | 助手指令 |
+| [`PROMPT.md`](../PROMPT.md) | AI 助手 / 接力执行者 | 接力执行指令：按 `docs/tasks.md` 推进、验收命令、每轮收尾与停止条件 | 执行指令 |
 | [`CHANGELOG.md`](../CHANGELOG.md) | 所有人 | **唯一版本变更历史来源** | 权威 |
 | [`LICENSE`](../LICENSE) | 所有人 | GPLv2 或更高版本 | 权威 |
 

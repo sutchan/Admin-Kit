@@ -5,7 +5,7 @@
  * 前台 head 精简：仅移除 WordPress 核心默认输出，关闭时零副作用。
  *
  * @package AdminKit
- * @version 3.2.1
+ * @version 3.2.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.2

@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.2.1
+Stable tag: 3.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,11 @@ removed when the plugin is uninstalled.
 
 == Changelog ==
 
+= 3.2.2 =
+* Fix: a delegated account could open the settings page but its save request was rejected by WordPress core ("You need a higher level of permission"). The plugin now filters option_page_capability_admin-kit so saving follows admin_kit_get_settings_capability(), matching the page guard and the menu/Metabox/toolbar AJAX checks.
+* Refactor: the three settings-capability helpers moved to includes/admin-kit-core-capability-functions.php; no non-vendor PHP file exceeds 200 lines again.
+* Docs: English and Chinese docs realigned to 9 tabs (including Admin UI), 8 settings sections and 50 settings fields.
+* Tested: PHPUnit 179 tests / 897 assertions.
 = 3.2.1 =
 * Feature: optional settings-page capability switch (off by default) so site owners can delegate the settings page and the menu/Metabox/toolbar AJAX endpoints to a whitelisted capability such as edit_pages; with the switch off everything stays restricted to manage_options and unknown values fall back to manage_options.
 * Fix: the 3.2.0 package was built before this feature landed; 3.2.1 re-releases the same feature set with the capability switch included.

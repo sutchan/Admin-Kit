@@ -1,6 +1,6 @@
 # Admin Kit API 参考（T014）
 
-> **适用基线**：3.2.1　|　**更新日期**：2026-12-10　|　**状态**：快速参考
+> **适用基线**：3.2.2　|　**更新日期**：2026-12-10　|　**状态**：快速参考
 > **HTTP 接口权威契约**见 [`API接口文档.md`](API接口文档.md) 与 [`openapi.yaml`](openapi.yaml)；本文为全局函数/选项/核心类速查，与权威文档保持同一事实。扩展能力规范见 [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md)，不做前瞻性承诺。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
 
 ## 全局函数库（`admin_kit_*` 前缀）
@@ -25,7 +25,7 @@
 
 | 键 | 结构 |
 |----|------|
-| `admin_kit_settings` | 主设置：`general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `ui` / `user_roles`；八个设置 Tab 共 48 个字段，`menu` Tab 独立渲染 |
+| `admin_kit_settings` | 主设置：`general` / `resources` / `performance` / `menu` / `permissions` / `security` / `login` / `diagnostics` / `ui` / `user_roles`；八个设置 Tab 共 50 个字段，`menu` Tab 独立渲染 |
 | `admin_kit_menu_items` | 菜单管理器菜单项配置 |
 | `admin_kit_menu_customizer_settings` | 菜单定制配置（`menu_items` / `submenu_items` / `submenu_order` / `admin_bar_items` / `menu_order` / `menu_groups`），单一数据源 |
 | `admin_kit_cache_{key}` | 数据库缓存后端的缓存项（`clear( 'database' )` 按此前缀批量清理） |

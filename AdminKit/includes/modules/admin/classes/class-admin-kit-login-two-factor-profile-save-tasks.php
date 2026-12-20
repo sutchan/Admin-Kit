@@ -5,7 +5,7 @@
  * 个人资料页 2FA 保存逻辑；从 profile 渲染 trait 拆出以保持单文件低于 200 行。
  *
  * @package AdminKit
- * @version 3.2.1
+ * @version 3.2.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.0

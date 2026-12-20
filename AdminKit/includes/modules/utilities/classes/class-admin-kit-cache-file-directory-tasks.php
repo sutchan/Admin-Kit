@@ -5,7 +5,7 @@
  * 承载文件缓存目录解析、目录保护与文件名盐值逻辑，从 CacheFileTasks 拆出。
  *
  * @package AdminKit
- * @version 3.2.1
+ * @version 3.2.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.1

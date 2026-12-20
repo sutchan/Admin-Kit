@@ -1,6 +1,6 @@
 # Admin Kit Installation and Deployment Guide (English)
 
-> **Applies to**: 3.2.1  |  **Last updated**: 2026-12-10  |  **Status**: Current document
+> **Applies to**: 3.2.2  |  **Last updated**: 2026-12-10  |  **Status**: Current document
 > The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
 > The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
 
@@ -72,7 +72,7 @@ Afterwards open **Settings > Admin Kit / Admin Kit** and configure the plugin as
 
 ### 4.1 Entry point and tabs
 
-Admin → **Settings > Admin Kit / Admin Kit**. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`. The seven settings tabs contain 33 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 33 fields. Containers and buttons carry semantic IDs (`admin-kit-settings-wrap`, `admin-kit-settings-tabs`, `admin-kit-menu-manager`, `admin-kit-tab-access`, `admin-kit-tab-login`, `admin-kit-tab-diagnostics`, and so on) for automation and troubleshooting.
+Admin → **Settings > Admin Kit / Admin Kit**. The page has nine tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login`, Diagnostics `diagnostics` and Admin UI `ui`. The eight settings tabs contain 50 fields; the `menu` tab is an independently rendered menu manager, not a settings section, and is not counted in those 50 fields. Containers and buttons carry semantic IDs (`admin-kit-settings-wrap`, `admin-kit-settings-tabs`, `admin-kit-menu-manager`, `admin-kit-tab-access`, `admin-kit-tab-login`, `admin-kit-tab-diagnostics`, and so on) for automation and troubleshooting.
 
 ### 4.2 Defaults written on activation
 
@@ -89,7 +89,7 @@ Defaults come from `includes/admin-kit-default-settings.php`; existing settings 
 | `login` | `login_captcha=0`, `restrict_login_attempts=0`, `max_login_attempts=5`, `lockout_duration=300`, `login_logo_url=''`, `login_background_url=''`, `login_header_url=''`, `login_header_title=''`, `login_footer_content=''`, `login_body_class=''` |
 | `diagnostics` | `enable_diagnostics=1`, `auto_run_diagnostics=0`, `show_warnings=1`, `severity_filter='all'` |
 
-> Eight groups and 33 fields in total. Menu customization data is written to `admin_kit_menu_customizer_settings` and has no default; the `user_roles` group has no default keys. Legacy names such as `optimize_database`, `clean_transients`, `simplify_admin_menu` and `security.restrict_admin_access` do not exist.
+> Nine groups and 50 fields in total. Menu customization data is written to `admin_kit_menu_customizer_settings` and has no default; the `user_roles` group has no default keys. Legacy names such as `optimize_database`, `clean_transients`, `simplify_admin_menu` and `security.restrict_admin_access` do not exist.
 
 ### 4.3 Save and activation paths
 

@@ -3,6 +3,24 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.2.2] - 2026-12-20
+
+### 修复（Fixes）
+
+- fix(access): 修复委派能力账号「能打开设置页、保存时被拦」的缺陷（P1）：挂载内核 `option_page_capability_admin-kit` 过滤器，使 `options.php` 的写权限校验跟随 `admin_kit_get_settings_capability()`；开关关闭时仍为 `manage_options`，开启后与页面渲染、菜单定制 / Metabox / 管理工具栏三处 AJAX 的判定完全一致。真机探针确认：`edit_pages` 账号 `editor_can_save=1`，未挂过滤器时内核默认返回 `wp_die`。
+
+### 重构（Refactor）
+
+- refactor(core): 三个能力函数（`admin_kit_settings_capability_choices()` / `admin_kit_get_settings_capability()` / `admin_kit_current_user_can_manage_settings()`）迁入新文件 `includes/admin-kit-core-capability-functions.php`，`includes/admin-kit-core-admin-functions.php` 由 219 行降至 200 行以内，恢复「非测试源码 ≤200 行」约束。
+
+### 文档（Docs）
+
+- docs: 中英文文档统一对齐真机口径——设置页 9 个 Tab（含 Admin UI）、8 个 settings section、50 个设置字段（General 2 / Cleanup 8 / Performance 5 / Access 9 / Security 4 / Login 7 / Diagnostics 4 / Admin UI 11）；修正英文文档停留在「8 Tab / 7 section / 33 字段」的旧口径。
+- docs: 修正 `class-admin-kit-dashboard-data.php` 两条孤儿数据统计 SQL 的误导性注释（语句为固定字面量、无用户输入，本就不需要 `$wpdb->prepare`）。
+
+### 测试与 CI（Tests & CI）
+
+- test(access): `SettingsCapabilityTest` 增至 7 例，新增「保存能力跟随设置」「init 注册 `option_page_capability_admin-kit` 过滤器」两例；PHPUnit **179 tests / 897 assertions** 全绿。
 ## [3.2.1] - 2026-12-16
 
 ### 新增（Added）

@@ -1,6 +1,6 @@
 # Admin Kit User Guide (English)
 
-> **Applies to**: 3.2.1  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
+> **Applies to**: 3.2.2  |  **Last updated**: 2026-12-10  |  **Status**: User documentation
 > The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. This document is aimed at site administrators and editors. See [`installation-guide.en.md`](installation-guide.en.md) for installation and [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) for common questions.
 > The Simplified Chinese original is [`user-guide.md`](user-guide.md); when the two diverge, the Chinese original wins.
 
@@ -36,8 +36,8 @@
 ## 2. Quick Start
 
 1. Install and activate the plugin (see [`installation-guide.en.md`](installation-guide.en.md) §3).
-2. Go to **Settings > Admin Kit / Admin Kit** in the admin area. The page has eight tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login` and Diagnostics `diagnostics`.
-3. The seven settings tabs (`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`) contain **33 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 33 fields.
+2. Go to **Settings > Admin Kit / Admin Kit** in the admin area. The page has nine tabs: General `general`, Menu `menu`, Cleanup `cleanup`, Performance `performance`, Access `access`, Security `security`, Login `login`, Diagnostics `diagnostics` and Admin UI `ui`.
+3. The eight settings tabs (`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`/`ui`) contain **50 fields** in total. The `menu` tab is an independently rendered menu manager; it is not a settings section and is not counted in those 50 fields.
 4. Keep the defaults, enable features one by one, and verify the effect on both the front end and the admin area.
 5. For 2FA: complete the TOTP binding with a test account first, then enforce the policy on other accounts.
 6. For Chinese-language sites, use the bundled `admin-kit-zh_CN.mo` translation file.
@@ -109,7 +109,7 @@ sequenceDiagram
 | Login | Configure login CAPTCHA and login-page appearance → Save | `login.login_captcha`; `login.login_logo_url` / `login_background_url` / `login_header_url` / `login_header_title` / `login_footer_content` / `login_body_class` | Login page presentation and CAPTCHA (requires GD) |
 | Diagnostics | Enable diagnostics → optionally enable auto-run/warnings → pick a severity → Save | `diagnostics.enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter` | Admin notices and health report |
 
-- Of the eight tabs, `menu` is rendered independently and is not a settings section; the other seven contain 33 fields (General 2 / Cleanup 4 / Performance 5 / Access 7 / Security 4 / Login 7 / Diagnostics 4). Option keys are unchanged; only the presentation moved.
+- Of the nine tabs, `menu` is rendered independently and is not a settings section; the other eight contain 50 fields (General 2 / Cleanup 8 / Performance 5 / Access 9 / Security 4 / Login 7 / Diagnostics 4 / Admin UI 11). Option keys are unchanged; only the presentation moved.
 - Diagnostics runs six checks: `php_version`, `wp_version`, `debug_display`, `rest_api_open`, `captcha_gd_missing` and `xmlrpc_open`. The report is cached for 12 hours (`admin_kit_health_report` transient), and `#admin-kit-health-notice` respects `show_warnings` / `severity_filter`.
 - Container IDs: `admin-kit-settings-wrap`, `admin-kit-settings-tabs`, `admin-kit-tabs-nav`, `admin-kit-tabs-content`; tab button IDs `admin-kit-tab-btn-general` / `-menu` / `-cleanup` / `-performance` / `-access` / `-security` / `-login` / `-diagnostics` (panels use `admin-kit-tab-{tab}`); save area `admin-kit-settings-submit` / `admin-kit-save-button` / `admin-kit-save-message`. The menu manager also exposes `admin-kit-menu-manager`, `admin-kit-menu-list`, `admin-kit-menu-save`, `admin-kit-menu-reset` and `admin-kit-menu-message`.
 - Note: settings are read on the next request through `admin_kit_get_settings()`. If you use an object-cache plugin, flush its cache so the updated option becomes visible.

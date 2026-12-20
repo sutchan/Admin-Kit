@@ -1,6 +1,6 @@
 # Admin Kit 已完成任务归档
 
-> **适用基线**：3.2.1　|　**更新日期**：2026-12-12　|　**状态**：历史归档
+> **适用基线**：3.2.2　|　**更新日期**：2026-12-12　|　**状态**：历史归档
 > 归档日期：2026-11-05 · 最近补充：2026-12-12 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见 `.github/CONTRIBUTING.md`（原根 `CONTRIBUTING.md` 已删除）；文档索引见 `docs/README.md`。
@@ -662,4 +662,20 @@
 | 文档 | `docs/specs/admin-ui-customization/spec.md` 更新 R-UI-24 行为与验收、P2/P3 状态；`CHANGELOG.md`、`AdminKit/readme.txt` 同步 |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
 
+---
 
+## 二十七、3.2.2 审查修复与补发（FIX-SAVE-001 / REFACTOR-021，已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-20 +08:00 |
+| 版本 | 3.2.2（3.2.1 之后补发；`VERSION` 3.2.1 → 3.2.2，`version-sync --write` 同步 197 文件） |
+| 触发 | 2026-12-20 只读审查发现 5 项问题（P1×1、P2×2、P3×2），用户选定「修 P1+P2 并补发」（`docs/tasks.md` D-08） |
+| P1 修复（FIX-SAVE-001） | 设置表单 POST 到 `wp-admin/options.php`，内核用 `option_page_capability_{$option_page}`（默认 `manage_options`）决定写权限，插件此前未接管 → 委派账号能打开页面却在保存时被 `wp_die` 拦下。现由 `Settings::init()` 注册 `add_filter( 'option_page_capability_admin-kit', ... )`，`filter_option_page_capability()` 返回 `admin_kit_get_settings_capability()`；开关关闭时仍为 `manage_options` |
+| P2 修复（REFACTOR-021） | `includes/admin-kit-core-admin-functions.php` 219 行 → 140 行：三个 capability 函数迁入 `includes/admin-kit-core-capability-functions.php`（68 行），由 `admin-kit-core-functions.php` 引入；非测试源码 `>200` 行文件数回到 **0** |
+| P2 修复（文档） | 中英文文档统一为真机口径 **9 Tab / 8 settings section / 50 字段**（General 2 / Cleanup 8 / Performance 5 / Access 9 / Security 4 / Login 7 / Diagnostics 4 / Admin UI 11），涵盖 `installation-guide(.en)`、`faq-troubleshooting.en`、`api-reference(.en)`、`optimizations.en`、`user-guide(.en)`、`功能模块说明`、`测试计划`、`安装部署指南`、`FAQ与故障排除`、`video-tutorial`、`优化建议`、`README(.md/.en.md)`、`llms.txt` |
+| P3 修复（部分） | `class-admin-kit-dashboard-data.php` 两条孤儿 postmeta/termmeta 统计 SQL 的「使用 `$wpdb->prepare`」注释改为如实说明（固定字面量、无用户输入）；Metabox 发现页 `admin-ui-metabox-discovery-tasks.php` 与 `diagnostics-health.php` 的硬编码 `manage_options` **本轮未改**，待单独决策 |
+| 验证 | PHPUnit **179 tests / 897 assertions**（`SettingsCapabilityTest` 5 → 7 例）、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、`version-sync` 一致性通过、干净发布包 Plugin Check **0 error** |
+| 真机证据 | wp-cli 探针（WordPress + SQLite，`.tmp/wp-runtime`）：开关开启 + 能力 `edit_pages` 时 `filtered_cap=edit_pages`、`editor_can_save=1`；未挂过滤器时 `core_default_would_be=wp_die`；开关关闭 `filter_off=manage_options` |
+| 发布 | 推送后由 Release 工作流在 CI 全绿时自动打 `v3.2.2`；`wporg` job 仍受 `vars.WPORG_ENABLED` 控制（未启用） |
+*归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

@@ -16,7 +16,7 @@
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 / REFACTOR-021 已完成并归档 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页九 Tab/语义化 ID 已复验 |
 | 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；3.2.0 归档 AUI-008/009/010（Metabox、管理工具栏、侧边菜单高级交互）；3.2.1 发布设置页访问能力（AUI-013）；3.2.2 归档 FIX-SAVE-001（委派账号保存被拦）与 REFACTOR-021（capability 函数拆文件）；当前保留 **4 项**未完成项（WPORG-001、VERIFY-006、VERIFY-008、B-T015） |
-| CI / 本地门禁 | 3.2.2 实测：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **315 条**一致且 100% 已翻译（本轮无新增字符串）；干净发布包 Plugin Check **0 error**；真机 wp-cli 探针确认委派账号（`edit_pages`）保存设置成功、未挂过滤器时内核默认 `wp_die`；HEAD `2f227be` 的 CI 与 Release 流水线均成功，`v3.2.1` Release 已发布；3.2.2 由本次推送触发流水线发布 |
+| CI / 本地门禁 | 3.2.2 实测：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过、语言包 POT/PO/MO 三方 **315 条**一致且 100% 已翻译（本轮无新增字符串）；干净发布包 Plugin Check **0 error**；真机 wp-cli 探针确认委派账号（`edit_pages`）保存设置成功、未挂过滤器时内核默认 `wp_die`；HEAD `2f227be` 的 CI 与 Release 流水线均成功，`v3.2.1` Release 已发布；HEAD `cc744a2` 的 CI run [50620617719](https://github.com/sutchan/Admin-Kit/actions/runs/50620617719) 与 Release run [50620783699](https://github.com/sutchan/Admin-Kit/actions/runs/50620783699) 均成功，`v3.2.2` Release 已发布（`admin-kit-v3.2.2.zip`，286043 字节，反查含 `option_page_capability_admin-kit` 与 `admin-kit-core-capability-functions.php`） |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；WordPress.org 账号 `xepin`（显示名 Sut）与目录素材均已就绪，WPORG-001 仅剩首次提交与官方审核；相关项不作虚假完成标记 |
 
 ---
@@ -37,7 +37,7 @@
 ### 2.1 当前口径说明（2026-12-20 3.2.2 审查修复后复核）
 
 - **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.2.1` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
-- **3.2.2 验证基线**：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号保存设置生效；`v3.2.2` 由本次推送触发的流水线发布。、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；HEAD `2f227be` 的 CI 与 Release 均成功，`v3.2.1` Release 已发布（2026-12-16）。
+- **3.2.2 验证基线**：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号保存设置生效；`v3.2.2` 已发布：CI run 50620617719 全绿 → Release run 50620783699 全绿，资产 `admin-kit-v3.2.2.zip`（286043 字节）已反查确认。、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；HEAD `2f227be` 的 CI 与 Release 均成功，`v3.2.1` Release 已发布（2026-12-16）。
 - **3.2.0 验证基线**：PHPUnit **172 tests / 868 assertions**、PHPCS **193 文件 0 error / 0 warning**、PHP lint **193 文件 0 失败**、版本一致性通过、语言包 **305 条**三方一致且 100% 已翻译；真机 WordPress + SQLite 回归通过；覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为**阻断**。
 - **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；REFACTOR-020 见 `tasks-done.md §二十二`；VERIFY-005 / TASK-DOC-012A 见 `tasks-done.md §二十三`；VERIFY-011 见 `tasks-done.md §二十四`；AUI-008/009/010 见 `tasks-done.md §二十五`；AUI-013 见 `tasks-done.md §二十六`；FIX-SAVE-001 / REFACTOR-021 见 `tasks-done.md §二十七`；WPORG-001 账号已确认为 `xepin`（显示名 Sut）、目录素材已齐备，剩余首次提交与官方审核。
 - **未完成项**：共 **4 项**（WPORG-001、VERIFY-006、VERIFY-008、B-T015）；外部审核/环境约束继续保持未完成，不作虚假完成标记。
@@ -60,7 +60,7 @@
 ## 四、统计摘要（2026-12-20 复核，3.2.2 基线）
 
 - 当前未完成 **4 项**（P0×0 / P1×1 / P2×3）：WPORG-001、VERIFY-006、VERIFY-008、B-T015。
-- 3.2.2 验证基线：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线）且 CI 已阻断；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号（`edit_pages`）保存设置成功；3.2.2 由本次推送触发的流水线发布。
+- 状态来源：3.2.2 已于 2026-12-20 发布（HEAD `cc744a2`），4 项未完成项未变。、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线）且 CI 已阻断；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号（`edit_pages`）保存设置成功；3.2.2 由本次推送触发的流水线发布。
 - 未达标项：多站点与大表压测项仍未完成；WordPress.org 账号已确认为 `xepin`（显示名 Sut），不再构成提交阻塞。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境。
 - `>200` 行源文件：**0 个**（统计口径为非测试源码；测试文件按用例聚合，单文件可超过 200 行）；REFACTOR-020 已完成归档，拆分后公开 API 保持不变。

@@ -8,9 +8,9 @@
 
 ## 一、当前状态概览
 
-| 维度 | 状态（2026-12-20 审查修复后，3.2.2 待发布） |
+| 维度 | 状态（2026-12-20 审查修复后，3.2.3 为最新发布） |
 |------|--------------------------------------|
-| 版本 | **3.2.2**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过） |
+| 版本 | **3.2.3**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过） |
 | 架构 | `AdminKit\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/admin-kit-default-settings.php` 单一来源 |
 | 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **195 文件 0 error / 0 warning**（3.2.2 基线），覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，本轮未改统计口径），CI 覆盖率门禁为阻断 |
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 / REFACTOR-021 已完成并归档 |
@@ -37,9 +37,10 @@
 ### 2.1 当前口径说明（2026-12-20 3.2.2 审查修复后复核）
 
 - **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.2.1` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
+- **3.2.3 验证基线**：PHPUnit **181 tests / 901 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.3）、干净发布包 Plugin Check **0 error**；`SettingsCapabilityTest` 9 例；Metabox 发现面板与诊断健康通知改按 `admin_kit_get_settings_capability()` 判定。
 - **3.2.2 验证基线**：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号保存设置生效；`v3.2.2` 已发布：CI run 50620617719 全绿 → Release run 50620783699 全绿，资产 `admin-kit-v3.2.2.zip`（286043 字节）已反查确认。、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；HEAD `2f227be` 的 CI 与 Release 均成功，`v3.2.1` Release 已发布（2026-12-16）。
 - **3.2.0 验证基线**：PHPUnit **172 tests / 868 assertions**、PHPCS **193 文件 0 error / 0 warning**、PHP lint **193 文件 0 失败**、版本一致性通过、语言包 **305 条**三方一致且 100% 已翻译；真机 WordPress + SQLite 回归通过；覆盖率 **71.80%**（3583/4990 statements），CI 覆盖率门禁为**阻断**。
-- **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；REFACTOR-020 见 `tasks-done.md §二十二`；VERIFY-005 / TASK-DOC-012A 见 `tasks-done.md §二十三`；VERIFY-011 见 `tasks-done.md §二十四`；AUI-008/009/010 见 `tasks-done.md §二十五`；AUI-013 见 `tasks-done.md §二十六`；FIX-SAVE-001 / REFACTOR-021 见 `tasks-done.md §二十七`；WPORG-001 账号已确认为 `xepin`（显示名 Sut）、目录素材已齐备，剩余首次提交与官方审核。
+- **已完成归档**：VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001 已移入 `tasks-done.md §十六`；VERIFY-009 / VERIFY-010 与 FIX-I18N-001 已移入 `tasks-done.md §十七`；SEC-2FA-RECOVERY-001 见 `tasks-done.md §二十一`；REFACTOR-020 见 `tasks-done.md §二十二`；VERIFY-005 / TASK-DOC-012A 见 `tasks-done.md §二十三`；VERIFY-011 见 `tasks-done.md §二十四`；AUI-008/009/010 见 `tasks-done.md §二十五`；AUI-013 见 `tasks-done.md §二十六`；FIX-SAVE-001 / REFACTOR-021 见 `tasks-done.md §二十七`；3.2.3 委派面板对齐见 `tasks-done.md §二十八`；WPORG-001 账号已确认为 `xepin`（显示名 Sut）、目录素材已齐备，剩余首次提交与官方审核。
 - **未完成项**：共 **4 项**（WPORG-001、VERIFY-006、VERIFY-008、B-T015）；外部审核/环境约束继续保持未完成，不作虚假完成标记。
 - **环境边界**：本机已具备 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境；覆盖率已越过 70% 阈值，后续新增代码须同步补测以维持门禁。
 
@@ -60,7 +61,7 @@
 ## 四、统计摘要（2026-12-20 复核，3.2.2 基线）
 
 - 当前未完成 **4 项**（P0×0 / P1×1 / P2×3）：WPORG-001、VERIFY-006、VERIFY-008、B-T015。
-- 状态来源：3.2.2 已于 2026-12-20 发布（HEAD `cc744a2`），4 项未完成项未变。、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线）且 CI 已阻断；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号（`edit_pages`）保存设置成功；3.2.2 由本次推送触发的流水线发布。
+- 状态来源：3.2.3 为最新发布（2026-12-20），4 项未完成项未变。、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线）且 CI 已阻断；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号（`edit_pages`）保存设置成功；3.2.2 由本次推送触发的流水线发布。
 - 未达标项：多站点与大表压测项仍未完成；WordPress.org 账号已确认为 `xepin`（显示名 Sut），不再构成提交阻塞。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6 / 多站点 / 大表环境。
 - `>200` 行源文件：**0 个**（统计口径为非测试源码；测试文件按用例聚合，单文件可超过 200 行）；REFACTOR-020 已完成归档，拆分后公开 API 保持不变。
@@ -86,7 +87,7 @@
 | AUI-010 | 功能 | 侧边菜单高级交互：跨父级拖拽、分隔线、自定义 URL、清空菜单、角色权限提示 | P3 | 已完成 | Tanox | 2026-12-14 |
 | AUI-011 | 文档 | 同步中文语言包/POT、README、CHANGELOG 与本任务清单 | P1 | 已完成 | Tanox | 2026-12-13 |
 | AUI-012 | 验证 | 真机验证角色作用域、后台/前台/登录页效果，回归 PHPUnit/PHPCS/Plugin Check | P1 | 已完成（PHPUnit 177/893、PHPCS 0 error、PHP lint 0 失败、真机 WordPress + SQLite 通过、干净包 Plugin Check 0 error；CI run 49696344076 全绿） | Tanox | 2026-12-16 |
-| AUI-013 | 功能 | 设置页访问能力（R-UI-24）：可选开关 + 白名单能力，默认关闭且默认 `manage_options`，作用于设置页注册、渲染守卫与菜单/Metabox/工具栏 AJAX | P3 | 已完成（新增 `admin_kit_get_settings_capability()`、`SettingsCapabilityTest` 5 例；开关关闭时行为与旧版一致）；3.2.2 补齐保存链路：挂载 `option_page_capability_admin-kit` 过滤器，`SettingsCapabilityTest` 增至 7 例 | Tanox | 2026-12-16 |
+| AUI-013 | 功能 | 设置页访问能力（R-UI-24）：可选开关 + 白名单能力，默认关闭且默认 `manage_options`，作用于设置页注册、渲染守卫与菜单/Metabox/工具栏 AJAX | P3 | 已完成（新增 `admin_kit_get_settings_capability()`、`SettingsCapabilityTest` 5 例；开关关闭时行为与旧版一致）；3.2.2 补齐保存链路：挂载 `option_page_capability_admin-kit` 过滤器，`SettingsCapabilityTest` 增至 7 例；3.2.3 收口 Metabox 发现面板与诊断健康通知守卫（9 例） | Tanox | 2026-12-16 |
 
 > 完成口径：AUI-002 ~ AUI-007 需代码、测试、语言包与真机验证同时满足；AUI-008 起为结构化功能，须先落 option 清洗与 UI，再补测试。
 
@@ -104,6 +105,7 @@
 | D-06 | 3.2.1 发布后 WPORG-001 推进方式 | 立即提交首发申请 | **待执行（用户选择自行手动提交）**：2026-12-18 已用 WP-CLI 官方 Plugin Check 复验 0 error / 0 warning、功能探针 15/15 通过；本地 WordPress 提交页显示 `please log in`，需用户用 `xepin` 账号上传 `admin-kit-v3.2.1.zip` 并提交官方审核；审核通过后配置 `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` |
 | D-07 | `docs/tasks.md` 口径漂移修正 | 修正并同步 | **已完成（2026-12-18）**：概览与优先级口径更新为 3.2.1、覆盖率统一为 71.80%（3583/4990，3.2.0 基线）、修复 AUI-011/AUI-012 断行、同步 `CHANGELOG.md` `[Unreleased]` |
 | D-08 | 2026-12-20 只读审查发现的 5 项问题（P1 委派账号保存被拦、P2 超限文件与文档字段数漂移、P3 误导注释与硬编码能力）如何处置 | 修 P1+P2 并补发 3.2.2 | **已完成**：挂载 option_page_capability_admin-kit 过滤器修复保存链路（FIX-SAVE-001）；三个 capability 函数拆入新文件（REFACTOR-021，219 → 140 行）；中英文文档统一为 9 Tab / 8 section / 50 字段；修正孤儿数据 SQL 注释；P3 的硬编码 manage_options 面板（Metabox 发现、诊断健康页）本轮**未改**，留待单独决策 |
+| D-09 | 2026-12-20 审查 P3 遗留：Metabox 发现面板与诊断健康页硬编码 manage_options | 跟随委派能力放开 | **已完成（3.2.3）**：两处守卫改为按 dmin_kit_get_settings_capability() 判定，SettingsCapabilityTest 增至 9 例（polyfill 记录最近判定能力），开关关闭时仍仅管理员；CHANGELOG / readme / 任务清单同步 |
 
 > 决策口径：待定项一律以弹出选项方式确认，未选定前不推进；D-04 需要环境或素材就绪后才能解除。
 

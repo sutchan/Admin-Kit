@@ -679,3 +679,20 @@
 | 真机证据 | wp-cli 探针（WordPress + SQLite，`.tmp/wp-runtime`）：开关开启 + 能力 `edit_pages` 时 `filtered_cap=edit_pages`、`editor_can_save=1`；未挂过滤器时 `core_default_would_be=wp_die`；开关关闭 `filter_off=manage_options` |
 | 发布 | 推送后由 Release 工作流在 CI 全绿时自动打 `v3.2.2`；`wporg` job 仍受 `vars.WPORG_ENABLED` 控制（未启用） |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
+
+---
+
+## 二十八、3.2.3 委派能力面板对齐（P3 遗留收口，已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-20 +08:00 |
+| 版本 | 3.2.3（`VERSION` 3.2.2 → 3.2.3，`version-sync --write` 同步 198 文件） |
+| 用户决策 | D-09 选定「跟随委派能力放开」（而非保持仅管理员） |
+| 涉及守卫 | `AdminUIMetaboxDiscoveryTasks::capture_dashboard_registry()`（第 29 行）、`capture_post_registry()`（第 58 行）、`Diagnostics_Health::render_notice()`（第 117 行）此前硬编码 `current_user_can( 'manage_options' )` |
+| 改法 | 三处统一改为先解析 `admin_kit_get_settings_capability()`（缺失时回退 `manage_options`），再 `current_user_can( $required_capability )`；开关关闭时行为与旧版完全一致 |
+| 测试 | `SettingsCapabilityTest` 5 → **9 例**：新增「Metabox 发现守卫跟随设置能力」「诊断通知守卫跟随设置能力」；测试 polyfill 的 `current_user_can()` 记录最近判定能力到 `admin_kit_test_last_capability`，用于断言守卫传入的能力值（开关关闭 = `manage_options`，开启 = 配置值） |
+| 验证 | PHPUnit **181 tests / 901 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、`version-sync` 一致、干净发布包（`git archive`）Plugin Check **0 error** |
+| 文档 | `CHANGELOG.md` `[3.2.3]`、`AdminKit/readme.txt` `= 3.2.3 =`、`docs/tasks.md` D-09 与 AUI-013 状态同步 |
+| 发布 | 推送后由 Release 工作流在 CI 全绿时自动打 `v3.2.3` |
+*归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

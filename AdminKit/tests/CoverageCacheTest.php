@@ -111,6 +111,12 @@ class CoverageCacheTest extends TestCase {
              */
             public $options = 'wp_options';
             /**
+             * 最近一次 prepare 的参数。
+             *
+             * @var array
+             */
+            public $last_args = array();
+            /**
              * 转义 LIKE。
              *
              * @param string $text 文本.
@@ -151,7 +157,34 @@ class CoverageCacheTest extends TestCase {
              * @return string
              */
             public function prepare( $query, ...$args ) {
+                $this->last_args = $args;
                 return $query;
+            }
+            /**
+             * 模拟批量删除（DELETE ... IN）。
+             *
+             * @param string $query SQL.
+             * @return int 影响行数
+             */
+            public function query( $query ) {
+                if ( 0 !== stripos( (string) $query, 'DELETE' ) ) {
+                    return 0;
+                }
+
+                $names = $this->last_args;
+                if ( 1 === count( $names ) && is_array( $names[0] ) ) {
+                    $names = $names[0];
+                }
+
+                $deleted = 0;
+                foreach ( (array) $names as $name ) {
+                    if ( isset( $GLOBALS['admin_kit_test_options'][ $name ] ) ) {
+                        unset( $GLOBALS['admin_kit_test_options'][ $name ] );
+                        ++$deleted;
+                    }
+                }
+
+                return $deleted;
             }
         };
         $this->assertTrue( $this->cache->clear( 'database' ) );

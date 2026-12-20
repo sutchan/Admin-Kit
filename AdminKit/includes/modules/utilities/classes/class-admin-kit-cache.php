@@ -3,7 +3,7 @@
  * AdminKit Cache Manager
  *
  * @package AdminKit
- * @version  3.2.3
+ * @version  3.2.4
  * @author Tanox
  * @since 1.8.0
  */
@@ -31,6 +31,13 @@ class Cache {
     use CacheDatabaseTasks;
     use CacheFileTasks;
     use CacheFileCleanupTasks;
+
+    /**
+     * 缓存清理单次运行最多处理的批次数（每批 500 条，上限 50 万条）
+     *
+     * 批次内改为一次 DELETE ... IN，因此上限提高后仍不会产生线性往返（VERIFY-008 / 3.2.4）。
+     */
+    public const CACHE_CLEANUP_BATCH_LIMIT = 1000;
 
     /**
      * Singleton instance

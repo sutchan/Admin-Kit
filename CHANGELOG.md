@@ -3,6 +3,20 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.2.4] - 2026-12-20
+
+### 性能（Performance）
+
+- perf(cache): 数据库缓存清理由「逐条 `delete_option()`」改为「每批一次 `DELETE ... WHERE option_name IN (...)`」，把 O(条数) 次数据库往返降为 O(条数/500) 次；`cache_clear()` / `run_cache_cleanup()` 在万级条目下从秒级降到亚秒级。
+- perf(cache): `clean_expired_database_cache()` 改为按 `option_id` 游标分页扫描（`option_id > $last_id ORDER BY option_id ASC LIMIT 500`），修复原实现每轮重复读取同一批 500 条、超出首屏范围后不再清理的问题。
+- perf(cache): 单次清理的批次上限由 200 提升到 `Cache::CACHE_CLEANUP_BATCH_LIMIT`（1000 批 × 500 条 = 50 万条）；删除失败（只读库 / 权限异常）仍在首批立即退出，不会空转。
+- perf(cache): 批量 `DELETE` 绕过 `delete_option()` 后逐名 `wp_cache_delete( $name, 'options' )` 失效对象缓存，避免持久化对象缓存读到已删除条目。
+
+### 测试与 CI（Tests & CI）
+
+- test(cache): 新增 `tests/CacheBatchCleanupTest.php`（4 例）——1200 条过期缓存仅用 3 次 `DELETE` 全部清理、未过期条目保留、只读库仅 1 次 `DELETE` 即退出、`clear('database')` 多批清空 1100 条；`CoverageCacheTest` 的 fake `$wpdb` 补齐 `query()` 与 `prepare()` 参数记录。
+- test(cache): 真机压测（`.tmp/big-runtime`，SQLite）——10000 条过期缓存清理 **17049 ms → 934 ms**（0.09 ms/条），`clear('database')` 清空 10000 条 **798 ms**（0.08 ms/条），清理后剩余 0 条。
+
 ## [3.2.3] - 2026-12-20
 
 ### 修复（Fixes）

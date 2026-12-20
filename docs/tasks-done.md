@@ -1,6 +1,6 @@
 # Admin Kit 已完成任务归档
 
-> **适用基线**：3.2.3　|　**更新日期**：2026-12-12　|　**状态**：历史归档
+> **适用基线**：3.2.4　|　**更新日期**：2026-12-12　|　**状态**：历史归档
 > 归档日期：2026-11-05 · 最近补充：2026-12-12 · 维护：Tanox
 > 本文件收录已从 `docs/tasks.md` 移出的**已完成**任务，保持主清单精简。
 > 版本号变更见根 `CHANGELOG.md`；开发规范见 `.github/CONTRIBUTING.md`（原根 `CONTRIBUTING.md` 已删除）；文档索引见 `docs/README.md`。
@@ -731,4 +731,20 @@
 | 结论（验收基线） | 仪表盘首屏数据在 2 万文章 / 4 万 postmeta / 3.6 万 options 规模下中位 **60 ms**，不构成瓶颈；缓存清理按条目线性增长，1 万条约 **17 s**（SQLite 计时，MySQL 通常更快但仍是 O(n) 往返），且 `clear_database_cache()` 受「500/批 × 200 批」上限约束（理论上限 10 万条，超限会残留） |
 | 后续建议（不在本项范围内实施） | 把逐条 `delete_option()` 改为「每批 500 条一次性 `DELETE ... WHERE option_name IN (...)`」可把清理从 O(n) 往返降为 O(n/500)，10 万条上限同样可上调；建议作为独立优化项（OPT-P2）决策后再发版 |
 | 任务流转 | `docs/tasks.md` 已移出 VERIFY-008，未完成项 3 → **2**（WPORG-001、B-T015） |
+
+## 三十一、3.2.4 数据库缓存清理批量化（OPT-P2，已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-20 +08:00（决策 D-10） |
+| 版本 | 3.2.3 → **3.2.4** |
+| 问题来源 | VERIFY-008 压测（§三十 D 项）：逐条 `delete_option()` 造成 O(n) 数据库往返，1.70 ms/条、1 万条约 17 s；且 `clear_database_cache()` / `clean_expired_database_cache()` 的 `$guard < 200` × 500 条 = 10 万条硬上限，超限会静默残留 |
+| 实现（`class-admin-kit-cache-database-tasks.php`） | 新增私有 helper `delete_cache_option_names( array $names )`：`$wpdb->prepare` + 由 `count()` 生成的 `%s` 占位符，一条 `DELETE FROM {$wpdb->options} WHERE option_name IN (...)` 批量删除，删除后逐名 `wp_cache_delete( $name, 'options' )` 失效对象缓存（绕过 `delete_option()` 后必须显式失效） |
+| 实现（`clear_database_cache()`） | 保留「SELECT 500 名 → 删除」循环，删除改为一次批量 DELETE；`query()` 影响 0 行（只读库/权限异常）立即退出，避免空转；上限改用 `Cache::CACHE_CLEANUP_BATCH_LIMIT` |
+| 实现（`clean_expired_database_cache()`） | 改为按 `option_id > $last_id ORDER BY option_id ASC LIMIT 500` 游标翻页，修复原实现每轮 `SELECT ... LIMIT 500` 重复读取同一批、首批 500 条含未过期项时后续条目永不清理的缺陷；每批先判断过期再一次性批量删 |
+| 实现（`class-admin-kit-cache.php`） | 新增 `public const CACHE_CLEANUP_BATCH_LIMIT = 1000;`（PHP 7.4 不支持 trait 常量，故放 `Cache` 类），上限 1000 批 × 500 条 = **50 万条** |
+| 测试 | 新增 `tests/CacheBatchCleanupTest.php` 4 例：1200 条过期仅 3 次 DELETE 全清、未过期条目保留、只读库仅 1 次 DELETE 即退出、`clear('database')` 1100 条多批清空；`CoverageCacheTest` fake `$wpdb` 补 `query()` 与 `prepare()` 参数记录 |
+| 门禁 | PHPUnit **185 tests / 1509 assertions**（+4 例）、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性 `VERSION=3.2.4`（`version-sync --write` 同步 197 文件）、干净发布包 Plugin Check **0 error** |
+| 真机压测（`.tmp/big-runtime`，SQLite） | 10000 条过期缓存清理 **17049 ms → 934 ms**（0.09 ms/条，约 18 倍）；`clear('database')` 清空 10000 条 **798 ms**（0.08 ms/条，旧实现按 1.53 ms/条折算约 15 s）；两次清理后残留均为 **0 条**，10 万条上限问题随批次上限上调解决 |
+| 任务流转 | `docs/tasks.md` 保留未完成项 **2 项**（WPORG-001、B-T015）不变；OPT-P2 从 VERIFY-008 的后续建议转为已实施 |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

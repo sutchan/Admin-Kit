@@ -6,7 +6,7 @@
  * 从 Login_TwoFactor 主类抽取，保持单一职责。
  *
  * @package AdminKit
- * @version  3.2.3
+ * @version  3.2.4
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.2.3
+Stable tag: 3.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,13 @@ All options, transients, user meta, scheduled events and log/cache directories a
 removed when the plugin is uninstalled.
 
 == Changelog ==
+
+= 3.2.4 =
+* Performance: database cache clearing now deletes in batches with one DELETE ... WHERE option_name IN (...) per 500 entries instead of one delete_option() per entry, cutting database round-trips from O(entries) to O(entries/500).
+* Performance: expired-cache cleanup now pages by option_id cursor, so it scans the whole cache prefix instead of re-reading the same first 500 rows; the per-run ceiling is now Cache::CACHE_CLEANUP_BATCH_LIMIT (1000 batches, 500k entries).
+* Performance: batched deletes invalidate the options object cache per option name, so a persistent object cache cannot serve removed entries.
+* Benchmark: clearing 10,000 expired entries dropped from 17,049 ms to 934 ms on the SQLite stress fixture; clearing the whole database cache of 10,000 entries takes 798 ms.
+* Tested: PHPUnit 185 tests / 1509 assertions.
 
 = 3.2.3 =
 * Fix: the Metabox discovery panel and the diagnostics health notice now check admin_kit_get_settings_capability() instead of hard-coding manage_options, matching the settings page, its save path and the AJAX endpoints. With the switch off they remain administrator-only.

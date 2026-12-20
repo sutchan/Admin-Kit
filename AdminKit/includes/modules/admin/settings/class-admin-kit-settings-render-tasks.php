@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRenderTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.2.3
+ * @version 3.2.4
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

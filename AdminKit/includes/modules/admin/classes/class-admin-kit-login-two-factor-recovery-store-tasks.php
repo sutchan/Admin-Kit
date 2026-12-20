@@ -6,7 +6,7 @@
  * 低于 200 行。主类通过组合 trait 使用，公开 API 不变。
  *
  * @package AdminKit
- * @version 3.2.3
+ * @version 3.2.4
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.0

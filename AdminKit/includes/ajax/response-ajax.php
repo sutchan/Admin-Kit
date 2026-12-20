@@ -5,7 +5,7 @@
  * 统一 AJAX JSON 响应契约：{success, message, data} / {success, error_code, message, data}
  *
  * @package AdminKit
- * @version 3.2.3
+ * @version 3.2.4
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.17

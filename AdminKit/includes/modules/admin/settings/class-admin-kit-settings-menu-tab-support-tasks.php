@@ -5,7 +5,7 @@
  * 承载菜单管理 Tab 的受保护 slug 与语义化 DOM ID 生成逻辑。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.2.3
+ * @version 3.2.4
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.1

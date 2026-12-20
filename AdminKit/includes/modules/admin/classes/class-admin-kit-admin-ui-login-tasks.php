@@ -5,7 +5,7 @@
  * 登录页样式表入队，独立于后台作用域。
  *
  * @package AdminKit
- * @version 3.2.3
+ * @version 3.2.4
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.2

@@ -8,7 +8,7 @@
  * `severity_filter` 决定通知中呈现的最低严重级别。
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.2.2
+ * @version 3.2.3
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18
@@ -114,7 +114,8 @@ class Diagnostics_Health {
      * @return void
      */
     public function render_notice(): void {
-        if ( function_exists( '\current_user_can' ) && ! \current_user_can( 'manage_options' ) ) {
+        $required_capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
+        if ( function_exists( '\current_user_can' ) && ! \current_user_can( $required_capability ) ) {
             return;
         }
 

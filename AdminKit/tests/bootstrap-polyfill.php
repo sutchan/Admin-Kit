@@ -118,6 +118,9 @@ if ( ! function_exists( 'current_user_can' ) ) {
      * @return mixed
      */
     function current_user_can( $capability ) {
+        // 记录最近一次被判定的能力，供断言「守卫是否跟随设置页能力」使用。
+        $GLOBALS['admin_kit_test_last_capability'] = $capability;
+
         if ( isset( $GLOBALS['admin_kit_test_can'] ) ) {
             return ! empty( $GLOBALS['admin_kit_test_can'] );
         }

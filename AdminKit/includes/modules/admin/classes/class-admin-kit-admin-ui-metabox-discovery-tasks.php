@@ -3,7 +3,7 @@
  * AdminKit Admin UI — Metabox discovery tasks
  *
  * @package AdminKit
- * @version 3.2.2
+ * @version 3.2.3
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.2.0
@@ -26,7 +26,8 @@ trait AdminUIMetaboxDiscoveryTasks {
      * @return void
      */
     public function capture_dashboard_registry(): void {
-        if ( \function_exists( 'current_user_can' ) && ! \current_user_can( 'manage_options' ) ) {
+        $required_capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
+        if ( \function_exists( 'current_user_can' ) && ! \current_user_can( $required_capability ) ) {
             return;
         }
 
@@ -55,7 +56,8 @@ trait AdminUIMetaboxDiscoveryTasks {
     public function capture_post_registry( $post_type, $post = null ): void {
         unset( $post );
 
-        if ( \function_exists( 'current_user_can' ) && ! \current_user_can( 'manage_options' ) ) {
+        $required_capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
+        if ( \function_exists( 'current_user_can' ) && ! \current_user_can( $required_capability ) ) {
             return;
         }
 

@@ -151,4 +151,58 @@ class SettingsCapabilityTest extends TestCase {
 
         $this->assertArrayHasKey( 'option_page_capability_admin-kit', $GLOBALS['admin_kit_test_filters'] );
     }
+
+    /**
+     * Metabox 发现面板必须按设置页能力判定，而不是固定 manage_options。
+     *
+     * @return void
+     */
+    public function test_metabox_discovery_guard_follows_settings_capability(): void {
+        $GLOBALS['wp_meta_boxes']      = array(
+            'dashboard' => array(
+                'normal' => array(
+                    'core' => array(
+                        'dashboard_activity' => array(
+                            'id'    => 'dashboard_activity',
+                            'title' => 'Activity',
+                        ),
+                    ),
+                ),
+            ),
+        );
+        $GLOBALS['admin_kit_test_can'] = false;
+
+        $metabox = \AdminKit\Modules\Admin\Classes\AdminUi_Metabox::getInstance();
+
+        $this->set_permissions( 0, 'edit_pages' );
+        unset( $GLOBALS['admin_kit_test_last_capability'] );
+        $metabox->capture_dashboard_registry();
+        $this->assertSame( 'manage_options', $GLOBALS['admin_kit_test_last_capability'] );
+
+        $this->set_permissions( 1, 'edit_pages' );
+        unset( $GLOBALS['admin_kit_test_last_capability'] );
+        $metabox->capture_dashboard_registry();
+        $this->assertSame( 'edit_pages', $GLOBALS['admin_kit_test_last_capability'] );
+    }
+
+    /**
+     * 诊断健康通知的守卫同样必须跟随设置页能力。
+     *
+     * @return void
+     */
+    public function test_diagnostics_notice_guard_follows_settings_capability(): void {
+        $GLOBALS['admin_kit_test_can'] = false;
+
+        $health = new \AdminKit\Modules\Core\Classes\Diagnostics_Health();
+
+        $this->set_permissions( 0, 'edit_pages' );
+        unset( $GLOBALS['admin_kit_test_last_capability'] );
+        $health->render_notice();
+        $this->assertSame( 'manage_options', $GLOBALS['admin_kit_test_last_capability'] );
+
+        $this->set_permissions( 1, 'list_users' );
+        unset( $GLOBALS['admin_kit_test_last_capability'] );
+        $health->render_notice();
+        $this->assertSame( 'list_users', $GLOBALS['admin_kit_test_last_capability'] );
+    }
 }

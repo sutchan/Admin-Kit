@@ -35,11 +35,10 @@
 | 编号 | 事项 | 负责人 | 计划完成 | 当前进展 | 状态 |
 |------|------|--------|----------|----------|------|
 | WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | 素材与官方工具复核全部通过（Plugin Check 0 error / 0 warning、功能探针 15/15），仅剩用户手动上传 `admin-kit-v3.2.1.zip` 并提交审核；提交页当前显示 `please log in`；**决策 D-06：用户自行手动提交** | 进行中 |
-| VERIFY-006 | 多站点逐站配置与卸载残留复核 | Tanox | 2027-01-15 | 缺 WordPress 多站点环境；**决策 D-04：维持阻塞，2027 年 1 月上旬前落实环境** | 阻塞 |
 | VERIFY-008 | 大表站点压测（缓存清理耗时、仪表盘首屏基线） | Tanox | 2027-01-15 | 缺大表 WordPress 环境；**决策 D-04：维持阻塞，2027 年 1 月上旬前落实环境** | 阻塞 |
 | B-T015 | 视频教程 EP1–EP5 录制与剪辑 | Tanox | 2027-01-31 | 脚本与分镜已交付，录制资源未就位；**决策 D-04：维持阻塞，限期补资源** | 阻塞 |
 
-> 当前未完成 **4 项**（P0 × 0 / P1 × 1 / P2 × 3），**无逾期项**。外部审核与资源到位前不作虚假完成标记。
+> 当前未完成 **3 项**（P0 × 0 / P1 × 1 / P2 × 2），**无逾期项**。VERIFY-006 已于 2026-12-20 复核归档（见 `tasks-done.md §二十九`）。外部审核与资源到位前不作虚假完成标记。
 
 ## 3. 下一步计划
 
@@ -47,7 +46,7 @@
    - 用 `xepin` 账号在 https://wordpress.org/plugins/developers/add/ 上传 `admin-kit-v3.2.1.zip`（Release 资产）并提交审核。
    - 审核通过后配置仓库 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与变量 `WPORG_ENABLED=true`，后续版本由 `release.yml` 的 `wporg` job 自动同步。
 2. **落实三项阻塞资源（2027 年 1 月上旬前）**
-   - 多站点测试环境、大表测试环境、录屏与剪辑资源/人力。
+   - 大表测试环境、录屏与剪辑资源/人力（多站点环境已于 2026-12-20 在 `.tmp/ms-runtime` 搭起并完成 VERIFY-006）。
    - 若 1 月上旬仍无法到位，重新以弹出选项评估排期或范围，不静默延期。
 3. **维护质量门禁与版本纪律**
    - 新增代码同步补测，维持覆盖率 ≥70% 的阻断门禁；提交前跑 PHPUnit / PHPCS / PHP lint / `php tools/version-sync.php`。
@@ -61,10 +60,10 @@
 
 | 事项 | 说明 |
 |------|------|
-| 缺失测试环境 | 本机已有 WordPress 7.2 + SQLite 运行时；仍缺 MySQL 5.6、多站点与大表环境（VERIFY-006 / VERIFY-008 阻塞原因） |
+| 缺失测试环境 | 本机已有 WordPress 7.2 + SQLite 运行时与子目录多站点网络（`.tmp/ms-runtime`，VERIFY-006 已实证）；仍缺 MySQL 5.6 与大表环境（VERIFY-008 阻塞原因） |
 | 本机 PHP | 无全局 PHP 时使用 `.tmp/php/php.exe`（不入库）做只读校验；最终以 CI 全绿为门禁 |
 | GitHub 访问 | 本机直连 `github.com:443` 常超时，fetch/push 需临时传入代理 `git -c http.proxy=http://192.168.10.100:20172 -c https.proxy=http://192.168.10.100:20172`（不改全局 git config） |
-| 桌面运行时 | 本机 WordPress + SQLite 仅适合冒烟与回归，不等同于 MySQL / 多站点行为 |
+| 桌面运行时 | 本机 WordPress + SQLite 仅适合冒烟与回归，不等同于 MySQL 行为；多站点仅覆盖子目录 + SQLite（子域模式未测） |
 
 ### 4.2 WordPress 兼容踩坑
 

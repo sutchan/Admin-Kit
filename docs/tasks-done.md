@@ -696,3 +696,20 @@
 | 文档 | `CHANGELOG.md` `[3.2.3]`、`AdminKit/readme.txt` `= 3.2.3 =`、`docs/tasks.md` D-09 与 AUI-013 状态同步 |
 | 发布 | 推送后由 Release 工作流在 CI 全绿时自动打 `v3.2.3` |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
+
+---
+
+## 二十九、VERIFY-006 多站点逐站配置与卸载残留复核（已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-20 +08:00 |
+| 版本 | 3.2.3（插件包与 v3.2.3 Release 资产一致） |
+| 环境 | 本机 WordPress 7.2 + SQLite 运行时副本 `.tmp/ms-runtime`，子目录多站点（`SUBDOMAIN_INSTALL=false`），主站 `http://127.0.0.1:8080/` + 子站 `http://127.0.0.1:8080/site2/`，`sqlite-database-integration` 3.2.0，WP-CLI `wp core multisite-convert` → `wp site create` |
+| 逐站配置隔离 | 主站写入 `{"cleanup":{"enabled":1,"trash_days":11}}`、子站写入 `{"cleanup":{"enabled":0,"trash_days":22}}`；`switch_to_blog()` 后清缓存读取 `admin_kit_get_settings()`：主站 `trash_days=11 enabled=1`，子站 `trash_days=22 enabled=0`，互不串值 |
+| 网络启用 | `wp plugin activate admin-kit --network` 成功，`is_plugin_active_for_network()` 返回 1；网络激活下两站均正常加载，无致命错误 |
+| 卸载前基线（options / transients） | 主站 6 / 4，子站 2 / 0；网络 `sitemeta` 0；`usermeta` 0 |
+| 卸载残留复核 | `wp plugin deactivate --network` → `wp plugin uninstall admin-kit`（`uninstall.php` 走 `get_sites()` + `switch_to_blog()` 逐站清理）后：主站 0 / 0，子站 0 / 0，网络 `sitemeta` 0，`usermeta` 0；插件目录已删除；`uploads/` 下无 `admin-kit-cache`、`admin-kit-logs` 残留 |
+| 结论 | 逐站配置隔离与多站点卸载清理两条验收点均通过；不再构成阻塞项。已知边界：本次环境为子目录模式 + SQLite，未覆盖子域模式与 MySQL（与既有「不等同 MySQL 行为」的边界说明一致） |
+| 任务流转 | `docs/tasks.md` 已移出 VERIFY-006，未完成项 4 → **3**（WPORG-001、VERIFY-008、B-T015） |
+*归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

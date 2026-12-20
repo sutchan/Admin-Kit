@@ -713,3 +713,22 @@
 | 结论 | 逐站配置隔离与多站点卸载清理两条验收点均通过；不再构成阻塞项。已知边界：本次环境为子目录模式 + SQLite，未覆盖子域模式与 MySQL（与既有「不等同 MySQL 行为」的边界说明一致） |
 | 任务流转 | `docs/tasks.md` 已移出 VERIFY-006，未完成项 4 → **3**（WPORG-001、VERIFY-008、B-T015） |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*
+
+---
+
+## 三十、VERIFY-008 万级数据大表压测基线（已完成）
+
+| 项目 | 内容 |
+|------|------|
+| 完成时间 | 2026-12-20 +08:00 |
+| 版本 | 3.2.3（`.tmp/big-runtime` 内为 v3.2.3 干净包） |
+| 环境 | 本机 WordPress 7.2 + SQLite（单站点，PHP 8.3.37，`memory_limit=512M`，WP-CLI `eval-file` 计时） |
+| 数据规模 | `wp_posts` **20005**、`wp_postmeta` **40002**（其中 **20000 条为孤儿**，`post_id` 不存在）、`wp_termmeta` **10000**（全孤儿）、`wp_options` **36162**（含 20000 条普通噪声、3000 条过期插件缓存、3000 条未过期插件缓存、5000 组 transient + timeout） |
+| A. 仪表盘统计（`Dashboard_Data::get_dashboard_stats()`，每轮先删 `dashboard_stats` 文件缓存） | run1 **98 ms**、run2 **60 ms**、run3 **52 ms**，**中位 60 ms**；结果正确（`transients=10009`、`orphaned_postmeta=20000`、`orphaned_termmeta=10000`）；SQLite 下数据库体积一项返回「不可用」（预期行为） |
+| B. 定时缓存清理（`Cache::run_cache_cleanup()`） | 首轮清 3000 条过期条目 **4594 ms**，次轮起 **11–12 ms**（空转） |
+| C. 手动「清空数据库缓存」（`Cache::clear('database')`） | 3000 条 **4717 ms**，清理后 0 条 |
+| D. 线性度复核 | 追加 **10000** 条过期缓存后一次清理 **17049 ms**，剩余 0 条，折算 **1.70 ms/条**，与 B 的 1.53 ms/条基本一致 → 逐条 `delete_option()` 导致 O(n) 往返 |
+| 结论（验收基线） | 仪表盘首屏数据在 2 万文章 / 4 万 postmeta / 3.6 万 options 规模下中位 **60 ms**，不构成瓶颈；缓存清理按条目线性增长，1 万条约 **17 s**（SQLite 计时，MySQL 通常更快但仍是 O(n) 往返），且 `clear_database_cache()` 受「500/批 × 200 批」上限约束（理论上限 10 万条，超限会残留） |
+| 后续建议（不在本项范围内实施） | 把逐条 `delete_option()` 改为「每批 500 条一次性 `DELETE ... WHERE option_name IN (...)`」可把清理从 O(n) 往返降为 O(n/500)，10 万条上限同样可上调；建议作为独立优化项（OPT-P2）决策后再发版 |
+| 任务流转 | `docs/tasks.md` 已移出 VERIFY-008，未完成项 3 → **2**（WPORG-001、B-T015） |
+*归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

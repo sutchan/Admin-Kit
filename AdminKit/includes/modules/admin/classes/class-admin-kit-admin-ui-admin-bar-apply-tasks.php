@@ -3,7 +3,7 @@
  * AdminKit Admin UI — Admin bar apply tasks
  *
  * @package AdminKit
- * @version 3.2.2
+ * @version 3.2.3
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.2.0

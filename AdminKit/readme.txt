@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,10 @@ All options, transients, user meta, scheduled events and log/cache directories a
 removed when the plugin is uninstalled.
 
 == Changelog ==
+
+= 3.2.3 =
+* Fix: the Metabox discovery panel and the diagnostics health notice now check admin_kit_get_settings_capability() instead of hard-coding manage_options, matching the settings page, its save path and the AJAX endpoints. With the switch off they remain administrator-only.
+* Tested: PHPUnit 181 tests / 901 assertions.
 
 = 3.2.2 =
 * Fix: a delegated account could open the settings page but its save request was rejected by WordPress core ("You need a higher level of permission"). The plugin now filters option_page_capability_admin-kit so saving follows admin_kit_get_settings_capability(), matching the page guard and the menu/Metabox/toolbar AJAX checks.

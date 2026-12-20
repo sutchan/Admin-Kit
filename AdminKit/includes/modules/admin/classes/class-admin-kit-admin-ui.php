@@ -6,7 +6,7 @@
  * 具体后台/前台行为拆分到任务 trait，保持单文件可维护。
  *
  * @package AdminKit
- * @version 3.2.2
+ * @version 3.2.3
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.2

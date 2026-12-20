@@ -6,7 +6,7 @@
  * 主类 `Login_Style` 通过 `use LoginStyleCustomizeTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.2.2
+ * @version 3.2.3
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

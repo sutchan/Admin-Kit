@@ -3,6 +3,16 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.2.3] - 2026-12-20
+
+### 修复（Fixes）
+
+- fix(access): Metabox 发现面板（`capture_dashboard_registry()` / `capture_post_registry()`）与诊断健康通知（`render_notice()`）不再硬编码 `manage_options`，改为按 `admin_kit_get_settings_capability()` 判定，与设置页、保存链路及三处 AJAX 保持一致；开关关闭时仍只允许管理员，行为与旧版相同（P3 遗留项收口）。
+
+### 测试与 CI（Tests & CI）
+
+- test(access): `SettingsCapabilityTest` 增至 **9 例**，新增「Metabox 发现守卫跟随设置能力」「诊断通知守卫跟随设置能力」两例；测试 polyfill 记录最近一次 `current_user_can()` 判定的能力，用于断言守卫传入的能力值。
+
 ## [3.2.2] - 2026-12-20
 
 ### 修复（Fixes）

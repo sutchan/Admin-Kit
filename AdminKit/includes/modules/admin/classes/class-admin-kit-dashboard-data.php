@@ -5,7 +5,7 @@
  * 承载仪表盘统计与系统信息的数据获取逻辑，从 Dashboard 主类抽取。
  *
  * @package AdminKit
- * @version  3.2.1
+ * @version  3.2.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -69,10 +69,10 @@ class Dashboard_Data {
         );
 
         // Get orphaned postmeta count（NOT EXISTS 可利用索引，避免全表 JOIN）
-        $stats['orphaned_postmeta'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE NOT EXISTS (SELECT 1 FROM {$wpdb->posts} WHERE {$wpdb->posts}.ID = {$wpdb->postmeta}.post_id)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 使用 $wpdb->prepare，缓存由上层生命周期管理
+        $stats['orphaned_postmeta'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE NOT EXISTS (SELECT 1 FROM {$wpdb->posts} WHERE {$wpdb->posts}.ID = {$wpdb->postmeta}.post_id)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 无用户输入：表名取自 $wpdb，语句为固定字面量，无需 prepare；缓存由上层生命周期管理
 
         // Get orphaned termmeta count
-        $stats['orphaned_termmeta'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->termmeta} WHERE NOT EXISTS (SELECT 1 FROM {$wpdb->terms} WHERE {$wpdb->terms}.term_id = {$wpdb->termmeta}.term_id)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 使用 $wpdb->prepare，缓存由上层生命周期管理
+        $stats['orphaned_termmeta'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->termmeta} WHERE NOT EXISTS (SELECT 1 FROM {$wpdb->terms} WHERE {$wpdb->terms}.term_id = {$wpdb->termmeta}.term_id)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- 无用户输入：表名取自 $wpdb，语句为固定字面量，无需 prepare；缓存由上层生命周期管理
 
         $cache->set( 'dashboard_stats', $stats, 0, 'file' );
 

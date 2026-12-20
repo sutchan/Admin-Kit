@@ -120,4 +120,35 @@ class SettingsCapabilityTest extends TestCase {
         $GLOBALS['admin_kit_test_can'] = false;
         $this->assertFalse( admin_kit_current_user_can_manage_settings() );
     }
+
+    /**
+     * 保存能力必须跟随设置页能力，否则委派账号能开页却存不了（options.php）。
+     *
+     * @return void
+     */
+    public function test_option_page_capability_follows_settings_capability(): void {
+        $settings = \AdminKit\Modules\Admin\Settings\Settings::getInstance();
+
+        $this->set_permissions( 0, 'edit_pages' );
+        $this->assertSame( 'manage_options', $settings->filter_option_page_capability( 'manage_options' ) );
+
+        $this->set_permissions( 1, 'edit_pages' );
+        $this->assertSame( 'edit_pages', $settings->filter_option_page_capability( 'manage_options' ) );
+
+        $this->set_permissions( 1, 'not_a_capability' );
+        $this->assertSame( 'manage_options', $settings->filter_option_page_capability( 'manage_options' ) );
+    }
+
+    /**
+     * 初始化时必须注册 option_page_capability_admin-kit 过滤器。
+     *
+     * @return void
+     */
+    public function test_init_hooks_option_page_capability_filter(): void {
+        $GLOBALS['admin_kit_test_filters'] = array();
+
+        \AdminKit\Modules\Admin\Settings\Settings::getInstance()->init();
+
+        $this->assertArrayHasKey( 'option_page_capability_admin-kit', $GLOBALS['admin_kit_test_filters'] );
+    }
 }

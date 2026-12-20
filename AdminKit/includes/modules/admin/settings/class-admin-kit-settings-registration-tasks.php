@@ -6,7 +6,7 @@
  * 主类 `Settings` 通过 `use SettingsRegistrationTasks;` 组合。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.2.1
+ * @version 3.2.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -40,6 +40,21 @@ trait SettingsRegistrationTasks {
                 array( $this, 'render_settings_page' )
             );
         }
+    }
+
+    /**
+     * 让 options.php 的保存校验与设置页能力保持一致（R-UI-24）
+     *
+     * 内核 wp-admin/options.php 通过 `option_page_capability_{$option_page}` 过滤器决定写权限，
+     * 其默认值为 manage_options；若不接管，委派账号能打开页面却会在保存时被 wp_die 拦下。
+     *
+     * @param string $capability 核心默认能力.
+     * @return string
+     */
+    public function filter_option_page_capability( $capability ) {
+        unset( $capability );
+
+        return function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
     }
 
     /**

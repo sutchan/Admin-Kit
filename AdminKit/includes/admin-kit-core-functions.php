@@ -6,7 +6,7 @@
  * 统一在此引入，对外仍是同一组全局函数（公开 API 不变）。
  *
  * @package AdminKit
- * @version 3.2.1
+ * @version 3.2.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // 按职责引入拆分后的函数模块
 require_once __DIR__ . '/admin-kit-core-settings-functions.php';
+require_once __DIR__ . '/admin-kit-core-capability-functions.php';
 require_once __DIR__ . '/admin-kit-core-path-functions.php';
 require_once __DIR__ . '/admin-kit-core-admin-functions.php';
 require_once __DIR__ . '/admin-kit-core-util-functions.php';

@@ -3,7 +3,7 @@
  * AdminKit Settings Class
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.2.1
+ * @version 3.2.2
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15
@@ -67,6 +67,11 @@ class Settings {
             \add_action( 'admin_menu', array( $this, 'register_settings_page' ) );
             \add_action( 'admin_init', array( $this, 'register_settings' ) );
             \add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+        }
+
+        // options.php 默认按 manage_options 校验保存权限，需与页面能力保持一致（R-UI-24）。
+        if ( function_exists( 'add_filter' ) ) {
+            \add_filter( 'option_page_capability_admin-kit', array( $this, 'filter_option_page_capability' ) );
         }
     }
 }

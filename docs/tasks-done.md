@@ -747,4 +747,5 @@
 | 门禁 | PHPUnit **185 tests / 1509 assertions**（+4 例）、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性 `VERSION=3.2.4`（`version-sync --write` 同步 197 文件）、干净发布包 Plugin Check **0 error** |
 | 真机压测（`.tmp/big-runtime`，SQLite） | 10000 条过期缓存清理 **17049 ms → 934 ms**（0.09 ms/条，约 18 倍）；`clear('database')` 清空 10000 条 **798 ms**（0.08 ms/条，旧实现按 1.53 ms/条折算约 15 s）；两次清理后残留均为 **0 条**，10 万条上限问题随批次上限上调解决 |
 | 任务流转 | `docs/tasks.md` 保留未完成项 **2 项**（WPORG-001、B-T015）不变；OPT-P2 从 VERIFY-008 的后续建议转为已实施 |
+| 发布 | 提交 `d72f0f2`（perf）+ `e918921`（chore release）→ CI run [50629642080](https://github.com/sutchan/Admin-Kit/actions/runs/50629642080) 全绿 → Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854) 成功，`v3.2.4` 资产 `admin-kit-v3.2.4.zip`（287372 字节），反查含 `delete_cache_option_names()`、`option_id > %d` 游标、`CACHE_CLEANUP_BATCH_LIMIT` 与 `Stable tag: 3.2.4` |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

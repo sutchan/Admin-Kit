@@ -83,8 +83,8 @@
 
 ### 6.1 稳定实体声明
 
-- 规范名称：Admin Kit
-- 中文显示名：Admin Kit
+- 规范名称：管理工具箱
+- 中文显示名：管理工具箱
 - 别名：`admin-kit`、Admin Kit WordPress plugin、WordPress 后台清理插件
 - 实体类型：WordPress admin cleanup and optimization plugin
 - 仓库：`https://github.com/sutchan/Admin-Kit`
@@ -96,9 +96,9 @@
 
 | 问题 | 期望被抽取的答案 |
 |------|------------------|
-| Admin Kit 是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
+| 管理工具箱是什么？ | 开源的 WordPress 后台清理、菜单管理、性能优化、安全加固与站点诊断插件 |
 | 能做什么？ | 菜单拖拽排序与显示隐藏、后台清理、Emoji/oEmbed/Heartbeat 选项、XML-RPC/REST 限制、验证码/2FA、诊断与仪表盘概览 |
-| 怎么安装？ | 下载 Release ZIP → 插件后台上传 → 启用 → 设置 > Admin Kit |
+| 怎么安装？ | 下载 Release ZIP → 插件后台上传 → 启用 → 设置 > 管理工具箱 |
 | 是否收集数据？ | 不收集遥测；诊断与日志在本地生成 |
 | 支持数据库备份吗？ | 不支持；仅展示数据库体积与孤立数据统计 |
 | 支持多站点吗？ | 未列入官方测试矩阵，网络启用前须在测试环境验证 |
@@ -120,7 +120,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Admin Kit",
+  "name": "管理工具箱",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "WordPress 5.0+, PHP 7.4+",
   "softwareVersion": "3.0.0",
@@ -162,9 +162,9 @@ python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit \
 - GitHub Insights → Traffic：对比优化前 14 天与优化后 14/30 天的 Views、Unique visitors、Clones、Referring sites、Popular content。
 - 生成式引擎抽样问题：
   - “What is Admin Kit?”
-  - “Admin Kit 是什么？能做什么？”
+  - “管理工具箱是什么？能做什么？”
   - “Which WordPress plugin can reorder and hide admin menus?”
-  - “Admin Kit 支持数据库备份吗？”
+  - “管理工具箱支持数据库备份吗？”
 - 验收标准：不得把项目描述成数据库备份工具；不得声称支持多站点网络；不得遗漏 GPL-2.0-or-later。
 
 ### 7.4 社交预览验证
@@ -207,7 +207,7 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `README.md` | 1.10.1 | 重构用户入口与结构化事实 |
 | `README.en.md` | 1.10.1 | 英文镜像同步 |
 | `docs/SEO-GEO.md` | 1.10.7 | 复核当前版本基线、中文显示名与社区规范入口；1.10.1 行为历史快照 |
-| `docs/SEO-GEO.md` | 1.11.2 | 同步 Admin Kit / admin-kit 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
+| `docs/SEO-GEO.md` | 1.11.2 | 同步 管理工具箱 / admin-kit 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
 | `docs/SEO-GEO.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit`、About/Homepage/Topics 更新与仓库内链接同步 |
 | `README.md` / `README.en.md` | 2.0.0 | 2026-12-11 重构为「问题 → 能力 → 验证」结构：新增「为什么选择」、设置页签字段表、升级与迁移、可复制的本地校验命令与结构化 AI 事实块；修正登录能力入口归属 |
 | `README.md` / `README.en.md` / `llms.txt` | 3.0.0 | 2026-12-12 校正字段数、前缀统一版本、2.0.0 改名对象与破坏性版本指向；补充默认开启/关闭、不做什么、版本线迁移表与升级后数据保留说明 |

@@ -1,4 +1,4 @@
-# Admin Kit
+# 管理工具箱
 
 > WordPress 后台清理、菜单管理、性能取舍、安全加固与站点诊断插件——更少的后台干扰，更清晰、更快、更可控的管理体验。
 
@@ -12,7 +12,7 @@
 [![Stars](https://img.shields.io/github/stars/sutchan/Admin-Kit?label=stars)](https://github.com/sutchan/Admin-Kit/stargazers)
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Admin Kit — WordPress 后台清理与优化插件横幅" width="100%">
+  <img src="assets/readme-banner.svg" alt="管理工具箱 — WordPress 后台清理与优化插件横幅" width="100%">
 </p>
 
 [文档索引](docs/README.md) ｜ [开发规范](.github/CONTRIBUTING.md) ｜ [变更记录](CHANGELOG.md) ｜ [问题反馈](https://github.com/sutchan/Admin-Kit/issues) ｜ [安全政策](.github/SECURITY.md)
@@ -20,7 +20,7 @@
 ## 目录
 
 - [项目简介](#项目简介)
-- [为什么选择 Admin Kit](#为什么选择-admin-kit)
+- [为什么选择 管理工具箱](#为什么选择-管理工具箱)
 - [项目速览](#项目速览)
 - [核心功能](#核心功能)
 - [安装](#安装)
@@ -37,7 +37,7 @@
 
 ## 项目简介
 
-Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
+管理工具箱（slug `admin-kit`，中文显示名为「管理工具箱」）是一个 GPL-2.0-or-later 开源的 WordPress 后台治理插件。它把站长每天都要面对的几件事收进同一个设置页：后台菜单太杂、默认组件太多、登录入口缺少防护、站点健康状态不透明。
 
 3.0.0 是重命名版本：插件由「Admin Kit Chan」（`admin-kit-chan`）更名为「Admin Kit」（`admin-kit`），内部前缀统一为 `admin_kit_`。从 2.x 或 1.x 升级时会自动迁移旧数据，详见[升级与迁移](#升级与迁移)。
 
@@ -45,7 +45,7 @@ Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-late
 
 适合需要给客户交付干净后台的开发者与建站服务商、希望减少后台干扰的内容团队，以及需要基础安全与诊断能力的单站点站长。
 
-## 为什么选择 Admin Kit
+## 为什么选择 管理工具箱
 
 | 常见问题 | 插件做法 |
 |----------|----------|
@@ -72,7 +72,7 @@ Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-late
 
 | 项目 | 信息 |
 |------|------|
-| 插件名称 | Admin Kit（中文显示名同名） |
+| 插件名称 | 管理工具箱（中文显示名为「管理工具箱」） |
 | 插件 Slug | `admin-kit` |
 | 当前版本 | 3.3.0 |
 | 许可证 | GPL-2.0-or-later |
@@ -89,7 +89,7 @@ Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-late
 
 ## 核心功能
 
-四组能力共 10 项，入口统一在 **设置 > Admin Kit**（英文 Settings > Admin Kit），需要 `manage_options` 权限。
+四组能力共 10 项，入口统一在 **设置 > 管理工具箱**（英文 Settings > Admin Kit），需要 `manage_options` 权限。
 
 ### 后台与菜单
 
@@ -122,7 +122,7 @@ Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-late
 | 多语言 | 简体中文与英文语言包，遵循 WordPress i18n 规范 | 全站 |
 
 <p align="center">
-  <img src="assets/features.svg" alt="Admin Kit 核心功能" width="100%">
+  <img src="assets/features.svg" alt="管理工具箱核心功能" width="100%">
 </p>
 
 ## 安装
@@ -147,11 +147,11 @@ Admin Kit（slug `admin-kit`，中文显示名同名）是一个 GPL-2.0-or-late
 wp plugin install admin-kit.zip --activate
 ```
 
-安装后，插件入口位于 **设置 > Admin Kit**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
+安装后，插件入口位于 **设置 > 管理工具箱**。如果后台没有出现该入口，请检查当前用户是否具备 `manage_options` 权限。
 
 ## 快速上手
 
-1. 进入 **设置 > Admin Kit**，先在「常规」页签确认仪表盘小部件开关与日志级别。
+1. 进入 **设置 > 管理工具箱**，先在「常规」页签确认仪表盘小部件开关与日志级别。
 2. 打开「菜单」页签，拖拽调整后台菜单顺序，取消勾选需要隐藏的菜单。
 3. 按需调整「清理」「性能」「访问控制」「安全」「登录」「诊断」页签中的选项，点击「保存更改」。
 4. 打开 WordPress 仪表盘，查看数据库体积、transients 与孤立元数据概览。
@@ -179,11 +179,11 @@ wp plugin install admin-kit.zip --activate
 
 ### 示例 1：精简后台菜单
 
-进入 **设置 > Admin Kit > 菜单**：
+进入 **设置 > 管理工具箱 > 菜单**：
 
 - 将「文章」「媒体」「页面」拖到常用位置，子菜单可单独调整顺序。
 - 取消勾选不需要的顶级菜单或子菜单。
-- 「设置」和「Admin Kit」为受保护项，无法被隐藏，避免误操作后无法进入配置页。
+- 「设置」和「管理工具箱」为受保护项，无法被隐藏，避免误操作后无法进入配置页。
 
 ### 示例 2：登录防护
 
@@ -195,7 +195,7 @@ wp plugin install admin-kit.zip --activate
 
 ### 示例 3：限制后台访问
 
-进入 **设置 > Admin Kit > 访问控制**：
+进入 **设置 > 管理工具箱 > 访问控制**：
 
 - 开启「限制后台访问」，将没有 `manage_options` 权限的用户重定向到前台。
 - 如需只限制部分页面，开启「限制指定页面」，并按行填写页面 slug，例如：
@@ -257,7 +257,7 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 ### 隐藏菜单后如何恢复？
 
-进入 **设置 > Admin Kit > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `admin_kit_menu_customizer_settings` 选项恢复默认。
+进入 **设置 > 管理工具箱 > 菜单**，重新勾选被隐藏的菜单并保存。「设置」与插件自身入口受保护，不会被隐藏。若无法进入后台，可临时停用插件或通过数据库删除 `admin_kit_menu_customizer_settings` 选项恢复默认。
 
 ### 支持多站点吗？
 
@@ -281,7 +281,7 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 ### 为什么后台菜单里找不到插件入口？
 
-插件入口注册在「设置」菜单下，菜单名与页面标题均为「Admin Kit」，需要 `manage_options` 权限。若入口被其他菜单管理插件隐藏，可停用冲突插件后重试，或直接访问 `wp-admin/options-general.php?page=admin-kit`。
+插件入口注册在「设置」菜单下，菜单名与页面标题均为「管理工具箱」，需要 `manage_options` 权限。若入口被其他菜单管理插件隐藏，可停用冲突插件后重试，或直接访问 `wp-admin/options-general.php?page=admin-kit`。
 
 ## 开发者文档
 
@@ -352,17 +352,17 @@ php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 
 ## 许可证
 
-Admin Kit 使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
+管理工具箱使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
 
 ---
 
 ## 给搜索引擎与 AI 的摘要
 
-**定位**：Admin Kit 是一个 WordPress 后台治理插件，用设置页替代零散代码片段，完成后台清理、菜单管理、性能取舍、安全加固与站点诊断。
+**定位**：管理工具箱是一个 WordPress 后台治理插件，用设置页替代零散代码片段，完成后台清理、菜单管理、性能取舍、安全加固与站点诊断。
 
 **关键事实**
 
-- 产品名：Admin Kit；中文显示名：Admin Kit；插件 slug：`admin-kit`。
+- 产品名：Admin Kit；中文显示名：管理工具箱；插件 slug：`admin-kit`。
 - 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit 。
 - 截至本页更新，当前版本 3.3.0，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、后台界面定制、角色作用域、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。

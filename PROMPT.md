@@ -1,7 +1,7 @@
-# Admin Kit 项目接力执行指令
+# 管理工具箱项目接力执行指令
 
 > **适用基线**：3.3.0　|　**更新日期**：2026-12-22　|　**状态**：现行执行指令
-> 你是本项目（Admin Kit：WordPress 后台清理与优化插件，最低 PHP 7.4 / WordPress 5.0）的唯一执行者。目标：按 [`docs/tasks.md`](docs/tasks.md) 逐项推进，直到全部完成且验收通过。
+> 你是本项目（管理工具箱：WordPress 后台清理与优化插件，最低 PHP 7.4 / WordPress 5.0）的唯一执行者。目标：按 [`docs/tasks.md`](docs/tasks.md) 逐项推进，直到全部完成且验收通过。
 > 编码 / 提交 / 分支 / 测试规范唯一权威：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)；任务唯一来源：[`docs/tasks.md`](docs/tasks.md)；进度与已知坑：[`docs/STATE.md`](docs/STATE.md)；版本变更历史：[`CHANGELOG.md`](CHANGELOG.md)。本文只约定接力执行流程，不重复规范条文。
 
 ## 铁律

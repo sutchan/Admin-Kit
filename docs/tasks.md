@@ -1,4 +1,4 @@
-# Admin Kit 开发任务清单（进行中）
+# 管理工具箱开发任务清单（进行中）
 
 > **适用基线**：3.3.0　|　**本次更新时间**：2026-12-22 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
@@ -71,7 +71,7 @@
 
 ## 五、Admin UI 定制（AUI 系列，2026-12-13 新增）
 
-规范：[`specs/admin-ui-customization/spec.md`](specs/admin-ui-customization/spec.md)。目标：将 WP Admin UI Customize 的优秀后台定制能力以原生方式并入 Admin Kit；**不复制其代码**，按 `AdminKit\Modules\*` 重写。
+规范：[`specs/admin-ui-customization/spec.md`](specs/admin-ui-customization/spec.md)。目标：将 WP Admin UI Customize 的优秀后台定制能力以原生方式并入 管理工具箱；**不复制其代码**，按 `AdminKit\Modules\*` 重写。
 
 | 编号 | 类型 | 任务 | 优先级 | 状态 | 责任人 | 计划完成时间 |
 |------|------|------|--------|------|--------|--------------|

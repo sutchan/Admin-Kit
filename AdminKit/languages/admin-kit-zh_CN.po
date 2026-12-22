@@ -21,7 +21,7 @@ msgstr ""
 #: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:36
 #: includes/modules/admin/settings/class-admin-kit-settings-registration-tasks.php:37
 msgid "Admin Kit"
-msgstr "Admin Kit"
+msgstr "管理工具箱"
 
 #. Plugin URI of the plugin
 #: admin-kit.php:4

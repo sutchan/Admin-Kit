@@ -5,7 +5,7 @@
 > 架构定论：`AdminKit\Modules\*` 为运行期唯一权威体系，根 `includes/` legacy 类已归档至 `archive/`（只读）。
 
 ## 目的
-Admin Kit（中文显示名「Admin Kit」，slug / 文本域 `admin-kit`）是一个全面的 WordPress 后台清理和优化插件，旨在帮助管理员清理和优化 WordPress 后台，提高网站性能和管理效率。
+管理工具箱（中文显示名为「管理工具箱」，slug / 文本域 `admin-kit`）是一个全面的 WordPress 后台清理和优化插件，旨在帮助管理员清理和优化 WordPress 后台，提高网站性能和管理效率。
 
 ## 技术栈
 - PHP 7.4+
@@ -453,5 +453,5 @@ docs/
 
 ## 许可证
 
-Admin Kit 插件遵循 GPLv2 或更高版本许可证。
+管理工具箱插件遵循 GPLv2 或更高版本许可证。
 

@@ -226,6 +226,8 @@
 
 ### 文档（Docs）
 
+- i18n(zh_CN): 应用中文名由「Admin Kit」改为「管理工具箱」——`zh_CN.po` 中 `msgid "Admin Kit"` 的译文改为「管理工具箱」并重编译 MO；按用户选择的「仅改主名称」口径，复合词条（`Admin Kit 仪表盘/设置/健康检查` 等）保持原样，英文语言包与英文插件名 `Plugin Name: Admin Kit` / slug `admin-kit` 不动。
+- docs(rename): 中文文档应用称呼统一为「管理工具箱」，覆盖 README、AGENTS、PROMPT、DEVELOPMENT 与 14 份中文文档（标题、正文称呼、设置入口、中文显示名）；保留英文品牌、英文界面 `Settings > Admin Kit`、历史更名记录、URL/slug `admin-kit`、代码标识符与测试用例 ID；同步修正 README 目录锚点。纯文档与文案变更，不提升插件版本。
 - docs(state): 校准 3.3.0 进度口径——3.3.0（HEAD `d65961f`）已推送 `origin/main`、CI run `51063666717` 进行中，最新发布版本为 3.2.5；登记浏览器 CDP 对 6 类破坏性操作（菜单重置/隐藏全部/自定义菜单项删除/工具栏节点删除/2FA 重置/导入覆盖）取消与确认分支的实测结论；修正实测数字（PHPCS 197、PHP lint 201、语言包 319）；WPORG-001 提交目标由 3.2.4 改为 3.3.0 并登记 D-12；同步更新 `docs/tasks.md` 与 `PROMPT.md`；纯文档变更不提升插件版本
 - docs(verify): 登记 2026-12-18 WordPress 官方工具复核实证——WP-CLI `plugin check` **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（设置、字段钳制、能力开关、AJAX 钩子、UI 清洗、菜单、2FA、诊断、仪表盘、安全过滤），同步更新 `docs/tasks.md` WPORG-001/D-06 与 `docs/STATE.md`；纯文档变更不提升插件版本
 - docs(prompt): 新增根目录 `PROMPT.md` 项目接力执行指令（适配 Admin Kit 的任务清单、决策选项、版本纪律、临时文件规范与本机验收命令），并在 `docs/README.md` 文档索引登记；纯文档变更不提升插件版本

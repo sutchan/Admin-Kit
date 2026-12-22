@@ -1,6 +1,6 @@
 # Admin Kit 项目进度快照
 
-> **适用基线**：3.2.4　|　**更新日期**：2026-12-18　|　**状态**：现行快照（进度与风险速览）
+> **适用基线**：3.2.4　|　**更新日期**：2026-12-20　|　**状态**：现行快照（进度与风险速览）
 > 本文面向团队成员快速了解当前进展与风险点；完整任务明细以 [`tasks.md`](tasks.md) 与 [`tasks-done.md`](tasks-done.md) 为准，版本变更历史以根 [`CHANGELOG.md`](../CHANGELOG.md) 为准。
 
 ## 目录
@@ -14,7 +14,7 @@
 
 ## 1. 已完成事项
 
-当前发布版本 **3.2.1**（`VERSION` 单一来源，HEAD `8dc5ad5`）；`2f227be` 的 CI 与 Release 流水线均成功，`v3.2.1` Release 已发布。
+当前发布版本 **3.2.4**（`VERSION` 单一来源，HEAD `6a890f2`）；CI run [50629642080](https://github.com/sutchan/Admin-Kit/actions/runs/50629642080) 与 Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854) 均成功，`v3.2.4` Release（`admin-kit-v3.2.4.zip`，287372 字节）已发布。
 
 | 阶段 | 版本 / 时间 | 关键成果 | 状态 |
 |------|-------------|----------|------|
@@ -27,25 +27,31 @@
 | WordPress.org 提交准备 | 2026-12-16 | 账号 `xepin` 确认、banner/icon/截图与 `== Screenshots ==` 齐备、Readme Validator 0 error / 0 warning、干净包 Plugin Check 0 error | 已完成 |
 | 进度审查与口径校正 | 2026-12-18 | 审查报告与决策登记（D-04 / D-06 / D-07）；`tasks.md` 版本、覆盖率与表格口径修正 | 已完成 |
 | WordPress 官方工具复核 | 2026-12-18 | WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**；WP-CLI + SQLite 运行时功能探针 **15/15 通过**：设置页 9 tabpanel / 50 字段、保存与数值钳制、能力开关、7 个 AJAX 钩子、Metabox / 工具栏清洗、菜单保存、2FA 恢复码、诊断、仪表盘与安全过滤；测试写入的选项与 user meta 均已恢复 | 已完成 |
+| 委派保存、能力守卫与缓存清理批量化 | 3.2.2–3.2.4（2026-12-20） | FIX-SAVE-001（挂载 `option_page_capability_admin-kit` 修复委派账号保存）、REFACTOR-021（capability 函数拆文件）、3.2.3 两处面板守卫改按委派能力判定、3.2.4 缓存清理改 `DELETE ... IN` 批量 + `option_id` 游标（10000 条过期清理 17049 ms → 934 ms） | 已完成 |
+| 多站点与大表实证 | 2026-12-20 | VERIFY-006 子目录多站点（`.tmp/ms-runtime` 两站点）逐站配置与卸载残留复核通过；VERIFY-008 万级数据（`.tmp/big-runtime`）压测基线通过并驱动 3.2.4 批量化 | 已完成 |
 
-**当前质量基线**：PHPUnit **177 tests / 893 assertions**、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、语言包 POT/PO/MO **315 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）。
+**当前质量基线（3.2.4）**：PHPUnit **185 tests / 1509 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.4）、语言包 POT/PO/MO **315 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**。
 
 ## 2. 进行中事项
 
 | 编号 | 事项 | 负责人 | 计划完成 | 当前进展 | 状态 |
 |------|------|--------|----------|----------|------|
-| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | 素材与官方工具复核全部通过（Plugin Check 0 error / 0 warning、功能探针 15/15），仅剩用户手动上传 `admin-kit-v3.2.1.zip` 并提交审核；提交页当前显示 `please log in`；**决策 D-06：用户自行手动提交** | 进行中 |
+| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | **D-11 终检通过**：HEAD `6a890f2` 干净包 Plugin Check `No errors found`、官方 Readme Validator 0 error / 0 warning / 1 note（仅 Donate link，用户选定不补）、素材 6 件文件头校验为真图、`Stable tag: 3.2.4` 与插件头一致；仅剩用户手动上传 `admin-kit-v3.2.4.zip`（287372 字节）并提交审核；提交页需 `xepin` 账号登录 | 进行中 |
 | B-T015 | 视频教程 EP1–EP5 录制与剪辑 | Tanox | 2027-01-31 | 脚本与分镜已交付，录制资源未就位；**决策 D-04：维持阻塞，限期补资源** | 阻塞 |
 
 > 当前未完成 **2 项**（P0 × 0 / P1 × 1 / P2 × 1），**无逾期项**。VERIFY-006、VERIFY-008 已于 2026-12-20 复核归档（见 `tasks-done.md §二十九/§三十`）。外部审核与资源到位前不作虚假完成标记。
 
 ## 3. 下一步计划
 
-1. **完成 WPORG-001 首发提交（本周内）**
-   - 用 `xepin` 账号在 https://wordpress.org/plugins/developers/add/ 上传 `admin-kit-v3.2.1.zip`（Release 资产）并提交审核。
+1. **完成 WPORG-001 首发提交（本周内，D-11 终检已通过）**
+   - 打开 https://wordpress.org/plugins/developers/add/ 并用 `xepin` 账号登录。
+   - 上传 `admin-kit-v3.2.4.zip`（287372 字节，来自 [v3.2.4 Release](https://github.com/sutchan/Admin-Kit/releases/tag/v3.2.4)）；文件名保持 `admin-kit-v3.2.4.zip`。
+   - 填表核对：Plugin Name `Admin Kit`、slug `admin-kit`、`Contributors: xepin`、`Stable tag: 3.2.4`、`Tested up to: 7.2`；Donate link 按 D-11 留空（该 note 不影响审核）。
+   - 确认发布包顶层含 `admin-kit.php` / `readme.txt` / `uninstall.php` / `assets` / `includes` / `languages`，无 `tests/` / `vendor/` / `tools/`。
+   - 提交后记录审核状态并反馈，由我更新 `tasks.md` / `STATE.md` 并归档 WPORG-001。
    - 审核通过后配置仓库 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与变量 `WPORG_ENABLED=true`，后续版本由 `release.yml` 的 `wporg` job 自动同步。
-2. **落实三项阻塞资源（2027 年 1 月上旬前）**
-   - 录屏与剪辑资源/人力（多站点与万级数据环境已于 2026-12-20 在 `.tmp/ms-runtime` / `.tmp/big-runtime` 搭起并完成 VERIFY-006 / VERIFY-008）。
+2. **落实 B-T015 录制资源（2027 年 1 月上旬前）**
+   - 录屏与剪辑资源/人力；脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)。
    - 若 1 月上旬仍无法到位，重新以弹出选项评估排期或范围，不静默延期。
 3. **维护质量门禁与版本纪律**
    - 新增代码同步补测，维持覆盖率 ≥70% 的阻断门禁；提交前跑 PHPUnit / PHPCS / PHP lint / `php tools/version-sync.php`。
@@ -96,5 +102,6 @@
 |----------|--------------|------|--------|----------|
 | 1.0 | 3.2.1 | 2026-12-18 | Tanox | 创建项目进度快照：已完成事项、进行中事项、下一步计划、已知坑与注意事项 |
 | 1.1 | 3.2.1 | 2026-12-18 | Tanox | 登记 WP-CLI 官方 Plugin Check 与功能探针 15/15 实证结果；更新 WPORG-001 当前进展与 D-06 决策状态 |
+| 1.2 | 3.2.4 | 2026-12-20 | Tanox | 旧口径校准至 3.2.4（完成阶段、质量基线、进行中事项）；补入 D-11 终检结论与 WPORG 手动提交清单；`PROMPT.md` 同步基线 |
 
 *本快照随迭代更新；任务状态以 `docs/tasks.md` 为准。*

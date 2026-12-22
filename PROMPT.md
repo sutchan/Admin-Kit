@@ -1,6 +1,6 @@
 # Admin Kit 项目接力执行指令
 
-> **适用基线**：3.2.1　|　**更新日期**：2026-12-18　|　**状态**：现行执行指令
+> **适用基线**：3.2.4　|　**更新日期**：2026-12-20　|　**状态**：现行执行指令
 > 你是本项目（Admin Kit：WordPress 后台清理与优化插件，最低 PHP 7.4 / WordPress 5.0）的唯一执行者。目标：按 [`docs/tasks.md`](docs/tasks.md) 逐项推进，直到全部完成且验收通过。
 > 编码 / 提交 / 分支 / 测试规范唯一权威：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)；任务唯一来源：[`docs/tasks.md`](docs/tasks.md)；进度与已知坑：[`docs/STATE.md`](docs/STATE.md)；版本变更历史：[`CHANGELOG.md`](CHANGELOG.md)。本文只约定接力执行流程，不重复规范条文。
 
@@ -17,9 +17,9 @@
 ## 每轮开始
 
 1. 读 `docs/tasks.md`，按 P0 → P1 → P2 取第一条「未完成且未被阻塞」的任务。若只剩阻塞项，停下报告并列出阻塞原因，不擅自降级或新增任务。
-2. 读 `docs/STATE.md` 与 [`docs/tasks.md`](docs/tasks.md) §六 决策记录，确认上轮停在哪里、已有决策（D-01~D-07）与已知坑。重点核对：**当前未完成 4 项**——WPORG-001（进行中，立即提交）、VERIFY-006 / VERIFY-008 / B-T015（阻塞，限期 2027 年 1 月上旬补资源）。
+2. 读 `docs/STATE.md` 与 [`docs/tasks.md`](docs/tasks.md) §六 决策记录，确认上轮停在哪里、已有决策（D-01~D-11）与已知坑。重点核对：**当前未完成 2 项**——WPORG-001（进行中，D-11 终检通过、待用户手动提交 v3.2.4 包）、B-T015（阻塞，限期 2027 年 1 月上旬补录屏资源）；VERIFY-006 / VERIFY-008 已于 2026-12-20 复核归档。
 3. 先查当前事实再动手：`git log --oneline -5`、`git status --short`、`cat VERSION`；会话间隙仓库可能已被改动或提交，不以旧快照判断。
-4. 运行下方「验收命令」确认基线为绿。当前基线：PHPUnit **177 tests / 893 assertions**、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致、覆盖率 **71.80%**（≥70% 阻断门禁）、`HEAD 2f227be` 的 CI 与 Release 均通过。基线红了先修基线，不接新任务。
+4. 运行下方「验收命令」确认基线为绿。当前基线（3.2.4）：PHPUnit **185 tests / 1509 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint 全仓 **0 失败**、版本一致性通过（`VERSION`=3.2.4）、语言包 **315 条**三方一致、覆盖率 **71.80%**（≥70% 阻断门禁）、`HEAD 6a890f2` 的 CI run 50629642080 与 Release run 50629802854 均成功。基线红了先修基线，不接新任务。
 
 ## 执行中
 
@@ -51,14 +51,14 @@
 # 1) 版本一致性（只读校验，必须通过）
 .tmp/php/php.exe tools/version-sync.php
 
-# 2) PHP 语法检查（全仓插件与工具，排除 vendor；当前基线 195 文件 0 失败）
+# 2) PHP 语法检查（全仓插件与工具，排除 vendor；3.2.4 实测 200 文件 0 失败）
 find AdminKit tools -path 'AdminKit/vendor' -prune -o -name '*.php' -print0 \
   | xargs -0 -n1 .tmp/php/php.exe -l
 
-# 3) PHPCS（在 AdminKit 内运行；当前基线 194 文件 0 error / 0 warning）
+# 3) PHPCS（在 AdminKit 内运行；3.2.4 实测 196 文件 0 error / 0 warning）
 ( cd AdminKit && ../.tmp/php/php.exe vendor/bin/phpcs )
 
-# 4) PHPUnit（在 AdminKit 内运行；当前基线 177 tests / 893 assertions）
+# 4) PHPUnit（在 AdminKit 内运行；3.2.4 实测 185 tests / 1509 assertions）
 ( cd AdminKit && ../.tmp/php/php.exe vendor/bin/phpunit )
 ```
 

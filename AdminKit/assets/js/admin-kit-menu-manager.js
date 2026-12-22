@@ -179,7 +179,8 @@
 
         showMessage(messages.resetting, false);
 
-        request('admin_kit_reset_menu_customizer', {}, function () {
+        // 破坏性操作：显式确认参数，服务端校验通过后才执行重置。
+        request('admin_kit_reset_menu_customizer', { admin_kit_confirm: '1' }, function () {
             showMessage(messages.reset, false);
             window.setTimeout(function () {
                 window.location.reload();

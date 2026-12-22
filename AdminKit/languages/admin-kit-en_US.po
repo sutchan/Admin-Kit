@@ -499,6 +499,22 @@ msgstr "Failed to reset menu settings."
 msgid "Hide every visible menu and submenu? Use Reset to restore."
 msgstr "Hide every visible menu and submenu? Use Reset to restore."
 
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Remove this custom menu item? It will be deleted after saving; you can add it back later."
+msgstr "Remove this custom menu item? It will be deleted after saving; you can add it back later."
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Remove this toolbar node? It will be removed after saving; you can add it back later."
+msgstr "Remove this toolbar node? It will be removed after saving; you can add it back later."
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Confirmation required; the operation was not performed."
+msgstr "Confirmation required; the operation was not performed."
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Reset two-factor authentication for this user? Their TOTP secret and all recovery codes will be removed, and they must set it up again. This cannot be undone."
+msgstr "Reset two-factor authentication for this user? Their TOTP secret and all recovery codes will be removed, and they must set it up again. This cannot be undone."
+
 #: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:179
 msgid "Saved."
 msgstr "Saved."

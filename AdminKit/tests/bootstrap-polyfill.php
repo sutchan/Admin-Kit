@@ -165,6 +165,18 @@ if ( ! function_exists( 'esc_html' ) ) {
     }
 }
 
+if ( ! function_exists( 'esc_js' ) ) {
+    /**
+     * 模拟 esc_js，供内联脚本文案转义使用。
+     *
+     * @param mixed $text 文本.
+     * @return string
+     */
+    function esc_js( $text ) {
+        return is_string( $text ) ? str_replace( array( "'", '\\', "\n", "\r" ), array( "\\'", '\\\\', '\\n', '\\r' ), $text ) : (string) $text;
+    }
+}
+
 if ( ! function_exists( 'wp_cache_delete' ) ) {
     /**
      * 模拟对象缓存删除，记录调用供缓存失效断言使用。

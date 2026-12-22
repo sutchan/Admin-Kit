@@ -54,12 +54,23 @@ trait LoginTwoFactorProfileTasks {
                         <p><strong><?php echo $enabled ? \esc_html( \__( 'Enabled', 'admin-kit' ) ) : \esc_html( \__( 'Disabled', 'admin-kit' ) ); ?></strong></p>
                         <p class="description"><?php echo \esc_html( \__( 'Two-factor authentication can only be managed by the account owner.', 'admin-kit' ) ); ?></p>
                         <?php if ( $enabled && $can_reset ) : ?>
+                            <?php
+                            // 破坏性操作：二次确认文案与隐藏确认字段，取消时清空字段使后端拒绝。
+                            $reset_warning = \__( 'Reset two-factor authentication for this user? Their TOTP secret and all recovery codes will be removed, and they must set it up again. This cannot be undone.', 'admin-kit' );
+                            ?>
                             <p>
                                 <label>
-                                    <input type="checkbox" name="admin_kit_two_factor_reset" value="1" />
+                                    <input
+                                        type="checkbox"
+                                        name="admin_kit_two_factor_reset"
+                                        id="admin_kit_two_factor_reset"
+                                        value="1"
+                                        onclick="if (this.checked && !window.confirm('<?php echo \esc_js( $reset_warning ); ?>')) { this.checked = false; document.getElementById('admin_kit_two_factor_confirm').value = ''; } else if (this.checked) { document.getElementById('admin_kit_two_factor_confirm').value = '1'; } else { document.getElementById('admin_kit_two_factor_confirm').value = ''; }"
+                                    />
                                     <?php echo \esc_html( \__( 'Reset two-factor authentication for this account (use when the user has lost access to their authenticator).', 'admin-kit' ) ); ?>
                                 </label>
                             </p>
+                            <input type="hidden" name="admin_kit_two_factor_confirm" id="admin_kit_two_factor_confirm" value="" />
                             <?php
                             if ( function_exists( '\wp_nonce_field' ) ) {
                                 \wp_nonce_field( 'admin_kit_two_factor_profile', 'admin_kit_two_factor_profile_nonce' );

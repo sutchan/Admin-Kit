@@ -147,6 +147,7 @@ trait SettingsEnqueueTasks {
                                 'reset'       => \__( 'Menu settings reset. Reloading...', 'admin-kit' ),
                                 'resetError'  => \__( 'Failed to reset menu settings.', 'admin-kit' ),
                                 'confirmHideAll' => \__( 'Hide every visible menu and submenu? Use Reset to restore.', 'admin-kit' ),
+                                'confirmDeleteCustom' => \__( 'Remove this custom menu item? It will be deleted after saving; you can add it back later.', 'admin-kit' ),
                             ),
                         )
                     );
@@ -185,6 +186,7 @@ trait SettingsEnqueueTasks {
                                 'contextAll'         => \__( 'All screens', 'admin-kit' ),
                                 'contextAdmin'       => \__( 'wp-admin only', 'admin-kit' ),
                                 'contextFront'       => \__( 'Front end only', 'admin-kit' ),
+                                'confirmRemoveToolbar' => \__( 'Remove this toolbar node? It will be removed after saving; you can add it back later.', 'admin-kit' ),
                             ),
                         )
                     );

@@ -50,6 +50,25 @@ trait MenuCustomizerAjaxTasks {
     }
 
     /**
+     * 校验破坏性操作的显式二次确认参数。
+     *
+     * 前端须在用户确认弹窗后附带 admin_kit_confirm=1；缺失时拒绝执行，
+     * 避免绕过 UI 直接构造 AJAX 请求触发重置 / 导入覆盖。
+     *
+     * @return bool
+     */
+    private function verify_destructive_confirmation(): bool {
+        $confirm = isset( $_POST['admin_kit_confirm'] ) ? \sanitize_text_field( \wp_unslash( $_POST['admin_kit_confirm'] ) ) : '';
+
+        if ( '1' !== $confirm ) {
+            Response::error( ADMIN_KIT_Errors::ERROR_AJAX, \__( 'Confirmation required; the operation was not performed.', 'admin-kit' ) );
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * AJAX handler: save menu customizer settings.
      *
      * @return void
@@ -79,7 +98,7 @@ trait MenuCustomizerAjaxTasks {
      * @return void
      */
     public function ajax_reset_settings(): void {
-        if ( ! $this->verify_ajax_request() ) {
+        if ( ! $this->verify_ajax_request() || ! $this->verify_destructive_confirmation() ) {
             return;
         }
 
@@ -110,7 +129,7 @@ trait MenuCustomizerAjaxTasks {
      * @return void
      */
     public function ajax_import_settings(): void {
-        if ( ! $this->verify_ajax_request() ) {
+        if ( ! $this->verify_ajax_request() || ! $this->verify_destructive_confirmation() ) {
             return;
         }
 

@@ -212,6 +212,12 @@
         });
 
         $('#admin-kit-menu-custom-list').on('click', '.admin-kit-menu-custom-remove', function () {
+            var warning = (Menu.messages && Menu.messages.confirmDeleteCustom)
+                ? Menu.messages.confirmDeleteCustom
+                : 'Remove this custom menu item? It will be deleted after saving.';
+            if (!window.confirm(warning)) {
+                return;
+            }
             $(this).closest('tr').remove();
         });
     }

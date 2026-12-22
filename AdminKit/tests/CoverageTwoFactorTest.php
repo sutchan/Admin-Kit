@@ -169,6 +169,12 @@ class CoverageTwoFactorTest extends TestCase {
 		'admin_kit_two_factor_profile_nonce' => 'test-nonce',
 		'admin_kit_two_factor_reset' => '1',
 		);
+        // 破坏性操作：缺少显式确认参数时不得重置他人 2FA。
+        $two_factor->save_profile_settings( 5 );
+        $this->assertNotSame( '', $two_factor->get_two_factor_secret( 5 ) );
+
+        // 附带确认参数后才执行重置。
+        $_POST['admin_kit_two_factor_confirm'] = '1';
         $two_factor->save_profile_settings( 5 );
         $this->assertSame( '', $two_factor->get_two_factor_secret( 5 ) );
 

@@ -64,6 +64,12 @@
         $('#admin-kit-admin-bar-add').on('click', addCustom);
 
         $('#admin-kit-admin-bar-rows').on('click', '.admin-kit-admin-bar-remove', function () {
+            var warning = (Ui.messages && Ui.messages.confirmRemoveToolbar)
+                ? Ui.messages.confirmRemoveToolbar
+                : 'Remove this toolbar node? It will be removed after saving.';
+            if (!window.confirm(warning)) {
+                return;
+            }
             $(this).closest('tr').remove();
         }).on('click', '.admin-kit-admin-bar-order .button-link:first-child', function () {
             var $row = $(this).closest('tr');

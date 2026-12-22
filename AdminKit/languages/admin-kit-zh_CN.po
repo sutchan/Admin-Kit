@@ -499,6 +499,22 @@ msgstr "重置菜单设置失败。"
 msgid "Hide every visible menu and submenu? Use Reset to restore."
 msgstr "隐藏所有可见的菜单与子菜单？可使用“重置”恢复。"
 
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Remove this custom menu item? It will be deleted after saving; you can add it back later."
+msgstr "移除此自定义菜单项？保存后将被删除，之后可重新添加。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Remove this toolbar node? It will be removed after saving; you can add it back later."
+msgstr "移除此工具栏节点？保存后将被移除，之后可重新添加。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Confirmation required; the operation was not performed."
+msgstr "需要二次确认，操作未执行。"
+
+#: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php
+msgid "Reset two-factor authentication for this user? Their TOTP secret and all recovery codes will be removed, and they must set it up again. This cannot be undone."
+msgstr "重置此用户的双重身份验证？其 TOTP 密钥与全部恢复码将被清除，需重新设置。此操作无法撤销。"
+
 #: includes/modules/admin/settings/class-admin-kit-settings-enqueue-tasks.php:179
 msgid "Saved."
 msgstr "已保存。"

@@ -51,8 +51,15 @@ trait LoginTwoFactorProfileSaveTasks {
         }
 
         if ( ! $is_self ) {
+            // 重置他人 2FA 会解除其第二因素，属破坏性操作，须显式二次确认。
             if ( isset( $_POST['admin_kit_two_factor_reset'] ) ) {
-                $this->reset_two_factor( $user_id );
+                $confirm = isset( $_POST['admin_kit_two_factor_confirm'] )
+                    ? \sanitize_text_field( \wp_unslash( $_POST['admin_kit_two_factor_confirm'] ) )
+                    : '';
+
+                if ( '1' === $confirm ) {
+                    $this->reset_two_factor( $user_id );
+                }
             }
 
             return;

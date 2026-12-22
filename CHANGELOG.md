@@ -3,6 +3,18 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.3.0] - 2026-12-22
+
+### 新增（Added）
+
+- feat(security): 为破坏性操作增加原生 `window.confirm` 警告提示与二次确认机制，提示文案清晰说明后果与不可逆性，用户取消时操作不执行。覆盖：菜单重置、隐藏全部菜单（既有提示校准）、自定义菜单项删除、工具栏节点删除、管理员重置他人 2FA。
+- feat(security): 对独立不可逆 action 增加服务端显式确认参数校验——菜单重置 / 导入覆盖要求 `admin_kit_confirm=1`，2FA 重置要求 `admin_kit_two_factor_confirm=1`；缺少确认参数时拒绝执行且不改动数据，防止绕过 UI 直接构造 AJAX 请求。
+
+### 测试与 CI（Tests & CI）
+
+- test(security): 新增 `tests/DestructiveConfirmTest.php`（5 例）——无确认参数时重置/导入被拒且保留设置、带确认参数时正常执行、前端确认提示源码守卫；`CoverageTwoFactorTest` 补充「无确认不重置他人 2FA」断言；`bootstrap-polyfill.php` 补 `wp_cache_delete` / `esc_js` 桩。PHPUnit **192 tests / 1529 assertions** 全绿。
+- i18n: POT / `zh_CN` / `en_US` 三语各新增 4 条确认提示文案并重编译 MO，保持三方一致。
+
 ## [3.2.5] - 2026-12-22
 
 ### 修复（Fixes）

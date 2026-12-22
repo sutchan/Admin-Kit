@@ -6,7 +6,7 @@
  * 主类 `Menu_Customizer_Tree` 通过 `use MenuCustomizerTreeGroupTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.2.5
+ * @version 3.3.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.2.0

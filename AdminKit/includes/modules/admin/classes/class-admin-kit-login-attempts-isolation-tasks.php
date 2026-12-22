@@ -6,7 +6,7 @@
  * 由 Login_Attempts 主类组合使用。
  *
  * @package AdminKit
- * @version  3.2.5
+ * @version  3.3.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  */

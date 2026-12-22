@@ -3,7 +3,7 @@
  * AdminKit Error Handler
  *
  * @package AdminKit\Modules\Core\Classes
- * @version 3.2.5
+ * @version 3.3.0
  * @author Tanox
  * @since 1.8.0
  */

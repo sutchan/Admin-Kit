@@ -6,7 +6,7 @@
  * 从 admin-kit-core-admin-functions.php 按职责抽取，保持单文件在 200 行以内。
  *
  * @package AdminKit
- * @version 3.2.5
+ * @version 3.3.0
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.2.2

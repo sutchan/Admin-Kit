@@ -1,6 +1,6 @@
 # Admin Kit 项目进度快照
 
-> **适用基线**：3.2.4　|　**更新日期**：2026-12-20　|　**状态**：现行快照（进度与风险速览）
+> **适用基线**：3.2.5　|　**更新日期**：2026-12-22　|　**状态**：现行快照（进度与风险速览）
 > 本文面向团队成员快速了解当前进展与风险点；完整任务明细以 [`tasks.md`](tasks.md) 与 [`tasks-done.md`](tasks-done.md) 为准，版本变更历史以根 [`CHANGELOG.md`](../CHANGELOG.md) 为准。
 
 ## 目录
@@ -29,8 +29,9 @@
 | WordPress 官方工具复核 | 2026-12-18 | WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**；WP-CLI + SQLite 运行时功能探针 **15/15 通过**：设置页 9 tabpanel / 50 字段、保存与数值钳制、能力开关、7 个 AJAX 钩子、Metabox / 工具栏清洗、菜单保存、2FA 恢复码、诊断、仪表盘与安全过滤；测试写入的选项与 user meta 均已恢复 | 已完成 |
 | 委派保存、能力守卫与缓存清理批量化 | 3.2.2–3.2.4（2026-12-20） | FIX-SAVE-001（挂载 `option_page_capability_admin-kit` 修复委派账号保存）、REFACTOR-021（capability 函数拆文件）、3.2.3 两处面板守卫改按委派能力判定、3.2.4 缓存清理改 `DELETE ... IN` 批量 + `option_id` 游标（10000 条过期清理 17049 ms → 934 ms） | 已完成 |
 | 多站点与大表实证 | 2026-12-20 | VERIFY-006 子目录多站点（`.tmp/ms-runtime` 两站点）逐站配置与卸载残留复核通过；VERIFY-008 万级数据（`.tmp/big-runtime`）压测基线通过并驱动 3.2.4 批量化 | 已完成 |
+| 全功能与 UI 实测、两处缺陷修复 | 3.2.5（2026-12-22） | WordPress 7.1.5 + SQLite 真机全功能探针 22 项（服务端）+ 浏览器 UI 实测：9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；实测发现并修复两处缺陷——缓存批量 `DELETE` 未失效 `alloptions`（修复后探针 22/22）、工具栏 `#` 占位 URL 的 `type="url"` 阻断整表提交 | 已完成 |
 
-**当前质量基线（3.2.4）**：PHPUnit **185 tests / 1509 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.4）、语言包 POT/PO/MO **315 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**。
+**当前质量基线（3.2.5）**：PHPUnit **187 tests / 1515 assertions**（缓存 5 例 + Admin UI 7 例回归）、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.5）、语言包 POT/PO/MO **315 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**。
 
 ## 2. 进行中事项
 
@@ -80,6 +81,8 @@
 | 缓存与日志 | 缓存默认关闭且关闭时不保留 `admin_kit_cache_cleanup` cron；缓存/日志文件名加入站点私密盐，避免 Nginx 下可预测文件名被直接下载 |
 | 登录与 2FA | 失败计数按 IP + 用户名固定窗口 TTL；验证码 transient 按 IP + 浏览器指纹；TOTP 与恢复码共享限流；GD 缺失时验证码钩子不注册、不显示也不强制校验 |
 | 输入与类型守卫 | 设置消毒保留布尔/整数/浮点，`null`/对象不传入 `sanitize_text_field()`；登录、菜单、导入数据均需标量与数组守卫 |
+| 批量删缓存与对象缓存 | 直接 `DELETE ... IN` 绕过 `delete_option()` 时，除逐名 `wp_cache_delete($name,'options')` 外必须再 `wp_cache_delete('alloptions','options')`；否则同请求内 `get_option()` 仍返回已删值（3.2.5 修复） |
+| 工具栏 href 输入框 | 管理工具栏节点 href 可为 `#` 占位或相对路径，输入框不得用 `type="url"`（浏览器原生校验会阻断隐藏 Tab 内控件、导致整表无法提交）；用 `type="text"` + 服务端 `esc_url_raw()`（3.2.5 修复） |
 
 ### 4.3 工程门禁与文档纪律
 
@@ -103,5 +106,6 @@
 | 1.0 | 3.2.1 | 2026-12-18 | Tanox | 创建项目进度快照：已完成事项、进行中事项、下一步计划、已知坑与注意事项 |
 | 1.1 | 3.2.1 | 2026-12-18 | Tanox | 登记 WP-CLI 官方 Plugin Check 与功能探针 15/15 实证结果；更新 WPORG-001 当前进展与 D-06 决策状态 |
 | 1.2 | 3.2.4 | 2026-12-20 | Tanox | 旧口径校准至 3.2.4（完成阶段、质量基线、进行中事项）；补入 D-11 终检结论与 WPORG 手动提交清单；`PROMPT.md` 同步基线 |
+| 1.3 | 3.2.5 | 2026-12-22 | Tanox | 登记全功能 + UI 实测结论与两处缺陷修复（缓存 alloptions 失效、工具栏 `#` URL 阻断保存）；质量基线更新至 3.2.5 |
 
 *本快照随迭代更新；任务状态以 `docs/tasks.md` 为准。*

@@ -3,6 +3,18 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.2.5] - 2026-12-22
+
+### 修复（Fixes）
+
+- fix(cache): 修复数据库缓存批量 `DELETE` 后未失效 `alloptions` 整体对象缓存的问题——此前仅逐名 `wp_cache_delete( $name, 'options' )`，导致同请求内 `get_option()` 仍返回已删除缓存值；现同步 `wp_cache_delete( 'alloptions', 'options' )`，与内核 `delete_option()` 行为一致。
+- fix(ui): 修复管理工具栏 href 输入框使用 `type="url"` 时，`#` 占位值触发浏览器原生校验、阻断整个设置表单提交的问题（隐藏 Tab 内无效控件不可聚焦，Chrome 报 `invalid form control`）；改用 `type="text"`，URL 合法性由服务端 `esc_url_raw()` 保证。
+
+### 测试与 CI（Tests & CI）
+
+- test(cache): `CacheBatchCleanupTest` 新增「批量删除后失效 alloptions 缓存」用例（5 例 / 612 assertions）；`bootstrap-polyfill.php` 补 `wp_cache_delete` 桩记录调用。
+- test(ui): `AdminUiManagersTest` 新增源码守卫断言，锁定工具栏 href 输入框不得回退为 `type="url"`（7 例 / 26 assertions）。
+
 ## [3.2.4] - 2026-12-20
 
 ### 性能（Performance）

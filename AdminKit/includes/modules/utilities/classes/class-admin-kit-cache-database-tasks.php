@@ -5,7 +5,7 @@
  * 承载数据库（options 表）缓存后端的读写删清逻辑，从 Cache 主类抽取。
  *
  * @package AdminKit
- * @version  3.2.4
+ * @version  3.2.5
  * @author Tanox
  * @since 1.9.14
  */
@@ -199,6 +199,8 @@ trait CacheDatabaseTasks {
             foreach ( $names as $name ) {
                 \wp_cache_delete( $name, 'options' );
             }
+            // alloptions 会缓存全部 option 值；仅删单条缓存不足以让 get_option() 感知删除。
+            \wp_cache_delete( 'alloptions', 'options' );
         }
 
         return $deleted;

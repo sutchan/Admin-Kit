@@ -1,6 +1,6 @@
 # Admin Kit 开发任务清单（进行中）
 
-> **适用基线**：3.2.4　|　**本次更新时间**：2026-12-20 +08:00　|　**维护**：Tanox
+> **适用基线**：3.2.5　|　**本次更新时间**：2026-12-20 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
 > 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`版本管理规范.md`](版本管理规范.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
 
@@ -8,15 +8,15 @@
 
 ## 一、当前状态概览
 
-| 维度 | 状态（2026-12-20 审查修复后，3.2.4 为最新发布） |
+| 维度 | 状态（2026-12-22 全功能 + UI 实测修复后，3.2.5 为当前开发版本、3.2.4 为最新发布） |
 |------|--------------------------------------|
-| 版本 | **3.2.4**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过） |
+| 版本 | **3.2.5**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过；3.2.5 为本地修复版本，待 CI 与发布） |
 | 架构 | `AdminKit\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/admin-kit-default-settings.php` 单一来源 |
 | 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **195 文件 0 error / 0 warning**（3.2.3 基线），覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，本轮未改统计口径），CI 覆盖率门禁为阻断 |
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 / REFACTOR-021 已完成并归档 |
 | 文档与规范 | 中文权威 + 8 份英文镜像；`prototype/` 已删除，设置页九 Tab/语义化 ID 已复验 |
-| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；3.2.0 归档 AUI-008/009/010（Metabox、管理工具栏、侧边菜单高级交互）；3.2.1 发布设置页访问能力（AUI-013）；3.2.2 归档 FIX-SAVE-001（委派账号保存被拦）与 REFACTOR-021（capability 函数拆文件）；2026-12-20 归档 VERIFY-006（本地子目录多站点复核通过）；2026-12-20 归档 VERIFY-008（万级数据压测基线）；当前保留 **2 项**未完成项（WPORG-001、VERIFY-006、VERIFY-008、B-T015） |
-| CI / 本地门禁 | 3.2.4 实测：PHPUnit **185 tests / 1509 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.4）、干净发布包 Plugin Check **0 error**；数据库缓存批量删除真机压测 10000 条过期缓存清理 **934 ms**（旧实现 17049 ms）、`clear('database')` 清空 10000 条 **798 ms**；HEAD `e918921` 的 CI run [50629642080](https://github.com/sutchan/Admin-Kit/actions/runs/50629642080) 与 Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854) 均成功，`v3.2.4` Release 已发布（`admin-kit-v3.2.4.zip`，287372 字节，反查含 `delete_cache_option_names()` / `option_id > %d` 游标 / `CACHE_CLEANUP_BATCH_LIMIT` 与 `Stable tag: 3.2.4`）；3.2.3 基线为 PHPUnit **181 tests / 901 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**；`v3.2.2` Release（CI run [50620617719](https://github.com/sutchan/Admin-Kit/actions/runs/50620617719) / Release run [50620783699](https://github.com/sutchan/Admin-Kit/actions/runs/50620783699)）与 `v3.2.3` Release（286221 字节）均已发布 |
+| 状态字段筛选 | 1.10.3 真机批次归档 VERIFY-001/002/003/004 与 FIX-MENU-SUBMIT-001；2026-12-09 归档 VERIFY-009 / VERIFY-010 与 FIX-I18N-001；3.1.0 归档 2FA 恢复码（SEC-2FA-RECOVERY-001）；3.1.1 归档 REFACTOR-020 与全功能真机回归（VERIFY-011）；3.2.0 归档 AUI-008/009/010（Metabox、管理工具栏、侧边菜单高级交互）；3.2.1 发布设置页访问能力（AUI-013）；3.2.2 归档 FIX-SAVE-001（委派账号保存被拦）与 REFACTOR-021（capability 函数拆文件）；2026-12-20 归档 VERIFY-006（本地子目录多站点复核通过）；2026-12-20 归档 VERIFY-008（万级数据压测基线）；当前保留 **2 项**未完成项（WPORG-001、B-T015） |
+| CI / 本地门禁 | 3.2.5 实测：PHPUnit **187 tests / 1515 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.5）、干净发布包 Plugin Check **0 error**；全功能 + UI 真机实测（WP 7.1.5 + SQLite）服务端 22 项探针通过、浏览器 9 Tab / AJAX 保存 / 登录页 / head 精简均正常，修复缓存 alloptions 失效与工具栏 `#` URL 阻断两处缺陷；3.2.4 实测：PHPUnit **185 tests / 1509 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.4）、干净发布包 Plugin Check **0 error**；数据库缓存批量删除真机压测 10000 条过期缓存清理 **934 ms**（旧实现 17049 ms）、`clear('database')` 清空 10000 条 **798 ms**；HEAD `e918921` 的 CI run [50629642080](https://github.com/sutchan/Admin-Kit/actions/runs/50629642080) 与 Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854) 均成功，`v3.2.4` Release 已发布（`admin-kit-v3.2.4.zip`，287372 字节，反查含 `delete_cache_option_names()` / `option_id > %d` 游标 / `CACHE_CLEANUP_BATCH_LIMIT` 与 `Stable tag: 3.2.4`）；3.2.3 基线为 PHPUnit **181 tests / 901 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**；`v3.2.2` Release（CI run [50620617719](https://github.com/sutchan/Admin-Kit/actions/runs/50620617719) / Release run [50620783699](https://github.com/sutchan/Admin-Kit/actions/runs/50620783699)）与 `v3.2.3` Release（286221 字节）均已发布 |
 | 客观阻塞 | 本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时，并已搭起子目录多站点网络（`.tmp/ms-runtime`，供 VERIFY-006 实证）；仍缺 MySQL 5.6（大表场景由 `.tmp/big-runtime` 万级数据集覆盖）；WordPress.org 账号 `xepin`（显示名 Sut）与目录素材均已就绪，WPORG-001 仅剩首次提交与官方审核；相关项不作虚假完成标记 |
 
 ---
@@ -32,9 +32,10 @@
 
 > 详细背景、实施方案、量化预期与优先级分析见 [`优化建议.md`](优化建议.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
 
-### 2.1 当前口径说明（2026-12-20 3.2.4 缓存清理解析后）
+### 2.1 当前口径说明（2026-12-22 3.2.5 全功能 + UI 实测修复后）
 
-- **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.2.4` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
+- **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.2.5` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
+- **3.2.5 验证基线**：PHPUnit **187 tests / 1515 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.5）；服务端全功能探针 22/22、浏览器 UI 实测 9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常。
 - **3.2.4 验证基线**：PHPUnit **185 tests / 1509 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.4）、干净发布包 Plugin Check **0 error**；缓存清理改为每批一次 `DELETE ... IN`，过期清理按 `option_id` 游标翻页，批次上限 `Cache::CACHE_CLEANUP_BATCH_LIMIT`（1000 批）；真机压测 10000 条过期清理 934 ms、全量清空 10000 条 798 ms。
 - **3.2.3 验证基线**：PHPUnit **181 tests / 901 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.3）、干净发布包 Plugin Check **0 error**；`SettingsCapabilityTest` 9 例；Metabox 发现面板与诊断健康通知改按 `admin_kit_get_settings_capability()` 判定。
 - **3.2.2 验证基线**：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号保存设置生效；`v3.2.2` 已发布：CI run 50620617719 全绿 → Release run 50620783699 全绿，资产 `admin-kit-v3.2.2.zip`（286043 字节）已反查确认。、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；HEAD `2f227be` 的 CI 与 Release 均成功，`v3.2.1` Release 已发布（2026-12-16）。

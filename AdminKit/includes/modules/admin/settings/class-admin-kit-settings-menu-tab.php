@@ -6,7 +6,7 @@
  * 显示/隐藏与受保护菜单提示。数据读写统一走 Menu_Customizer。
  *
  * @package AdminKit\Modules\Admin\Settings
- * @version 3.2.4
+ * @version 3.2.5
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.10.0

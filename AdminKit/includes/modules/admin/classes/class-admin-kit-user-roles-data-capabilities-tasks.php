@@ -6,7 +6,7 @@
  * 主类 `User_Roles_Data` 通过 `use UserRolesDataCapabilitiesTasks;` 组合。
  *
  * @package AdminKit
- * @version 3.2.4
+ * @version 3.2.5
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.7.15

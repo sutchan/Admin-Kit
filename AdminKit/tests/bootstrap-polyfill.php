@@ -164,3 +164,20 @@ if ( ! function_exists( 'esc_html' ) ) {
         return $text;
     }
 }
+
+if ( ! function_exists( 'wp_cache_delete' ) ) {
+    /**
+     * 模拟对象缓存删除，记录调用供缓存失效断言使用。
+     *
+     * @param mixed  $key   缓存键.
+     * @param string $group 缓存组.
+     * @return bool
+     */
+    function wp_cache_delete( $key, $group = '' ) {
+        if ( ! isset( $GLOBALS['admin_kit_test_cache_deletes'] ) ) {
+            $GLOBALS['admin_kit_test_cache_deletes'] = array();
+        }
+        $GLOBALS['admin_kit_test_cache_deletes'][] = array( $key, $group );
+        return true;
+    }
+}

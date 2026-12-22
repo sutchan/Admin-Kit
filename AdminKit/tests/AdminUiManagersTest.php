@@ -325,4 +325,17 @@ class AdminUiManagersTest extends TestCase {
 
         unset( $GLOBALS['wp_meta_boxes'], $GLOBALS['wp_admin_bar'] );
     }
+
+    /**
+     * 工具栏 href 输入框不得使用 type="url"，否则 # 占位值会阻断整表提交。
+     *
+     * @return void
+     */
+    public function test_admin_bar_href_input_uses_text_type(): void {
+        $path = dirname( __DIR__ ) . '/assets/js/admin-kit-admin-ui-admin-bar-rows.js';
+        $js   = (string) file_get_contents( $path );
+
+        $this->assertStringContainsString( 'admin-kit-admin-bar-href', $js );
+        $this->assertStringNotContainsString( 'type="url"', $js );
+    }
 }

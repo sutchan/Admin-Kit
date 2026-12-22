@@ -2,7 +2,7 @@
  * Admin Kit — Admin toolbar row rendering
  *
  * @package AdminKit
- * @version 3.2.4
+ * @version 3.2.5
  */
 (function ($) {
     'use strict';
@@ -127,7 +127,8 @@
         var $up = $('<button type="button" class="button-link">↑</button>');
         var $down = $('<button type="button" class="button-link">↓</button>');
         var $title = $('<td>').append($('<input type="text" class="regular-text admin-kit-admin-bar-title">').val(row.title || ''));
-        var $href = $('<td>').append($('<input type="url" class="regular-text admin-kit-admin-bar-href">').val(row.href || ''));
+        // 工具栏 href 允许 # 占位与相对路径；用 text 避免浏览器原生 url 校验阻断整表提交，安全性由服务端 esc_url_raw 保证。
+        var $href = $('<td>').append($('<input type="text" class="regular-text admin-kit-admin-bar-href">').val(row.href || ''));
         var $parent = $('<td>').append($('<input type="text" class="regular-text admin-kit-admin-bar-parent">').val(row.parent || ''));
         var $context = $('<td>').append($('<select class="admin-kit-admin-bar-context">')
             .append($('<option value="all">').text(Ui.messages.contextAll || 'All'))

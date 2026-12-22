@@ -1,11 +1,11 @@
 <?php
 /**
- * 数据库缓存批量清理测试（VERIFY-008 / 3.2.4）
+ * 数据库缓存批量清理测试（VERIFY-008 / 3.2.5）
  *
  * 覆盖：超过单批 500 条时全部清理、只删过期条目、只读库不死循环、删除后失效对象缓存。
  *
  * @package AdminKit
- * @version 3.2.4
+ * @version 3.2.5
  */
 
 use AdminKit\Modules\Utilities\Classes\Cache;
@@ -26,6 +26,7 @@ class CacheBatchCleanupTest extends TestCase {
     protected function setUp(): void {
         $GLOBALS['admin_kit_test_options']              = array();
         $GLOBALS['admin_kit_test_deleted_option_names'] = array();
+        $GLOBALS['admin_kit_test_cache_deletes']        = array();
         unset( $GLOBALS['wpdb'] );
     }
 
@@ -36,7 +37,7 @@ class CacheBatchCleanupTest extends TestCase {
      */
     protected function tearDown(): void {
         $GLOBALS['admin_kit_test_options'] = array();
-        unset( $GLOBALS['admin_kit_test_deleted_option_names'], $GLOBALS['wpdb'] );
+        unset( $GLOBALS['admin_kit_test_deleted_option_names'], $GLOBALS['admin_kit_test_cache_deletes'], $GLOBALS['wpdb'] );
     }
 
     /**
@@ -306,5 +307,23 @@ class CacheBatchCleanupTest extends TestCase {
         $cache = Cache::getInstance();
         $this->assertTrue( $cache->clear( 'database' ) );
         $this->assertCount( 1100, $GLOBALS['admin_kit_test_deleted_option_names'] );
+    }
+
+    /**
+     * 批量 DELETE 后必须同时失效 options 单条缓存与 alloptions 整体缓存。
+     *
+     * @return void
+     */
+    public function test_clear_database_cache_invalidates_alloptions_cache(): void {
+        $db              = $this->fake_wpdb( $this->make_rows( 2, time() + 600 ) );
+        $GLOBALS['wpdb'] = $db;
+
+        $cache = Cache::getInstance();
+        $this->assertTrue( $cache->clear( 'database' ) );
+
+        $deletes = $GLOBALS['admin_kit_test_cache_deletes'];
+        $this->assertContains( array( 'alloptions', 'options' ), $deletes );
+        $this->assertContains( array( 'admin_kit_cache_bench_1', 'options' ), $deletes );
+        $this->assertContains( array( 'admin_kit_cache_bench_2', 'options' ), $deletes );
     }
 }

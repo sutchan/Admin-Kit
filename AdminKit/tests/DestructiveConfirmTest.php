@@ -30,11 +30,11 @@ class DestructiveConfirmTest extends TestCase {
      * @return void
      */
     protected function setUp(): void {
-        $GLOBALS['admin_kit_test_options']       = array();
-        $GLOBALS['admin_kit_test_nonce_valid']   = true;
-        $GLOBALS['admin_kit_test_can']           = true;
-        $GLOBALS['admin_kit_test_json']          = null;
-        $_POST                                   = array();
+        $GLOBALS['admin_kit_test_options']     = array();
+        $GLOBALS['admin_kit_test_nonce_valid'] = true;
+        $GLOBALS['admin_kit_test_can']         = true;
+        $GLOBALS['admin_kit_test_json']        = null;
+        $_POST                                 = array();
     }
 
     /**
@@ -43,9 +43,9 @@ class DestructiveConfirmTest extends TestCase {
      * @return void
      */
     protected function tearDown(): void {
-        $_POST                                 = array();
-        $GLOBALS['admin_kit_test_json']        = null;
-        $GLOBALS['admin_kit_test_options']     = array();
+        $_POST                             = array();
+        $GLOBALS['admin_kit_test_json']    = null;
+        $GLOBALS['admin_kit_test_options'] = array();
         unset( $GLOBALS['admin_kit_test_nonce_valid'], $GLOBALS['admin_kit_test_can'] );
     }
 
@@ -80,7 +80,10 @@ class DestructiveConfirmTest extends TestCase {
      */
     public function test_reset_with_confirmation_succeeds(): void {
         $GLOBALS['admin_kit_test_options'][ Menu_Customizer_Options::OPTION_KEY ] = array( 'menu_order' => array( 'x' ) );
-        $_POST = array( '_wpnonce' => 'test-nonce', 'admin_kit_confirm' => '1' );
+        $_POST = array(
+            '_wpnonce'          => 'test-nonce',
+            'admin_kit_confirm' => '1',
+        );
 
         $this->customizer()->ajax_reset_settings();
 
@@ -95,7 +98,10 @@ class DestructiveConfirmTest extends TestCase {
      */
     public function test_import_without_confirmation_is_rejected_and_keeps_settings(): void {
         $GLOBALS['admin_kit_test_options'][ Menu_Customizer_Options::OPTION_KEY ] = array( 'menu_order' => array( 'keep' ) );
-        $_POST = array( '_wpnonce' => 'test-nonce', 'import_data' => array( 'menu_order' => array( 'new' ) ) );
+        $_POST = array(
+            '_wpnonce'    => 'test-nonce',
+            'import_data' => array( 'menu_order' => array( 'new' ) ),
+        );
 
         $this->customizer()->ajax_import_settings();
 

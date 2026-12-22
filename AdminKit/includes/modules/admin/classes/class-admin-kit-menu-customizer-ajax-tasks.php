@@ -58,7 +58,8 @@ trait MenuCustomizerAjaxTasks {
      * @return bool
      */
     private function verify_destructive_confirmation(): bool {
-        $confirm = isset( $_POST['admin_kit_confirm'] ) ? \sanitize_text_field( \wp_unslash( $_POST['admin_kit_confirm'] ) ) : '';
+        // 调用方已先执行 verify_ajax_request() 校验 nonce 与 capability。
+        $confirm = isset( $_POST['admin_kit_confirm'] ) ? \sanitize_text_field( \wp_unslash( $_POST['admin_kit_confirm'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce 已在调用方 verify_ajax_request() 校验
 
         if ( '1' !== $confirm ) {
             Response::error( ADMIN_KIT_Errors::ERROR_AJAX, \__( 'Confirmation required; the operation was not performed.', 'admin-kit' ) );

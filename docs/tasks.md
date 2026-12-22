@@ -8,9 +8,9 @@
 
 ## 一、当前状态概览
 
-| 维度 | 状态（2026-12-22，3.3.0 已推送待 CI、3.2.5 为最新发布版本） |
+| 维度 | 状态（2026-12-22，3.3.0 CI/Release 全绿，中文名改动已推送待新 CI） |
 |------|--------------------------------------|
-| 版本 | **3.3.0**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过；HEAD `d65961f` 已推送 `origin/main`，CI run [51063666717](https://github.com/sutchan/Admin-Kit/actions/runs/51063666717) 进行中；最新发布版本为 3.2.5） |
+| 版本 | **3.3.0**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过；HEAD `0eaab44` 已推送 `origin/main`；`d65961f` 的 CI run [51063666717](https://github.com/sutchan/Admin-Kit/actions/runs/51063666717) 与 Release run [51064097270](https://github.com/sutchan/Admin-Kit/actions/runs/51064097270) 均成功、`v3.3.0` Release `admin-kit-v3.3.0.zip`（289582 字节）已发布；含「管理工具箱」中文名的 `0eaab44` 触发新 CI run [51086256622](https://github.com/sutchan/Admin-Kit/actions/runs/51086256622) 排队中） |
 | 架构 | `AdminKit\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/admin-kit-default-settings.php` 单一来源 |
 | 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **195 文件 0 error / 0 warning**（3.2.3 基线），覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，本轮未改统计口径），CI 覆盖率门禁为阻断 |
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 / REFACTOR-021 已完成并归档 |
@@ -27,15 +27,15 @@
 
 | 编号 | 类型 | 任务 / 待验证细节 | 优先级 | 状态 | 责任人 | 计划完成时间 |
 |------|------|-------------------|--------|------|--------|--------------|
-| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**2026-12-18 复核**：WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（尚未提交）；**2026-12-22 决策（D-12）**：用户选定等 3.3.0 推送并 CI 通过后提交 3.3.0（此前口径为 3.2.4，已作废）；当前 CI run `51063666717` 进行中；**剩余前置**：待 CI 通过后由用户手动上传 `admin-kit-v3.3.0.zip` 并通过官方审核（提交前按新包复核 Plugin Check / Readme Validator / `Stable tag`）；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（素材与官方工具复核通过，待 3.3.0 CI 通过后用户手动提交） | Tanox | 2026-12-31 |
+| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**2026-12-18 复核**：WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（尚未提交）；**2026-12-22 决策（D-12）**：用户选定等 3.3.0 推送并 CI 通过后提交 3.3.0（此前口径为 3.2.4，已作废）；`d65961f` 的 CI run `51063666717` 与 Release run `51064097270` 均成功、`admin-kit-v3.3.0.zip`（289582 字节）已发布。**2026-12-22 决策（D-13）**：该包不含随后新增的「管理工具箱」中文名，用户选定先推送 `192e7a0` + `0eaab44`、等新 CI/Release 生成含中文名的 zip 后再提交；`d65961f..0eaab44` 已推送，新 CI run `51086256622` 排队中。**剩余前置**：待新 CI 全绿并发布新 `v3.3.0` Release 后，由用户手动上传该 zip 并通过官方审核（提交前按新包复核 Plugin Check / Readme Validator / `Stable tag`）；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（CI 全绿、新包待新 CI 发布，待用户手动提交） | Tanox | 2026-12-31 |
 | B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)；录制资源未就位，维持 P2） | P2 | 阻塞（待录制资源；限期 2027 年 1 月上旬落实资源） | Tanox | 2027-01-31 |
 
 > 详细背景、实施方案、量化预期与优先级分析见 [`优化建议.md`](优化建议.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
 
-### 2.1 当前口径说明（2026-12-22 3.3.0 已推送待 CI）
+### 2.1 当前口径说明（2026-12-22 3.3.0 CI 全绿、中文名改动待新 CI）
 
 - **状态来源**：当前验证数字以 `CHANGELOG.md` 的 `3.3.0` 段及本表为准；归档文档 `docs/tasks-done.md` 的进度日志中的数字均为**历史**口径，不代表当前状态。
-- **3.3.0 验证基线**：PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.0）、语言包 **319 条**三方一致；破坏性操作二次确认 5 例回归通过；服务端全功能探针 22/22、浏览器 UI 实测 9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；浏览器 CDP 实测 6 类破坏性操作（菜单重置/隐藏全部/自定义菜单项删除/工具栏节点删除/2FA 重置/导入覆盖）取消与确认分支全部符合预期。HEAD `d65961f` 已推送，CI run `51063666717` 进行中。
+- **3.3.0 验证基线**：PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.0）、语言包 **319 条**三方一致；破坏性操作二次确认 5 例回归通过；服务端全功能探针 22/22、浏览器 UI 实测 9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；浏览器 CDP 实测 6 类破坏性操作（菜单重置/隐藏全部/自定义菜单项删除/工具栏节点删除/2FA 重置/导入覆盖）取消与确认分支全部符合预期；中文显示名改为「管理工具箱」后本地门禁复跑仍全绿。`d65961f` 的 CI run `51063666717` 与 Release run `51064097270` 均成功；`0eaab44` 已推送，新 CI run `51086256622` 排队中。
 - **3.2.4 验证基线**：PHPUnit **185 tests / 1509 assertions**、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性通过（`VERSION`=3.2.4）、干净发布包 Plugin Check **0 error**；缓存清理改为每批一次 `DELETE ... IN`，过期清理按 `option_id` 游标翻页，批次上限 `Cache::CACHE_CLEANUP_BATCH_LIMIT`（1000 批）；真机压测 10000 条过期清理 934 ms、全量清空 10000 条 798 ms。
 - **3.2.3 验证基线**：PHPUnit **181 tests / 901 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.3）、干净发布包 Plugin Check **0 error**；`SettingsCapabilityTest` 9 例；Metabox 发现面板与诊断健康通知改按 `admin_kit_get_settings_capability()` 判定。
 - **3.2.2 验证基线**：PHPUnit **179 tests / 897 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、版本一致性通过（`VERSION`=3.2.2）、语言包 **315 条**三方一致；干净发布包 Plugin Check **0 error**；wp-cli 真机探针确认委派账号保存设置生效；`v3.2.2` 已发布：CI run 50620617719 全绿 → Release run 50620783699 全绿，资产 `admin-kit-v3.2.2.zip`（286043 字节）已反查确认。、PHPCS **194 文件 0 error / 0 warning**、PHP lint **195 文件 0 失败**、版本一致性通过、语言包 **315 条**三方一致且 100% 已翻译；HEAD `2f227be` 的 CI 与 Release 均成功，`v3.2.1` Release 已发布（2026-12-16）。
@@ -61,7 +61,7 @@
 ## 四、统计摘要（2026-12-22 复核，3.3.0 基线）
 
 - 当前未完成 **2 项**（P0×0 / P1×1 / P2×1）：WPORG-001、B-T015。
-- 状态来源：3.3.0 已推送待 CI、3.2.5 为最新发布版本；当前基线 PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.0）、语言包 **319 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线）且 CI 已阻断；干净发布包 Plugin Check **0 error**；破坏性操作二次确认 5 例回归通过、浏览器 CDP 实测 6 类操作取消/确认分支全部符合预期。
+- 状态来源：3.3.0 CI/Release 全绿、中文名改动 `0eaab44` 已推送待新 CI（run `51086256622`）；当前基线 PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.0）、语言包 **319 条**三方一致且 100% 已翻译；覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线）且 CI 已阻断；干净发布包 Plugin Check **0 error**；破坏性操作二次确认 5 例回归通过、浏览器 CDP 实测 6 类操作取消/确认分支全部符合预期。
 - 未达标项：无技术阻塞项（VERIFY-006 多站点、VERIFY-008 大表压测均已归档）；压测暴露的「缓存清理 O(n) 逐条删除」已在 3.2.4 批量化解决（OPT-P2 已实施，见 `tasks-done.md §三十一`）；WordPress.org 账号已确认为 `xepin`（显示名 Sut），不再构成提交阻塞。
 - 环境边界：本机已具备 PHP / Composer / PHPCS / Xdebug 与 WordPress 7.2 + SQLite 运行时（含子目录多站点 `.tmp/ms-runtime` 与万级大表 `.tmp/big-runtime`）；仍缺 MySQL 5.6 与线上 MySQL 大表环境。
 - `>200` 行源文件：**0 个**（统计口径为非测试源码；测试文件按用例聚合，单文件可超过 200 行）；REFACTOR-020 已完成归档，拆分后公开 API 保持不变。
@@ -110,7 +110,9 @@
 | D-11 | 2026-12-20 WPORG-001 提交前终检结论与 donate note 处置 | 终检通过后由用户手动提交 v3.2.4 包；不填 Donate link，版本变更先入库、下次一起发 | **已完成（终检）**：HEAD `6a890f2` 干净包 Plugin Check `No errors found`；官方 Readme Validator **0 error / 0 warning / 1 note**（仅「No donate link」，用户选定不补，不影响审核）；素材 6 件文件头校验为真 JPG/PNG；发布包顶层仅 `admin-kit.php / readme.txt / uninstall.php / assets / includes / languages`；`Stable tag: 3.2.4` = 插件头 `Version: 3.2.4`。**历史口径，提交版本已由 D-12 覆盖为 3.3.0** |
 | D-12 | 2026-12-22 3.3.0 推送与 WPORG-001 提交版本 | 推送 3.3.0 到 origin/main；等 3.3.0 CI 通过后提交 3.3.0 | **推送已完成**：`38c3c55..d65961f main -> main`（3 个提交：破坏性确认修复与测试、版本发布、文档校准），本地与 `origin/main` 同步；CI run `51063666717` 进行中。**待执行**：CI 通过后由用户手动上传 `admin-kit-v3.3.0.zip` 提交审核（提交前按新包复核终检项；D-11 的 donate note 处置沿用）；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` |
 
-> 决策口径：待定项一律以弹出选项方式确认，未选定前不推进；D-04 需要环境或素材就绪后才能解除；D-11 的提交版本口径已由 D-12 覆盖为 3.3.0。
+| D-13 | 3.3.0 CI 已全绿但 Release 包不含新改的「管理工具箱」中文名（本地 ahead 2）如何推进 WPORG-001 | 先推送本地 2 个提交，等新 Release 再提交 | **推送已完成**：`d65961f..0eaab44 main -> main`（`192e7a0` 文档校准、`0eaab44` 中文显示名改为「管理工具箱」）；新 CI run `51086256622` 排队中。**待执行**：新 CI 全绿并发布含中文名的 `v3.3.0` Release 后，由用户手动上传该 zip 提交审核；不采用 `d65961f` 的旧包（289582 字节） |
+
+> 决策口径：待定项一律以弹出选项方式确认，未选定前不推进；D-04 需要环境或素材就绪后才能解除；D-11 的提交版本口径已由 D-12 覆盖为 3.3.0；D-12 的提交包口径由 D-13 细化为「含中文名的新 Release」。
 
 ---
 

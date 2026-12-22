@@ -3,6 +3,17 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.3.1] - 2026-12-22
+
+### 变更（Changed）
+
+- i18n(zh_CN): 将应用中文显示名由「Admin Kit」改为「管理工具箱」（`zh_CN.po` 中 `msgid "Admin Kit"` 译文及重编译 MO）；复合词条、英文品牌 `Admin Kit`、插件头 `Plugin Name: Admin Kit` 与 slug `admin-kit` 保持不变。
+- docs: 18 份中文文档的应用称呼统一为「管理工具箱」，保留英文品牌、英文界面、历史更名记录与技术标识，同步修正 README 目录锚点。
+
+### 说明（Notes）
+
+- 本 patch 版本用于产出包含「管理工具箱」中文名的新 Release 包：`.github/workflows/release.yml` 的幂等闸门在 `v3.3.0` tag 已存在时跳过构建，导致 `0eaab44` 的 CI 全绿后仍复用旧资产；升版至 `3.3.1` 以生成新 tag 与新 zip，不改写已发布的 `v3.3.0`。按用户决策（D-14）执行。
+
 ## [3.3.0] - 2026-12-22
 
 ### 新增（Added）

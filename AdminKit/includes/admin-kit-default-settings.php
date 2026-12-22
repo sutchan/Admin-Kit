@@ -7,7 +7,7 @@
  * 与模块实际读取的 `resources.disable_emojis` 不一致）。
  *
  * @package AdminKit
- * @version 3.3.0
+ * @version 3.3.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 1.9.18

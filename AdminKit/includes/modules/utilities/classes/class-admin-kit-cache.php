@@ -3,7 +3,7 @@
  * AdminKit Cache Manager
  *
  * @package AdminKit
- * @version  3.3.0
+ * @version  3.3.1
  * @author Tanox
  * @since 1.8.0
  */

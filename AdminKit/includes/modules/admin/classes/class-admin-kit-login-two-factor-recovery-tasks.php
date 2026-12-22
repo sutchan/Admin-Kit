@@ -6,7 +6,7 @@
  * 6 位动态码使用，使用后立即失效。明文只在生成后的 10 分钟内展示一次。
  *
  * @package AdminKit
- * @version 3.3.0
+ * @version 3.3.1
  * @author Tanox
  * @author URI: https://github.com/Tanox
  * @since 3.1.0

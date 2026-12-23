@@ -47,8 +47,6 @@
 | [`插件提交规范.md`](插件提交规范.md) | WordPress.org 提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、命名政策、Plugin Check 基线与处置分级、提交清单 | 权威（英文镜像未翻译） |
 | [`临时文件管理规范.md`](临时文件管理规范.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
 | [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 现行文档 |
-| [`seo-after-20261207.json`](seo-after-20261207.json) | 仓库 SEO/GEO 优化后检查结果快照 | 证据快照 |
-| [`releases/`](releases/) | 已发布版本的结构化 Release notes 源文件 | 发布记录 |
 | [`wiki/`](wiki/) | GitHub Wiki 页面内容源（首页、安装、配置、FAQ、故障排除） | Wiki 内容源 |
 
 ### 1.3 其它目录
@@ -56,10 +54,8 @@
 | 目录 | 内容 | 规则 |
 |------|------|------|
 | [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 2.0.0 现行边界） | 规范/需求基线；现行实现以 `AdminKit/includes/modules/` 与 `docs/openapi.yaml` 为准 |
-| [`changes/`](changes/) | 变更提案（原 `openspec/changes/`） | 提案记录，完成后移入 `archive/` |
-| [`docs/archive/`](archive/) | 归档的规范文档与旧提案（原 `openspec/archive/`） | **只读历史归档**，不作为当前事实依据 |
-| [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | 原 OpenSpec 项目上下文、工具配置、规范文档变更记录 | 历史快照/配置，规范文档变更记录已停更 |
-| [`archive/`](../archive/) | 1.9.12 归档的 legacy 死代码（`legacy-includes-1.9.12/`） | **只读**，禁止引用、修改、复制回插件 |
+| [`changes/`](changes/) | 变更提案目录（原 `openspec/changes/`，当前为空） | 提案记录，新增提案在此创建 |
+| 历史归档 / 旧提案 | 原 `docs/archive/`、`archive/`、`docs/releases/` 及历史快照已于 3.3.2 清理 | 仅存于 Git 历史，禁止恢复 |
 | [`.github/`](../.github/) | CI 工作流、PR/Issue 模板、社区健康文件（`SECURITY.md`、`SUPPORT.md`、`CODE_OF_CONDUCT.md`、`FUNDING.yml`）、`CODEOWNERS`、`dependabot.yml`、`copilot-instructions.md` | 流程配置 |
 
 > 目录边界与「插件目录只放运行时代码」的硬约束见 `AGENTS.md` §2 与 `.github/CONTRIBUTING.md` §2。
@@ -106,7 +102,7 @@
 | 统一用语 | 禁止 / 过时说法 |
 |----------|-----------------|
 | 权威体系（或 `modules/` 体系） | 新模块化架构（推荐使用）、双体系副本 |
-| 归档层（或 `archive/`） | 旧架构类文件（向后兼容）、传统层 |
+| 归档层（历史） | 1.9.12 归档、3.3.2 已清理的 legacy 死代码，仅存于 Git 历史 | 旧架构类文件（向后兼容）、传统层 |
 | 任务 trait / 组合 trait | 子模块、trait 套 trait |
 | 治理拆分 | 泛指的「重构」 |
 | 引导主文件 | 核心类 `Core`（指 `admin-kit.php` 时） |
@@ -138,10 +134,7 @@
 |------|------|------|
 | [`specs/`](specs/) | 已确立的功能规范（历史设计层，统一标注 2.0.0 现行边界） | 需求/设计基线；现行实现以模块代码与 OpenAPI 为准 |
 | [`changes/`](changes/) | 进行中的变更提案 | 提案记录 |
-| [`archive/`](archive/) | 归档的旧提案与规范文档 | 只读历史 |
-| [`project.md`](project.md) | 原 OpenSpec 项目上下文 | 1.9.17 历史快照 |
-| [`spec-config.yaml`](spec-config.yaml) | 规范驱动工具配置 | 配置 |
-| [`spec-changelog.md`](spec-changelog.md) | 规范文档自身变更记录 | 已停更 |
+| 历史归档 | 原 `docs/archive/`、OpenSpec 历史快照与配置已于 3.3.2 清理，仅存于 Git 历史 | 仅历史追溯 |
 
 ### 6.1 编写格式
 
@@ -156,7 +149,7 @@
 1. 新增功能或破坏性变更：在 `docs/changes/<变更名>/` 创建 `proposal.md`、`tasks.md`，必要时补 `design.md` 与 `specs/` 增量。
 2. 提案确认后，将稳定内容写入或更新 `docs/specs/<功能>/`；实施代码变更并执行 [`.github/CONTRIBUTING.md §7`](../.github/CONTRIBUTING.md) 自检清单。
 3. 功能变化写入根 `CHANGELOG.md`；纯文档变更不提升插件版本，仅记入 `[Unreleased]`。
-4. 提案完成后移入 `docs/archive/`，不留在 `changes/`。
+4. 提案完成后移出 `docs/changes/`（历史归档已清理），不留在提案目录。
 
 ### 6.3 提交前检查
 
@@ -185,6 +178,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.13 | 3.3.2 | 2026-12-23 | Tanox | 冗余清理：移除无引用资源、过时文档与只读历史归档，同步修正索引与归档约定（纯文档变更，不 bump 插件版本） |
 | 1.12 | 2.0.0 | 2026-12-11 | Tanox | 明确 `tasks-done.md` 同时归档已完成任务与历史进度日志，主清单不得保留历史进度段（纯文档变更，不 bump 插件版本） |
 | 1.11 | 2.0.0 | 2026-12-10 | Tanox | `插件提交规范.md` 升至 1.5：2.0.0 干净包补回迁移层 `rename()` 与 `wpca_update_settings` 兼容桥的就地忽略后回到 0 ERROR / 0 WARNING，`Tested up to` 实测升至 7.2；§8 补齐 2.0.0 的文档版本行 |
 | 1.10 | 1.11.2 | 2026-12-10 | Tanox | 插件再次更名 `Admin Kit` / `admin-kit`；现行文档、版本声明与语言包全面同步，Plugin Check 干净包 0 发现 |

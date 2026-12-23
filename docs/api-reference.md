@@ -68,7 +68,7 @@ jQuery.post( ajaxurl, {
 | `Modules\Utilities\Classes\Helpers` | 格式化、错误响应、日志、校验（`ADMIN_KIT_Errors` 错误码单一来源） |
 | `Modules\Utilities\Classes\Resources` / `Diagnostics` | 资源优化 / 环境诊断（6 项检查，报告缓存 12 小时） |
 
-> 根 `includes/` 下旧同名类为已归档死代码（`archive/legacy-includes-1.9.12/`），**禁止引用**。
+> 根 `includes/` 下旧同名类为已归档并于 3.3.2 清理的死代码，**禁止恢复或引用**。
 
 ## 扩展 API（规范阶段）
 

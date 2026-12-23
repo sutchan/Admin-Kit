@@ -44,8 +44,6 @@
 | [`测试计划.md`](测试计划.md) | Full test strategy: scope, layers, environment and tooling, functional/compatibility/security/performance, boundaries, acceptance, defects and regression, case organization and reporting | Authoritative |
 | [`临时文件管理规范.md`](临时文件管理规范.md) | Temporary-file directory, naming and cleanup conventions | Quick reference — ZH only |
 | [`SEO-GEO.md`](SEO-GEO.md) | GitHub repository SEO/GEO baseline, keywords, structured content, checks and impact evaluation | Current |
-| [`seo-after-20261207.json`](seo-after-20261207.json) | Post-optimization SEO/GEO check snapshot | Evidence snapshot |
-| [`releases/`](releases/) | Structured release-note sources for published versions | Release records |
 | [`wiki/`](wiki/) | GitHub Wiki content source (Home / Installation / Configuration / FAQ / Troubleshooting) | Wiki content source |
 
 ### 1.3 Other Directories
@@ -53,10 +51,8 @@
 | Directory | Contents | Rules |
 |-----------|----------|-------|
 | [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 2.0.0 baseline) | Spec baseline; current implementation lives in `AdminKit/includes/modules/` |
-| [`changes/`](changes/) | Change proposals (formerly `openspec/changes/`) | Proposal records; move to `archive/` when complete |
-| [`docs/archive/`](archive/) | Archived specs and old proposals (formerly `openspec/archive/`) | **Read-only history** — not current facts |
-| [`project.md`](project.md) / [`spec-config.yaml`](spec-config.yaml) / [`spec-changelog.md`](spec-changelog.md) | Former OpenSpec project context, tool config and spec changelog | Historical snapshot/config; spec changelog no longer maintained |
-| [`archive/`](../archive/) | Legacy dead code archived in 1.9.12 (`legacy-includes-1.9.12/`) | **Read-only** — never reference, modify or copy back into the plugin |
+| [`changes/`](changes/) | Change proposal directory (formerly `openspec/changes/`, currently empty) | Create new proposals here |
+| Historical archives / old proposals | Former `docs/archive/`, `archive/`, `docs/releases/` and historical snapshots were removed in 3.3.2 | Git history only; do not restore |
 | [`.github/`](../.github/) | CI workflows, PR/Issue templates, community health files (`SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `FUNDING.yml`), `CODEOWNERS`, `dependabot.yml`, `copilot-instructions.md` | Process configuration |
 
 > Directory boundaries and the hard constraint "the plugin directory holds runtime code only" are defined in `AGENTS.md` §2 and `.github/CONTRIBUTING.md` §2.
@@ -103,7 +99,7 @@ The complete glossary lives in `.github/CONTRIBUTING.md` §10. Summary (left col
 | Required wording | Avoid / outdated wording |
 |------------------|--------------------------|
 | Authoritative system (or the `modules/` system) | "new modular architecture (recommended)", "dual-system copies" |
-| Archive layer (or `archive/`) | "legacy class files (backward compatible)", "traditional layer" |
+| Archive layer (historical) | 1.9.12 legacy dead code removed in 3.3.2, Git history only | "legacy class files (backward compatible)", "traditional layer" |
 | Task trait / composed trait | "sub-modules", "trait inside trait" |
 | Governance split | the generic term "refactoring" |
 | Bootstrap main file | "Core class" (when referring to `admin-kit.php`) |
@@ -134,10 +130,7 @@ After changing code, check whether documentation needs syncing using the table b
 |------|---------|--------|
 | [`specs/`](specs/) | Established feature specs (2.0.0 baseline) | Requirements/design baseline; OpenAPI is authoritative for HTTP |
 | [`changes/`](changes/) | Open change proposals | Proposal records |
-| [`archive/`](archive/) | Archived specs and old proposals | Read-only history |
-| [`project.md`](project.md) | Former OpenSpec project context | 1.9.17 historical snapshot |
-| [`spec-config.yaml`](spec-config.yaml) | Spec-driven tool configuration | Configuration |
-| [`spec-changelog.md`](spec-changelog.md) | Spec document change history | No longer maintained |
+| Historical archives | Former `docs/archive/`, OpenSpec snapshots and configs were removed in 3.3.2 | Git history only |
 
 ### 6.1 Writing Format
 
@@ -152,7 +145,7 @@ After changing code, check whether documentation needs syncing using the table b
 1. For new features or breaking changes, create `proposal.md` and `tasks.md` under `docs/changes/<change-name>/`, adding `design.md` or spec increments when needed.
 2. After approval, write or update `docs/specs/<feature>/`; implement the change and run the [`.github/CONTRIBUTING.md §7`](../.github/CONTRIBUTING.md) checklist.
 3. Record functional changes in the root `CHANGELOG.md`; documentation-only changes do not bump the plugin version and go to `[Unreleased]`.
-4. Move completed proposals to `docs/archive/`; do not leave them in `changes/`.
+4. Move completed proposals out of `docs/changes/` (historical archives were removed); do not leave them in the proposal directory.
 
 ### 6.3 Pre-commit Checklist
 

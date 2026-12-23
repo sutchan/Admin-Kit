@@ -37,7 +37,7 @@
 - [ ] 类名无下划线；新 HTML 元素使用语义化 `admin-kit-` 前缀 id
 - [ ] 新增/修改文件头 `@version`、PHPDoc 已同步；版本源与 `CHANGELOG.md` 一致（如需）
 - [ ] `README.md` / `README.en.md` / `CHANGELOG.md` / `.github/CONTRIBUTING.md` 等文档已按 §9.2 同步清单检查
-- [ ] 未引用 `archive/`；未向 `AdminKit/` 放入非运行时文件
+- [ ] 未向 `AdminKit/` 放入非运行时文件
 - [ ] 无 `console.log` / `debugger` 残留
 - [ ] 安全基线（见 [`CONTRIBUTING.md`](CONTRIBUTING.md) §4.4）已遵守：nonce + capability、输入 sanitize、输出 esc、SQL prepare、统一 `ADMIN_KIT_TEXT_DOMAIN`
 

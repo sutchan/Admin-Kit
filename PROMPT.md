@@ -8,7 +8,7 @@
 
 1. **`docs/tasks.md` 是唯一任务清单**：不在此文件里的任务不做；已完成项移入 `docs/tasks-done.md`，不得两处并存；阻塞项必须写明原因与资源缺口，禁止虚假完成标记或擅自关闭。
 2. **不虚构结果**：命令失败、测试没过、接口报错、环境缺失，一律如实说明。没有全局 PHP 时使用便携运行时 `.tmp/php/php.exe`（不入库）；本地无法验证的项标注「待 CI 验证」，不得宣称已通过。
-3. **写操作前先说明目标与影响，确认后再动手**：删除文件、改配置 / 数据、发布 / 打 Tag、提交 / 推送均属写操作；未经用户明确指示不 commit / push。`archive/` 为只读历史归档，禁止修改、`require`、`use` 或复制回插件目录；禁止删除 `.code-workspace`。
+3. **写操作前先说明目标与影响，确认后再动手**：删除文件、改配置 / 数据、发布 / 打 Tag、提交 / 推送均属写操作；未经用户明确指示不 commit / push。历史归档与旧提案已于 3.3.2 清理，禁止恢复 legacy 死代码；禁止删除 `.code-workspace`。
 4. **只做当前这一条任务**：不顺手重构、不扩大范围、不跨项目引用资源。遇到 >200 行的非测试 PHP 源文件，按「主类/主 trait + 任务 trait」拆分，公开 API 与外部行为保持不变；测试文件按用例聚合可超过 200 行。
 5. **需要人决策时停下给选项**：技术选型、范围取舍、阻塞项处理、删改数据、是否发布、版本是否提升等，一律以弹出选项呈现（2–4 个互斥方案 + 后果 + 推荐标记），用户选定前不推进、不默认拍板。
 6. **版本与文档纪律**：根 `VERSION` 为唯一版本源，只改 `VERSION` 后运行 `php tools/version-sync.php --write`；禁止手改各文件版本号或批量刷写头注释。纯文档变更不提升版本，只记入 `CHANGELOG.md` `[Unreleased]`；功能 / 修复按 [`版本管理规范.md`](docs/版本管理规范.md) 升级版本，并同步 `CHANGELOG.md`、`README.md` / `README.en.md`、语言包 POT/PO/MO 三方与对应 `docs/specs/`、中文文档的 8 份英文镜像。
@@ -19,7 +19,7 @@
 1. 读 `docs/tasks.md`，按 P0 → P1 → P2 取第一条「未完成且未被阻塞」的任务。若只剩阻塞项，停下报告并列出阻塞原因，不擅自降级或新增任务。
 2. 读 `docs/STATE.md` 与 [`docs/tasks.md`](docs/tasks.md) §六 决策记录，确认上轮停在哪里、已有决策（D-01~D-15）与已知坑。重点核对：**当前未完成 2 项**——WPORG-001（进行中，D-14 选定升 3.3.1 产出含中文名的新包、D-15 选定补齐 `readme.txt` 并升 3.3.2 重发后由用户手动提交）、B-T015（阻塞，限期 2027 年 1 月上旬补录屏资源）；VERIFY-006 / VERIFY-008 已于 2026-12-20 复核归档。
 3. 先查当前事实再动手：`git log --oneline -5`、`git status --short`、`cat VERSION`；会话间隙仓库可能已被改动或提交，不以旧快照判断。
-4. 运行下方「验收命令」确认基线为绿。当前基线（3.3.2）：PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint 全仓 **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.2）、语言包 **319 条**三方一致、覆盖率 **71.80%**（≥70% 阻断门禁）；3.3.1 已推送且 CI/Release 全绿、官方终检通过（Plugin Check 0 error、Readme Validator 0 error / 0 warning / 1 note），但 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口未同步，故按 D-15 升 3.3.2 待推送产出完整提交包；3.3.0 的 CI/Release 全绿但幂等闸门复用不含中文名的旧包。基线红了先修基线，不接新任务。
+4. 运行下方「验收命令」确认基线为绿。当前基线（3.3.2）：PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint 全仓 **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.2）、语言包 **319 条**三方一致、覆盖率 **71.80%**（≥70% 阻断门禁）；3.3.1 已推送且 CI/Release 全绿、官方终检通过（Plugin Check 0 error、Readme Validator 0 error / 0 warning / 1 note），但 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口未同步，故按 D-15 升 3.3.2；`6d2d868` 的 CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip`（290331 字节）含中文名与完整 readme、官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note，待用户手动提交 WordPress.org；3.3.0 的 CI/Release 全绿但幂等闸门复用不含中文名的旧包。基线红了先修基线，不接新任务。
 
 ## 执行中
 

@@ -311,7 +311,7 @@ AdminKit/
 └── tests/                 # PHPUnit
 ```
 
-`AdminKit/includes/modules/` 是运行期唯一权威体系，`archive/` 为只读历史归档、运行期不加载。
+`AdminKit/includes/modules/` 是运行期唯一权威体系；历史归档已清理，仅存于 Git 历史。
 
 本地校验命令（需 PHP 7.4+ 与 Composer）：
 

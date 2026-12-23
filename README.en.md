@@ -311,7 +311,7 @@ AdminKit/
 └── tests/                 # PHPUnit
 ```
 
-`AdminKit/includes/modules/` is the only runtime authority; `archive/` is a read-only historical archive that is never loaded at runtime.
+`AdminKit/includes/modules/` is the only runtime authority; historical archives have been removed and live only in Git history.
 
 Local checks (PHP 7.4+ and Composer required):
 

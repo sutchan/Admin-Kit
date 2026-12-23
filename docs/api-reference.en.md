@@ -69,7 +69,7 @@ The runtime does not send CSP, and the dashboard returns read-only statistics on
 | `Modules\Utilities\Classes\Helpers` | Formatting, error responses, logging, validation (`ADMIN_KIT_Errors` is the single source of error codes) |
 | `Modules\Utilities\Classes\Resources` / `Diagnostics` | Resource optimization / environment diagnostics (six checks, 12-hour report cache) |
 
-> The old same-named classes under the root `includes/` are archived dead code (`archive/legacy-includes-1.9.12/`) and **must not be referenced**.
+> The old same-named classes under the root `includes/` were archived in 1.9.12 and removed in 3.3.2; they **must not be restored or referenced**.
 
 ## Extension API (specification stage)
 

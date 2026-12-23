@@ -23,14 +23,13 @@
 │   │   └── modules/       # ★ 权威业务实现：admin / core / utilities
 │   ├── assets/ languages/ tests/
 │   └── composer.json  phpunit.xml.dist  phpcs.xml.dist  readme.txt  uninstall.php
-├── docs/                   # 工程文档、规范 specs/、提案 changes/、归档 archive/
-├── archive/               # 只读 legacy 归档（1.9.12 起，禁止引用）
+├── docs/                   # 工程文档、规范 specs/、提案 changes/
 ├── .github/
 │   └── CONTRIBUTING.md    # 唯一权威开发规范
 └── AGENTS.md  README.md  README.en.md  CHANGELOG.md  LICENSE
 ```
 
-> **架构定论**：`AdminKit\Modules\*` 是运行期唯一权威体系；根 `includes/` 旧类已归档至 `archive/legacy-includes-1.9.12/`，只读且不得引用或复制回插件目录。入口为 `admin-kit.php` → `plugins_loaded` → `AdminKit\Modules\Core\Classes\Core::init`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader` 加载 `includes/modules/`。完整目录约束见 `.github/CONTRIBUTING.md` §2。
+> **架构定论**：`AdminKit\Modules\*` 是运行期唯一权威体系；根 `includes/` 旧类已于 1.9.12 归档、3.3.2 清理，不得恢复或复制回插件目录。入口为 `admin-kit.php` → `plugins_loaded` → `AdminKit\Modules\Core\Classes\Core::init`；Core 直接注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另由 `Module_Loader` 加载 `includes/modules/`。完整目录约束见 `.github/CONTRIBUTING.md` §2。
 
 ## 3. 常用命令
 

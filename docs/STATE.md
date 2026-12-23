@@ -14,7 +14,7 @@
 
 ## 1. 已完成事项
 
-当前版本 **3.3.2**（`VERSION` 单一来源，待推送；补齐 `readme.txt` 变更记录与中文安装入口，中文显示名「管理工具箱」继续包含）。上一版本 3.3.1（`e4a806d`，已推送 `origin/main`）：CI run [51091188845](https://github.com/sutchan/Admin-Kit/actions/runs/51091188845) 与 Release run [51091681027](https://github.com/sutchan/Admin-Kit/actions/runs/51091681027) 均成功，`v3.3.1` Release `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」中文名）已发布，官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note；因 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口仍写「设置 > Admin Kit」，按 D-15 升 patch 至 3.3.2 重发。历史：`0eaab44` 的 CI run [51086256622](https://github.com/sutchan/Admin-Kit/actions/runs/51086256622) 与 Release run [51086667819](https://github.com/sutchan/Admin-Kit/actions/runs/51086667819) 均成功，但 `release.yml` 幂等闸门使 `v3.3.0` 复用 `d65961f` 的旧包（不含中文名）；更早发布：3.2.5（Release run [51036088611](https://github.com/sutchan/Admin-Kit/actions/runs/51036088611)，`admin-kit-v3.2.5.zip` 287590 字节）、3.2.4（Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854)，`admin-kit-v3.2.4.zip` 287372 字节）。
+当前版本 **3.3.2**（`VERSION` 单一来源，已推送 `origin/main` 并发布；补齐 `readme.txt` 变更记录与中文安装入口，中文显示名「管理工具箱」继续包含）：CI run [51209287541](https://github.com/sutchan/Admin-Kit/actions/runs/51209287541) 与 Release run [51209615152](https://github.com/sutchan/Admin-Kit/actions/runs/51209615152) 均成功，`v3.3.2` Release `admin-kit-v3.3.2.zip`（290331 字节）经官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note（仅 donate link），待用户手动提交 WordPress.org。上一版本 3.3.1（`e4a806d`，已推送 `origin/main`）：CI run [51091188845](https://github.com/sutchan/Admin-Kit/actions/runs/51091188845) 与 Release run [51091681027](https://github.com/sutchan/Admin-Kit/actions/runs/51091681027) 均成功，`v3.3.1` Release `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」中文名）已发布，官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note；因 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口仍写「设置 > Admin Kit」，按 D-15 升 patch 至 3.3.2 重发并已通过官方终检。历史：`0eaab44` 的 CI run [51086256622](https://github.com/sutchan/Admin-Kit/actions/runs/51086256622) 与 Release run [51086667819](https://github.com/sutchan/Admin-Kit/actions/runs/51086667819) 均成功，但 `release.yml` 幂等闸门使 `v3.3.0` 复用 `d65961f` 的旧包（不含中文名）；更早发布：3.2.5（Release run [51036088611](https://github.com/sutchan/Admin-Kit/actions/runs/51036088611)，`admin-kit-v3.2.5.zip` 287590 字节）、3.2.4（Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854)，`admin-kit-v3.2.4.zip` 287372 字节）。
 
 | 阶段 | 版本 / 时间 | 关键成果 | 状态 |
 |------|-------------|----------|------|
@@ -38,15 +38,15 @@
 
 | 编号 | 事项 | 负责人 | 计划完成 | 当前进展 | 状态 |
 |------|------|--------|----------|----------|------|
-| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | **D-11 终检通过、D-12~D-15 已决策**：`d65961f` 的 `v3.3.0` 不含中文名；按 D-14 升 3.3.1 已推送 `e4a806d` 并发布 `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」），官方 Plugin Check / Readme Validator 终检通过；因 `readme.txt` 变更记录停在 3.2.4 且中文入口未同步，按 D-15 补齐并升 3.3.2；待推送触发新 CI/Release 并由用户手动上传 `admin-kit-v3.3.2.zip` 提交审核（提交前按新包复核 Plugin Check / Readme Validator / `Stable tag: 3.3.2`；提交页需 `xepin` 账号登录，Donate link 按 D-11 留空） | 进行中 |
+| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | **D-11 终检通过、D-12~D-15 已决策**：`d65961f` 的 `v3.3.0` 不含中文名；按 D-14 升 3.3.1 已推送 `e4a806d` 并发布 `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」），官方 Plugin Check / Readme Validator 终检通过；因 `readme.txt` 变更记录停在 3.2.4 且中文入口未同步，按 D-15 补齐并升 3.3.2，`6d2d868` 已推送且 CI/Release 全绿、`admin-kit-v3.3.2.zip`（290331 字节）官方 Plugin Check / Readme Validator 终检通过；剩余由用户手动上传 `admin-kit-v3.3.2.zip` 提交审核（提交页需 `xepin` 账号登录，Donate link 按 D-11 留空） | 进行中 |
 | B-T015 | 视频教程 EP1–EP5 录制与剪辑 | Tanox | 2027-01-31 | 脚本与分镜已交付，录制资源未就位；**决策 D-04：维持阻塞，限期补资源** | 阻塞 |
 
 > 当前未完成 **2 项**（P0 × 0 / P1 × 1 / P2 × 1），**无逾期项**。VERIFY-006、VERIFY-008 已于 2026-12-20 复核归档（见 `tasks-done.md §二十九/§三十`）。外部审核与资源到位前不作虚假完成标记。
 
 ## 3. 下一步计划
 
-1. **推送 3.3.2、等新 CI/Release 后完成 WPORG-001 首发提交（D-11 终检、D-15 版本口径）**
-   - 推送 3.3.2 并确认新 CI / Release run 全绿、发布 `v3.3.2`（`admin-kit-v3.3.2.zip`，含「管理工具箱」中文名与补齐至 3.3.2 的 `readme.txt`；`v3.3.1` 与 `v3.3.0` 保留为历史版本）。
+1. **完成 WPORG-001 首发提交（3.3.2 已推送、CI/Release 全绿且官方终检通过；D-11 终检、D-15 版本口径）**
+   - 已发布 `v3.3.2`（`6d2d868`，CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip` 290331 字节，含「管理工具箱」中文名与补齐至 3.3.2 的 `readme.txt`；`v3.3.1` 与 `v3.3.0` 保留为历史版本）。
    - 打开 https://wordpress.org/plugins/developers/add/ 并用 `xepin` 账号登录。
    - 上传 `admin-kit-v3.3.2.zip`（来自 [v3.3.2 Release](https://github.com/sutchan/Admin-Kit/releases/tag/v3.3.2)）；文件名保持 `admin-kit-v3.3.2.zip`。
    - 填表核对：Plugin Name `Admin Kit`、slug `admin-kit`、`Contributors: xepin`、`Stable tag: 3.3.2`、`Tested up to: 7.2`；Donate link 按 D-11 留空（该 note 不影响审核）。
@@ -96,7 +96,7 @@
 | 纯文档变更 | 不提升插件版本，只记入 `CHANGELOG.md` `[Unreleased]` |
 | 任务清单双文件 | `docs/tasks.md` 只保留未完成项与决策记录；已完成任务与历史进度日志迁入 `docs/tasks-done.md`，两处不得并存 |
 | 语言包 | POT/PO/MO 三方必须同步重建；当前 **319 条**，`zh_CN` 与 `en_US` 均 100% 已翻译、0 fuzzy |
-| 归档只读 | `archive/` 为只读历史归档，禁止 `require`、`use` 或复制回插件目录 |
+| 历史归档 | 只读历史归档与旧提案已于 3.3.2 冗余清理移除，禁止恢复 legacy 死代码 |
 | 插件目录边界 | `AdminKit/` 只放插件运行时代码与必要资产；项目级文档与流程配置放仓库根或 `docs/` / `.github/` |
 
 ---
@@ -113,6 +113,6 @@
 | 1.5 | 3.3.0 | 2026-12-22 | Tanox | 校准 3.3.0 已推送状态与最新发布版本 3.2.5；WPORG-001 提交目标改为 3.3.0（待 CI 通过）；登记浏览器 CDP 对 6 类破坏性操作的实测结论；修正实测数字（PHPCS 197 / lint 201 / 语言包 319）；纯文档变更不提升插件版本 |
 | 1.6 | 3.3.0 | 2026-12-22 | Tanox | 登记 `d65961f` 与 `0eaab44`（中文名「管理工具箱」）的 CI/Release 全绿（run `51086256622` / `51086667819`）及 `release.yml` 幂等闸门复用旧包的发现 |
 | 1.7 | 3.3.1 | 2026-12-22 | Tanox | 按 D-14 升 patch 至 3.3.1 以产出含中文名的新 Release；WPORG-001 提交目标版本改为 3.3.1；质量基线沿用 3.3.0 门禁 |
-| 1.8 | 3.3.2 | 2026-12-23 | Tanox | 登记 3.3.1 已推送发布（CI `51091188845` / Release `51091681027`）与官方终检结果；按 D-15 补齐 `readme.txt` 变更记录与中文安装入口并升 3.3.2 重发；WPORG-001 提交目标改为 3.3.2 |
+| 1.8 | 3.3.2 | 2026-12-23 | Tanox | 登记 3.3.1 已推送发布（CI `51091188845` / Release `51091681027`）与官方终检结果；按 D-15 补齐 `readme.txt` 变更记录与中文安装入口并升 3.3.2 重发；`6d2d868` CI/Release 全绿且官方终检通过，WPORG-001 提交目标改为 3.3.2 |
 
 *本快照随迭代更新；任务状态以 `docs/tasks.md` 为准。*

@@ -20,8 +20,7 @@
 | `CHANGELOG.md` | 版本变更记录 | **唯一版本历史来源** |
 | `docs/README.md` | 文档索引、文档编写格式、术语表 | 文档元规范 |
 | `docs/tasks.md` / `docs/tasks-done.md` | 进行中 / 已归档任务 | 任务跟踪 |
-| `docs/specs/` / `docs/changes/` / `docs/archive/` | 已并入 docs 的功能规范、变更提案与规范归档 | 需求/设计层 |
-| `archive/` | 归档的 legacy 死代码 | **只读，禁止引用/修改/加载** |
+| `docs/specs/` | 已并入 docs 的功能规范（历史设计层） | 需求/设计层 |
 
 ### 0.1 文档编写格式
 
@@ -33,7 +32,7 @@
 
 ### 0.2 历史文档说明
 
-原 `docs/审计报告_20260808.md` 与 `docs/设计规范_20260808.md` 基于 **1.8.3** 基线撰写，其中描述的 `prototype/php/`、`prototype/ui/` 目录、`USE_MOCK` 开关、双 UI 入口等均已不存在，这两份文档已删除；`docs/changes/plugin-prototype/` 作为历史提案保留，**不得据此判断当前状态**。当前结构以 §2 与 `AdminKit/` 实际文件为准。
+原 `docs/审计报告_20260808.md` 与 `docs/设计规范_20260808.md` 基于 **1.8.3** 基线撰写，其中描述的 `prototype/php/`、`prototype/ui/` 目录、`USE_MOCK` 开关、双 UI 入口等均已不存在，这两份文档已删除；历史提案与只读归档已于 3.3.2 冗余清理中移除，**不得据此判断当前状态**。当前结构以 §2 与 `AdminKit/` 实际文件为准。
 
 ---
 
@@ -52,7 +51,7 @@
 | CI | `.github/workflows/ci.yml` | lint / phpcs / phpunit 矩阵 |
 | Release | `.github/workflows/release.yml` | CI 全绿后自动发布 GitHub Release（见 §9.4） |
 
-**架构定论（E-1）**：`AdminKit\Modules\*` 为**唯一权威体系**。原 `includes/` 根目录下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，运行期不加载、不引用。根 `includes/` 仅保留自动加载、核心函数、助手类与已分区的函数桩等活文件（见 §2）。禁止在 `archive/` 基础上继续开发。
+**架构定论（E-1）**：`AdminKit\Modules\*` 为**唯一权威体系**。原 `includes/` 根目录下的 legacy 类（115 个文件）已于 1.9.12 归档、3.3.2 冗余清理中删除，仅存于 Git 历史。根 `includes/` 仅保留自动加载、核心函数、助手类与已分区的函数桩等活文件（见 §2）。禁止恢复或重新引入 legacy 死代码。
 
 ---
 
@@ -79,8 +78,7 @@
 │   ├── tests/                    # PHPUnit 测试
 │   ├── composer.json / phpunit.xml.dist / phpcs.xml.dist
 │   ├── readme.txt / uninstall.php
-├── docs/                         # 项目文档（索引、任务、规范 specs/、提案 changes/、归档 archive/ 等）
-├── archive/                      # 只读历史代码归档
+├── docs/                         # 项目文档（索引、任务、规范 specs/、提案 changes/）
 ├── .github/                      # CONTRIBUTING.md、CI、PR/Issue 模板、社区健康文件、CODEOWNERS、dependabot
 ├── DEVELOPMENT.md  AGENTS.md
 ├── README.md  README.en.md  CHANGELOG.md  LICENSE
@@ -89,7 +87,7 @@
 ### 2.1 硬约束
 
 1. **`AdminKit/` 只放插件运行时必需文件**。文档、规范、项目级 README/CHANGELOG 一律放仓库根对应目录。
-2. **`archive/` 为只读归档**：不得 `require`、不得 `use`、不得复制回 `AdminKit/`；如需参考实现，在 `modules/` 中重写。
+2. **历史归档已清理**：不得恢复 legacy 死代码或复制回 `AdminKit/`；如需参考历史实现，以 Git 历史为准，在 `modules/` 中重写。
 3. 新增业务类一律落在 `includes/modules/{admin,core,utilities}/` 对应子目录，禁止在 `includes/` 根新增传统类文件。
 4. 目录名全小写；PHP 文件名全小写、连字符分隔；**禁止中文文件名之外混入空格或大写**。
 
@@ -247,7 +245,6 @@ class Dashboard {
 - 单人维护的日常小改动（含治理拆分）允许直接提交 `main`，但**每个提交必须可独立回滚**、必须通过 §7 自检清单、且提交后执行 `git push origin main` 同步远端。
 - 涉及公开 API、数据库结构、安全策略或大规模目录调整的变更，**必须**走 PR 流程（§7）。
 - 禁止强制推送 `main`；禁止在 `main` 上使用 `git reset --hard` 等破坏性操作。
-- 归档 `archive/` 不参与任何分支的构建与测试。
 
 ---
 
@@ -263,7 +260,7 @@ class Dashboard {
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
 - [ ] 写操作具备 nonce + capability 双校验；输出已转义；SQL 已 `prepare`
 - [ ] 文本域使用字面量 `'admin-kit'`（Plugin Check 不接受变量/常量透传；确需包装时在调用处 `phpcs:ignore` 并注明理由）
-- [ ] 未从 `archive/` 引用任何文件；未在 `AdminKit/` 放入非运行时文件
+- [ ] 未在 `AdminKit/` 放入非运行时文件
 - [ ] 版本号、`CHANGELOG.md`、README 版本标注一致（见 §9）
 - [ ] 提交信息符合 §5 格式；文档与代码同步更新
 
@@ -279,7 +276,7 @@ class Dashboard {
 
 ### 7.3 审查要点（Reviewer）
 
-- 拒绝：从 `archive/` 复制代码回运行时、类名含下划线、单文件 >200 行且未登记排除、缺少 nonce/权限校验、硬编码文本域、文档与代码版本不一致。
+- 拒绝：恢复已清理的 legacy 死代码、类名含下划线、单文件 >200 行且未登记排除、缺少 nonce/权限校验、硬编码文本域、文档与代码版本不一致。
 - 要求：拆分保持公开 API 不变；组合 trait 保持消费类零改动；新增 HTML 元素带语义化 `id`。
 
 ---
@@ -336,7 +333,7 @@ class Dashboard {
 
 1. 从根 `VERSION` 读取发布版本，并校验插件头 `Version:` 与 `ADMIN_KIT_VERSION` 同值；读取或校验失败即失败，不发布。
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
-3. `git archive` 打包 `AdminKit/` 为 `admin-kit-v<版本>.zip`（目录重命名为 `admin-kit`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`archive/`、`composer.*` 等非运行时文件）。
+3. `git archive` 打包 `AdminKit/` 为 `admin-kit-v<版本>.zip`（目录重命名为 `admin-kit`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`composer.*` 等非运行时文件）。
 4. 从 `CHANGELOG.md` 提取 `## [<版本>]` 段落，拼接安装说明、本版本变更与 Full Changelog，生成结构化 `release-body.md`；再用 `gh release create v<版本> --notes-file release-body.md` 创建 GitHub Release 并上传 zip。
 5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/admin-kit` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
@@ -362,11 +359,11 @@ class Dashboard {
 | 统一术语 | 含义 | 禁用/过时说法 |
 |----------|------|---------------|
 | 权威体系 / `modules/` 体系 | `AdminKit\Modules\*` 运行期唯一实现 | 「新模块化架构（推荐）」「双体系副本」 |
-| 归档层 / `archive/` | 1.9.12 归档的 legacy 死代码，只读 | 「旧架构类文件（向后兼容）」「传统层仍可用」 |
+| 归档层（历史） | 1.9.12 归档、3.3.2 已清理的 legacy 死代码，仅存于 Git 历史 | 「旧架构类文件（向后兼容）」「传统层仍可用」 |
 | 任务 trait | `*-tasks.php` 中按职责抽离的 trait | 「模块」「子模块」 |
 | 组合 trait | 原 trait 保留文件名、内部 `use` 子 trait 的范式 | 「二次拆分」「trait 套 trait」 |
 | 治理拆分 | 单文件 >200 行按职责拆 trait 的工作 | 「重构（泛指）」 |
-| 静态原型（历史） | `prototype/` 已于 1.11.1 删除，仅作为历史提案保留在 `docs/changes/plugin-prototype/` | 把 `prototype/` 写成现行目录 |
+| 静态原型（历史） | `prototype/` 已于 1.11.1 删除，历史提案已于 3.3.2 清理 | 把 `prototype/` 写成现行目录 |
 | 引导主文件 | `AdminKit/admin-kit.php` | 「核心类 Core」 |
 | 版本源 | 根 `VERSION`（派生：插件头 `Version:` + `ADMIN_KIT_VERSION`） | 「各文件各自维护版本号」 |
 

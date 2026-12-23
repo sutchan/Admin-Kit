@@ -3,7 +3,7 @@
 
 Usage:
   python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit \
-    --output docs/seo-after-20261207.json
+    --output .tmp/seo-check.json
 
 Exit code 0 means every check passed. GITHUB_TOKEN is optional but raises the
 API rate limit; unauthenticated calls may hit the 60-request/hour limit.

@@ -5,7 +5,7 @@
  * 验证 modules 子命名空间（modular，运行期唯一权威体系）的关键类均可被
  * autoloader 正确加载。历史上 modules/** 曾误写根命名空间，与根版同名类
  * 产生 FQCN 冲突（Cannot declare class fatal），本测试用于回归防护。
- * 注：根命名空间 legacy 类已于 1.9.12 归档至 archive/（运行期不加载），
+ * 注：根命名空间 legacy 类已于 1.9.12 归档、3.3.2 清理，
  * 相关断言随之移除。
  *
  * @package AdminKit

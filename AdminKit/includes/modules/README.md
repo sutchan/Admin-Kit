@@ -23,7 +23,7 @@ includes/modules/
 - 入口：`admin-kit.php` 在 `plugins_loaded` 钩子实例化 `AdminKit\Modules\Core\Classes\Core`。
 - `Core::init()` 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`；`includes/modules/core/classes/class-admin-kit-module-loader.php` 通过 `safe_init()` 按清单加载 `includes/modules/` 下的登记模块；**清单是 modules 运行期可达性的判定依据**。
 - 类文件由 `includes/autoload.php` 自动加载：类名 kebab-case 映射为 `class-admin-kit-<kebab>.php`，`Modules` 命名空间段映射到 `includes/modules/` 下对应目录。
-- 根 `includes/` 下的 legacy 旧类已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，**只读、不加载、不得引用**。
+- 根 `includes/` 下的 legacy 旧类已于 1.9.12 归档、3.3.2 清理，仅存于 Git 历史。
 
 ## 3. 添加新模块
 
@@ -53,6 +53,6 @@ includes/modules/
 2. 所有 AJAX/表单写操作：nonce + `current_user_can('manage_options')` 双校验。
 3. 输入 `sanitize_*`、输出 `esc_*`、SQL `$wpdb->prepare()`。
 4. 每个类与方法有 PHPDoc；关键逻辑用中文注释说明「为什么」。
-5. 新功能配套单元测试；不得从 `archive/` 复制代码回本目录。
+5. 新功能配套单元测试；不得恢复已清理的 legacy 代码。
 
 *模块结构自 1.8.0 引入，1.9.12 起定为运行期唯一权威体系（旧 `includes/` 根类于 1.9.12–1.9.13 归档）；版本变更见根 `CHANGELOG.md`。*

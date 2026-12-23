@@ -60,7 +60,7 @@
 2026-12-10 前，仓库名称为 `WP-Clean-Admin`（旧插件 brand 的遗留），本方案当时选择不改名。插件更名为 Admin Kit（slug `admin-kit`）后，仓库名与品牌、slug、Composer 包名、CI 打包目录不一致的问题必须收口，因此执行了改名：
 
 - 新名称 `Admin-Kit`：仓库页标题、Open Graph 标题、clone 地址与 Release 下载地址统一带品牌词；slug 层面（`admin-kit`）由插件、文本域与文档承担检索词。
-- 旧地址 `https://github.com/sutchan/WP-Clean-Admin` 由 GitHub 自动重定向，历史链接（`CHANGELOG.md`、`docs/archive/`、`docs/releases/`）不追溯改写。
+- 旧地址 `https://github.com/sutchan/WP-Clean-Admin` 由 GitHub 自动重定向，历史链接（`CHANGELOG.md`）不追溯改写；原 `docs/archive/` 与 `docs/releases/` 已随 3.3.2 冗余清理移除。
 - About 区同步更新：description 前置品牌名，Homepage 由已失效的 `admin_kit.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit#readme`。
 - Topics 增加 `admin-kit`，受 GitHub 20 个上限限制移除低检索价值的 `gpl-2`（许可证已在 README、`composer.json` 与 `readme.txt` 中声明）。
 - 仓库可见性、协作设置与发布流程不变；本地 `origin` 已指向新地址。
@@ -136,12 +136,12 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 
 ```bash
 python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit \
-  --output docs/seo-after-20261207.json
+  --output .tmp/seo-check.json
 ```
 
 退出码 0 表示全部检查项通过。检查项包括：公开状态、描述关键词、Topics 数量与必需词、Homepage 可访问性、许可证、Wiki 状态、README 章节与关键词、Release 说明长度、社区健康文件、`llms.txt` 与 `CITATION.cff`。
 
-2026-12-07 实跑：`17/17` 通过，退出码 `0`，报告见 [`docs/seo-after-20261207.json`](seo-after-20261207.json)。
+2026-12-07 实跑：`17/17` 通过，退出码 `0`；原报告 JSON 已随 3.3.2 冗余清理移除。
 
 ### 7.2 搜索可见性对比
 

@@ -3,6 +3,12 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [Unreleased]
+
+### 变更（Changed）
+
+- chore: 全仓冗余清理，移除 166 个受跟踪文件——无引用资源 `assets/hero-banner.svg`、跨仓库旧作业记录 `wp-worklog/2026-12-09.md`、过时文档与已结项提案（`docs/changes/`、`docs/releases/`、`docs/project.md`、`docs/spec-config.yaml`、`docs/spec-changelog.md`、`docs/seo-after-20261207.json`）及只读历史归档（`archive/legacy-includes-1.9.12/`、`docs/archive/`）；同步修正文档索引与归档约定。插件运行时代码与 CI 门禁不受影响，按项目规则纯文档/冗余清理不提升插件版本。
+
 ## [3.3.2] - 2026-12-23
 
 ### 文档（Docs）

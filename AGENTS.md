@@ -28,12 +28,11 @@
 
 | 内容 | 位置 |
 |------|------|
-| 工程文档、索引及规范/提案 | `docs/`（`specs/`、`changes/`、`archive/` 等） |
-| 只读 legacy 归档 | `archive/`（`legacy-includes-1.9.12/`） |
+| 工程文档、索引及规范 | `docs/`（`specs/`、`changes/`） |
 | 项目级文档 | `README.md`、`README.en.md`、`CHANGELOG.md`、`DEVELOPMENT.md`、`AGENTS.md`、`LICENSE`；唯一开发规范为 `.github/CONTRIBUTING.md` |
 | CI 与社区模板 | `.github/` |
 
-> **规则**：非插件运行时必需文件一律不得写入 `/AdminKit`；`archive/` 为只读归档，禁止 `require`、`use` 或复制回插件目录。
+> **规则**：非插件运行时必需文件一律不得写入 `/AdminKit`；历史归档与旧提案已于 3.3.2 清理，禁止恢复 legacy 死代码或复制回插件目录。
 
 ## 3. 项目概述
 
@@ -41,7 +40,7 @@
 
 - **运行期唯一权威体系**：`AdminKit\Modules\*`（`admin/` / `core/` / `utilities/`）
 - **入口**：`admin-kit.php` → `plugins_loaded` → `AdminKit\Modules\Core\Classes\Core::init`；Core 直接实例化并注册 `Security_Headers`、`Security_Hardening`、`Diagnostics_Health`，另实例化 `Module_Loader` 加载 `includes/modules/`
-- **归档层**：`includes/` 根下的 legacy 类（115 个文件）已于 1.9.12 归档至 `archive/legacy-includes-1.9.12/`，只读且运行期不加载、不引用
+- **历史归档**：`includes/` 根下的 legacy 类（115 个文件）已于 1.9.12 归档、3.3.2 冗余清理中删除，仅存于 Git 历史
 - 目标：清理后台冗余菜单与功能、优化加载性能、增强安全性、提供菜单定制、提供只读数据库概览
 
 **关键边界**：运行期不发送 CSP；GD 缺失时登录验证码钩子不注册，既不显示也不强制校验。2FA user meta 为 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret`；登录失败计数按 IP + 用户名并使用固定窗口 TTL，验证码 transient 按 IP + 浏览器指纹。数据库管理仅提供数据库体积、transients、孤立 postmeta/termmeta 的只读统计，不含备份、恢复或表优化。
@@ -52,18 +51,14 @@
 docs/
 ├── README.md              # 文档入口与编写元规范（§6 为规范/提案流程）
 ├── tasks.md / tasks-done.md # 当前任务 / 已完成任务与历史进度日志归档
-├── project.md             # 原 OpenSpec 项目上下文（1.9.17 历史快照）
-├── spec-config.yaml       # 原 OpenSpec 工具配置
-├── spec-changelog.md      # 规范文档自身变更记录（已停更）
 ├── specs/                 # 功能规范（已构建内容）
-│   ├── admin-cleanup/  api/  database-management/  diagnostics/
+│   ├── admin-cleanup/  admin-ui-customization/  api/  database-management/  diagnostics/
 │   ├── menu-customization/  performance-optimization/
 │   ├── permission-management/  plugin-architecture/  security-enhancement/
-├── changes/               # 变更提案（待处理）
-└── archive/               # 归档的规范文档与旧提案（只读）
+└── changes/               # 变更提案目录（当前为空，新增提案在此创建）
 ```
 
-> 版本变更历史以根 `CHANGELOG.md` 为唯一来源；`docs/spec-changelog.md` 仅记录规范文档自身历史调整，已停止维护。
+> 版本变更历史以根 `CHANGELOG.md` 为唯一来源；原规范文档变更记录已随 3.3.2 历史归档清理移除。
 
 ## 5. 工作流程
 
@@ -73,7 +68,7 @@ docs/
 2. 审批后在 `docs/specs/<功能>/` 建立/更新规范
 3. 按 `.github/CONTRIBUTING.md` §2–§5 实施代码变更（目录、命名、拆分、提交格式）
 4. 更新 `CHANGELOG.md`，必要时同步 `README.md` / `README.en.md`
-5. 归档变更提案至 `docs/archive/`
+5. 提案完成后移出 `docs/changes/`（历史归档已清理）
 
 ### 5.2 修改现有功能流程
 
@@ -93,7 +88,7 @@ docs/
 
 ### 6.1 命名与格式
 
-- `docs/specs/` 与 `docs/changes/` 下目录使用小写字母和连字符
+- `docs/specs/` 与 `docs/changes/` 下目录使用小写字母和连字符（提案目录当前为空）
 - 带日期的快照文档：`名称_YYYYMMDD.md`（如 `审计报告_20260808.md`）；历史文件保留原名不重命名
 - **OPENSPEC 标记已废止**，所有文档统一遵循 [`docs/README.md §2`](docs/README.md)，不得再使用 `<!-- OPENSPEC:START -->` / `<!-- OPENSPEC:END -->`
 - 每份文档须在首部标注适用基线版本与更新日期；版本号必须与根 `VERSION` 一致
@@ -110,7 +105,7 @@ docs/
 
 ### 6.3 术语一致性
 
-统一使用「权威体系 / `modules/` 体系」「归档层 / `archive/`」「任务 trait / 组合 trait」「治理拆分」「原型」「引导主文件」「版本源」；禁用「新模块化架构（推荐）」「双体系副本」「旧架构类文件（向后兼容）」等过时说法。完整术语表见 `.github/CONTRIBUTING.md` §10。
+统一使用「权威体系 / `modules/` 体系」「任务 trait / 组合 trait」「治理拆分」「原型」「引导主文件」「版本源」；禁用「新模块化架构（推荐）」「双体系副本」「旧架构类文件（向后兼容）」等过时说法。完整术语表见 `.github/CONTRIBUTING.md` §10。
 
 ## 7. 代码规范索引
 
@@ -133,7 +128,7 @@ docs/
 2. 类名禁止下划线（autoload 会产生双连字符文件名导致加载失败）。
 3. 本机无全局 PHP 时不得声称测试通过；临时便携运行时位于 `.tmp/php/php.exe`（不入库），可用于本地只读校验，仍以 CI 全绿为最终门禁，提交信息须标注「待 CI/PHP 环境验证」。
 4. 提交后按项目约定执行 `git push origin main` 同步远端。
-5. 不得修改或引用 `archive/` 内任何文件。
+5. 不得恢复已清理的历史归档或旧提案。
 
 ## 8. 核心功能域
 

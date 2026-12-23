@@ -19,7 +19,7 @@
 
 A default WordPress admin area contains a large number of low-adaptability elements (dashboard widgets, admin bar links, emoji, heartbeats, an open REST surface), and site administrators usually have to clean them up one by one using several plugins or scattered code snippets. Admin Kit (Admin Kit) consolidates **admin cleanup, performance optimization, login security, roles and permissions, and diagnostics** into a single plugin, avoiding the maintenance cost and conflict risk of stacking multiple plugins.
 
-The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `AdminKit\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-admin-kit-*.php` were archived into `archive/legacy-includes-1.9.12/` (read-only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **2.0.0** (root `VERSION` is the single source); the Chinese display name is 「Admin Kit」 and the English brand is Admin Kit.
+The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.13 settled the architecture (E-1): `AdminKit\Modules\*` is the single authoritative runtime system, and the dead legacy classes under the root `includes/class-admin-kit-*.php` were archived in 1.9.12 and removed in 3.3.2 (Git history only); 1.9.17 completed the settings-page asset extraction (E-2) and the >200-line file governance (A-3). The current version is **2.0.0** (root `VERSION` is the single source); the Chinese display name is 「Admin Kit」 and the English brand is Admin Kit.
 
 ## 2. Goals and Non-Goals
 
@@ -40,7 +40,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 - It currently provides **no REST API endpoints** (no `register_rest_route` in the runtime code); the external interface consists of **5 AJAX actions** on WordPress `admin-ajax.php` (save/reset/export/import for the menu customizer plus `admin_kit_dashboard_stats`), using the nonce field `_wpnonce`, action `admin_kit_ajax_nonce` and capability `manage_options`; see [`API接口文档.md`](API接口文档.md).
 - **No database backup, restore or table optimization** is provided: the dashboard offers read-only statistics only (database size, transients, orphaned postmeta/termmeta); older descriptions of backup/restore/table optimization are obsolete.
 - The runtime **does not send Content-Security-Policy**; the CAPTCHA registers no hooks and is not enforced when GD is unavailable, so users are never locked out.
-- The archive layer `archive/` is read-only, does not participate in the runtime and is never ported back into the plugin.
+- Historical archives were removed in 3.3.2; they do not participate in the runtime and must not be restored into the plugin.
 
 ## 3. Technology Stack
 
@@ -79,7 +79,7 @@ flowchart TD
 | Constant definitions | `AdminKit/admin-kit.php:23-26` | `ADMIN_KIT_VERSION`, `ADMIN_KIT_PLUGIN_DIR`, `ADMIN_KIT_PLUGIN_URL`, `ADMIN_KIT_TEXT_DOMAIN` |
 | Autoload registration | `admin-kit.php:29-31`, `includes/autoload.php:32-105` | PSR-4 mapping for the module classes and `AdminKit\AJAX\Settings`; fallback loader at `:40-60` |
 | Initialization hook | `admin-kit.php:70-101` | `plugins_loaded` → `admin_kit_init()`: loads the textdomain (`:76`) and instantiates `Core::getInstance()` (`:81-83`); exceptions are logged |
-| Core assembly | `modules/core/classes/class-admin-kit-core.php:97-112` | Includes core functions and default settings; `Core::init()` **directly instantiates and registers** `Security_Headers`, `Security_Hardening`, `Diagnostics_Health` (each gated by its settings), then `Module_Loader` loads `modules/`; never loads `archive/` legacy code |
+| Core assembly | `modules/core/classes/class-admin-kit-core.php:97-112` | Includes core functions and default settings; `Core::init()` **directly instantiates and registers** `Security_Headers`, `Security_Hardening`, `Diagnostics_Health` (each gated by its settings), then `Module_Loader` loads `modules/`; never loads legacy code |
 | Module loading | `modules/core/classes/class-admin-kit-module-loader.php:90-120` | `safe_init()` catches `Throwable`; order: `Settings` → `Error_Handler` → `Dashboard/Menu_Manager/Menu_Customizer/Permissions/User_Roles/Login` → `Cache/Helpers/i18n/Resources` |
 | Activation / deactivation | `admin-kit.php` | Activation merges the default settings and calls `flush_rewrite_rules()`; deactivation only flushes; no data is deleted |
 | Uninstall | `uninstall.php` | Deletes `admin_kit_*` options/transients/usermeta; clears WP-Cron events and the file cache directory (`uploads/admin-kit-cache`); since 1.10.7 all DELETE statements use `$wpdb->prepare()` |

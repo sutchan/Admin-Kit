@@ -2,7 +2,7 @@
 /**
  * Admin Kit 扩展示例（T016）
  *
- * 演示基于 Extension_API（规范阶段，见 ../docs/changes/规范改进与功能增强计划/specs/extension-api/spec.md）
+ * 演示基于 Extension_API（历史提案已于 3.3.2 清理，见 ../docs/api-reference.md）
  * 与现有公开接口的第三方扩展写法：
  *  - 通过 admin_kit_update_settings 过滤器干预设置入库
  *  - 复用 Helpers 的错误响应结构与日志

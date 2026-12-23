@@ -1,6 +1,6 @@
 # 管理工具箱项目进度快照
 
-> **适用基线**：3.3.2　|　**更新日期**：2026-12-22　|　**状态**：现行快照（进度与风险速览）
+> **适用基线**：3.3.2　|　**更新日期**：2026-12-23　|　**状态**：现行快照（进度与风险速览）
 > 本文面向团队成员快速了解当前进展与风险点；完整任务明细以 [`tasks.md`](tasks.md) 与 [`tasks-done.md`](tasks-done.md) 为准，版本变更历史以根 [`CHANGELOG.md`](../CHANGELOG.md) 为准。
 
 ## 目录
@@ -14,7 +14,7 @@
 
 ## 1. 已完成事项
 
-当前版本 **3.3.1**（`VERSION` 单一来源，待推送；中文显示名「管理工具箱」进入本版）。上一版本 3.3.0（HEAD `0eaab44`，已推送 `origin/main`）；`d65961f` 的 CI run [51063666717](https://github.com/sutchan/Admin-Kit/actions/runs/51063666717) 与 Release run [51064097270](https://github.com/sutchan/Admin-Kit/actions/runs/51064097270) 均成功、`v3.3.0` Release `admin-kit-v3.3.0.zip`（289582 字节）已发布；含「管理工具箱」中文名的 `0eaab44` 的 CI run [51086256622](https://github.com/sutchan/Admin-Kit/actions/runs/51086256622) 与 Release run [51086667819](https://github.com/sutchan/Admin-Kit/actions/runs/51086667819) 均成功，但 `release.yml` 幂等闸门使该 Release 复用 `d65961f` 的旧包（不含中文名）；按 D-14 升 patch 至 3.3.1 以产出含中文名的新包，待推送触发新 CI/Release。历史发布：3.2.5（Release run [51036088611](https://github.com/sutchan/Admin-Kit/actions/runs/51036088611)，`admin-kit-v3.2.5.zip` 287590 字节）、3.2.4（Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854)，`admin-kit-v3.2.4.zip` 287372 字节）。
+当前版本 **3.3.2**（`VERSION` 单一来源，待推送；补齐 `readme.txt` 变更记录与中文安装入口，中文显示名「管理工具箱」继续包含）。上一版本 3.3.1（`e4a806d`，已推送 `origin/main`）：CI run [51091188845](https://github.com/sutchan/Admin-Kit/actions/runs/51091188845) 与 Release run [51091681027](https://github.com/sutchan/Admin-Kit/actions/runs/51091681027) 均成功，`v3.3.1` Release `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」中文名）已发布，官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note；因 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口仍写「设置 > Admin Kit」，按 D-15 升 patch 至 3.3.2 重发。历史：`0eaab44` 的 CI run [51086256622](https://github.com/sutchan/Admin-Kit/actions/runs/51086256622) 与 Release run [51086667819](https://github.com/sutchan/Admin-Kit/actions/runs/51086667819) 均成功，但 `release.yml` 幂等闸门使 `v3.3.0` 复用 `d65961f` 的旧包（不含中文名）；更早发布：3.2.5（Release run [51036088611](https://github.com/sutchan/Admin-Kit/actions/runs/51036088611)，`admin-kit-v3.2.5.zip` 287590 字节）、3.2.4（Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854)，`admin-kit-v3.2.4.zip` 287372 字节）。
 
 | 阶段 | 版本 / 时间 | 关键成果 | 状态 |
 |------|-------------|----------|------|
@@ -32,24 +32,24 @@
 | 全功能与 UI 实测、两处缺陷修复 | 3.2.5（2026-12-22） | WordPress 7.1.5 + SQLite 真机全功能探针 22 项（服务端）+ 浏览器 UI 实测：9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；实测发现并修复两处缺陷——缓存批量 `DELETE` 未失效 `alloptions`（修复后探针 22/22）、工具栏 `#` 占位 URL 的 `type="url"` 阻断整表提交 | 已完成 |
 | 破坏性操作二次确认机制 | 3.3.0（2026-12-22） | 为菜单重置、隐藏全部、自定义菜单项/工具栏节点删除、管理员重置他人 2FA 增加原生 confirm 警告；独立不可逆 action（重置/导入/2FA）服务端强制 `admin_kit_confirm` / `admin_kit_two_factor_confirm` 校验，取消或缺参不执行；浏览器 CDP 实测 6 类操作取消/确认分支全部符合预期 | 已完成 |
 
-**当前质量基线（3.3.1，2026-12-22 实测；沿用 3.3.0 门禁）**：PHPUnit **192 tests / 1529 assertions**（含破坏性确认 5 例）、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.0）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**。
+**当前质量基线（3.3.2，2026-12-23 实测；沿用 3.3.1 门禁）**：PHPUnit **192 tests / 1529 assertions**（含破坏性确认 5 例）、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.2）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**、官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link）。
 
 ## 2. 进行中事项
 
 | 编号 | 事项 | 负责人 | 计划完成 | 当前进展 | 状态 |
 |------|------|--------|----------|----------|------|
-| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | **D-11 终检通过、D-12/D-13/D-14 已决策**：`d65961f` 的 CI run `51063666717` 与 Release run `51064097270` 全绿、`admin-kit-v3.3.0.zip`（289582 字节）已发布，但不含随后新增的「管理工具箱」中文名；用户选定先推送 `192e7a0` + `0eaab44`（已完成），但幂等闸门使 `0eaab44` 的 CI/Release 复用旧包，按 D-14 升 patch 至 3.3.1；待推送触发新 CI/Release 并由用户手动上传 `admin-kit-v3.3.1.zip` 提交审核（提交前按新包复核 Plugin Check / Readme Validator / `Stable tag: 3.3.1`；提交页需 `xepin` 账号登录，Donate link 按 D-11 留空） | 进行中 |
+| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | **D-11 终检通过、D-12~D-15 已决策**：`d65961f` 的 `v3.3.0` 不含中文名；按 D-14 升 3.3.1 已推送 `e4a806d` 并发布 `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」），官方 Plugin Check / Readme Validator 终检通过；因 `readme.txt` 变更记录停在 3.2.4 且中文入口未同步，按 D-15 补齐并升 3.3.2；待推送触发新 CI/Release 并由用户手动上传 `admin-kit-v3.3.2.zip` 提交审核（提交前按新包复核 Plugin Check / Readme Validator / `Stable tag: 3.3.2`；提交页需 `xepin` 账号登录，Donate link 按 D-11 留空） | 进行中 |
 | B-T015 | 视频教程 EP1–EP5 录制与剪辑 | Tanox | 2027-01-31 | 脚本与分镜已交付，录制资源未就位；**决策 D-04：维持阻塞，限期补资源** | 阻塞 |
 
 > 当前未完成 **2 项**（P0 × 0 / P1 × 1 / P2 × 1），**无逾期项**。VERIFY-006、VERIFY-008 已于 2026-12-20 复核归档（见 `tasks-done.md §二十九/§三十`）。外部审核与资源到位前不作虚假完成标记。
 
 ## 3. 下一步计划
 
-1. **推送 3.3.1、等新 CI/Release 后完成 WPORG-001 首发提交（D-11 终检、D-14 版本口径）**
-   - 推送 3.3.1 并确认新 CI / Release run 全绿、发布 `v3.3.1`（`admin-kit-v3.3.1.zip`，含「管理工具箱」中文名；`v3.3.0` 保留为不含中文名的历史版本）。
+1. **推送 3.3.2、等新 CI/Release 后完成 WPORG-001 首发提交（D-11 终检、D-15 版本口径）**
+   - 推送 3.3.2 并确认新 CI / Release run 全绿、发布 `v3.3.2`（`admin-kit-v3.3.2.zip`，含「管理工具箱」中文名与补齐至 3.3.2 的 `readme.txt`；`v3.3.1` 与 `v3.3.0` 保留为历史版本）。
    - 打开 https://wordpress.org/plugins/developers/add/ 并用 `xepin` 账号登录。
-   - 上传 `admin-kit-v3.3.1.zip`（来自 [v3.3.1 Release](https://github.com/sutchan/Admin-Kit/releases/tag/v3.3.1)）；文件名保持 `admin-kit-v3.3.1.zip`。
-   - 填表核对：Plugin Name `Admin Kit`、slug `admin-kit`、`Contributors: xepin`、`Stable tag: 3.3.1`、`Tested up to: 7.2`；Donate link 按 D-11 留空（该 note 不影响审核）。
+   - 上传 `admin-kit-v3.3.2.zip`（来自 [v3.3.2 Release](https://github.com/sutchan/Admin-Kit/releases/tag/v3.3.2)）；文件名保持 `admin-kit-v3.3.2.zip`。
+   - 填表核对：Plugin Name `Admin Kit`、slug `admin-kit`、`Contributors: xepin`、`Stable tag: 3.3.2`、`Tested up to: 7.2`；Donate link 按 D-11 留空（该 note 不影响审核）。
    - 确认发布包顶层含 `admin-kit.php` / `readme.txt` / `uninstall.php` / `assets` / `includes` / `languages`，无 `tests/` / `vendor/` / `tools/`。
    - 提交后记录审核状态并反馈，由我更新 `tasks.md` / `STATE.md` 并归档 WPORG-001。
    - 审核通过后配置仓库 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与变量 `WPORG_ENABLED=true`，后续版本由 `release.yml` 的 `wporg` job 自动同步。
@@ -113,5 +113,6 @@
 | 1.5 | 3.3.0 | 2026-12-22 | Tanox | 校准 3.3.0 已推送状态与最新发布版本 3.2.5；WPORG-001 提交目标改为 3.3.0（待 CI 通过）；登记浏览器 CDP 对 6 类破坏性操作的实测结论；修正实测数字（PHPCS 197 / lint 201 / 语言包 319）；纯文档变更不提升插件版本 |
 | 1.6 | 3.3.0 | 2026-12-22 | Tanox | 登记 `d65961f` 与 `0eaab44`（中文名「管理工具箱」）的 CI/Release 全绿（run `51086256622` / `51086667819`）及 `release.yml` 幂等闸门复用旧包的发现 |
 | 1.7 | 3.3.1 | 2026-12-22 | Tanox | 按 D-14 升 patch 至 3.3.1 以产出含中文名的新 Release；WPORG-001 提交目标版本改为 3.3.1；质量基线沿用 3.3.0 门禁 |
+| 1.8 | 3.3.2 | 2026-12-23 | Tanox | 登记 3.3.1 已推送发布（CI `51091188845` / Release `51091681027`）与官方终检结果；按 D-15 补齐 `readme.txt` 变更记录与中文安装入口并升 3.3.2 重发；WPORG-001 提交目标改为 3.3.2 |
 
 *本快照随迭代更新；任务状态以 `docs/tasks.md` 为准。*

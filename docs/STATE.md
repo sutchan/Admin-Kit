@@ -28,7 +28,7 @@
 | 进度审查与口径校正 | 2026-12-18 | 审查报告与决策登记（D-04 / D-06 / D-07）；`tasks.md` 版本、覆盖率与表格口径修正 | 已完成 |
 | WordPress 官方工具复核 | 2026-12-18 | WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**；WP-CLI + SQLite 运行时功能探针 **15/15 通过**：设置页 9 tabpanel / 50 字段、保存与数值钳制、能力开关、7 个 AJAX 钩子、Metabox / 工具栏清洗、菜单保存、2FA 恢复码、诊断、仪表盘与安全过滤；测试写入的选项与 user meta 均已恢复 | 已完成 |
 | 委派保存、能力守卫与缓存清理批量化 | 3.2.2–3.2.4（2026-12-20） | FIX-SAVE-001（挂载 `option_page_capability_admin-kit` 修复委派账号保存）、REFACTOR-021（capability 函数拆文件）、3.2.3 两处面板守卫改按委派能力判定、3.2.4 缓存清理改 `DELETE ... IN` 批量 + `option_id` 游标（10000 条过期清理 17049 ms → 934 ms） | 已完成 |
-| 多站点与大表实证 | 2026-12-20 | VERIFY-006 子目录多站点（`.tmp/ms-runtime` 两站点）逐站配置与卸载残留复核通过；VERIFY-008 万级数据（`.tmp/big-runtime`）压测基线通过并驱动 3.2.4 批量化 | 已完成 |
+| 多站点与大表实证 | 2026-12-20 | VERIFY-006 子目录多站点（`.tmp/ms-runtime` 两站点，历史实证环境已清理）逐站配置与卸载残留复核通过；VERIFY-008 万级数据（`.tmp/big-runtime`，历史实证环境已清理）压测基线通过并驱动 3.2.4 批量化 | 已完成 |
 | 全功能与 UI 实测、两处缺陷修复 | 3.2.5（2026-12-22） | WordPress 7.1.5 + SQLite 真机全功能探针 22 项（服务端）+ 浏览器 UI 实测：9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；实测发现并修复两处缺陷——缓存批量 `DELETE` 未失效 `alloptions`（修复后探针 22/22）、工具栏 `#` 占位 URL 的 `type="url"` 阻断整表提交 | 已完成 |
 | 破坏性操作二次确认机制 | 3.3.0（2026-12-22） | 为菜单重置、隐藏全部、自定义菜单项/工具栏节点删除、管理员重置他人 2FA 增加原生 confirm 警告；独立不可逆 action（重置/导入/2FA）服务端强制 `admin_kit_confirm` / `admin_kit_two_factor_confirm` 校验，取消或缺参不执行；浏览器 CDP 实测 6 类操作取消/确认分支全部符合预期 | 已完成 |
 
@@ -68,7 +68,7 @@
 
 | 事项 | 说明 |
 |------|------|
-| 缺失测试环境 | 本机已有 WordPress 7.2 + SQLite 运行时与子目录多站点网络（`.tmp/ms-runtime`，VERIFY-006 已实证）；仍缺 MySQL 5.6（大表场景由 `.tmp/big-runtime` 万级数据集覆盖；VERIFY-008 已归档） |
+| 缺失测试环境 | 本机历史实证使用 WordPress 7.2 + SQLite 运行时与子目录多站点网络（`.tmp/ms-runtime`，VERIFY-006 已实证，临时运行时已清理）；仍缺 MySQL 5.6（大表场景由 `.tmp/big-runtime` 万级数据集覆盖；VERIFY-008 已归档，临时运行时已清理） |
 | 本机 PHP | 无全局 PHP 时使用 `.tmp/php/php.exe`（不入库）做只读校验；最终以 CI 全绿为门禁 |
 | GitHub 访问 | 本机直连 `github.com:443` 常超时，fetch/push 需临时传入代理 `git -c http.proxy=http://192.168.10.100:20172 -c https.proxy=http://192.168.10.100:20172`（不改全局 git config） |
 | 桌面运行时 | 本机 WordPress + SQLite 仅适合冒烟与回归，不等同于 MySQL 行为；多站点仅覆盖子目录 + SQLite（子域模式未测） |

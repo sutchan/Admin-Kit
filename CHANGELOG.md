@@ -7,6 +7,8 @@
 
 ### 变更（Changed）
 
+- docs: 校准 `docs/README.md` / `README.en.md` 中 `tasks.md` 的未完成任务数为 2 项；将 `docs/wiki/` 六份页面源文件从 2.0.0 基线更新至 3.3.2（中文显示名「管理工具箱」、设置入口、9 Tab / 48 字段与 3.3.2 包名）；清理 `.tmp/` 历史大体积临时运行时与压缩包（保留便携 PHP `.tmp/php/php.exe`）；登记 B-T015 参考截图须随录制刷新为 3.3.2 界面（纯文档变更，不 bump 插件版本）。
+
 - chore: 全仓冗余清理，移除 166 个受跟踪文件——无引用资源 `assets/hero-banner.svg`、跨仓库旧作业记录 `wp-worklog/2026-12-09.md`、过时文档与已结项提案（`docs/changes/`、`docs/releases/`、`docs/project.md`、`docs/spec-config.yaml`、`docs/spec-changelog.md`、`docs/seo-after-20261207.json`）及只读历史归档（`archive/legacy-includes-1.9.12/`、`docs/archive/`）；同步修正文档索引与归档约定。插件运行时代码与 CI 门禁不受影响，按项目规则纯文档/冗余清理不提升插件版本。
 
 ## [3.3.2] - 2026-12-23

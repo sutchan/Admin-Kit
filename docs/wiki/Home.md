@@ -1,9 +1,9 @@
 # Admin Kit Wiki
 
-> **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 首页
-> 中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为 **设置 > Admin Kit / Admin Kit**。
+> **适用基线**：3.3.2　|　**更新日期**：2026-12-23　|　**状态**：Wiki 首页
+> 中文显示名为「管理工具箱」，英文品牌为 Admin Kit；设置入口为 **设置 > 管理工具箱**（英文界面 Settings > Admin Kit）。
 
-Admin Kit 是一个开源的 WordPress 后台清理、菜单管理与安全加固插件。当前版本 **2.0.0**，支持 WordPress 5.0+ 与 PHP 7.4+，许可证为 GPL-2.0-or-later。
+Admin Kit 是一个开源的 WordPress 后台清理、菜单管理与安全加固插件。当前版本 **3.3.2**，支持 WordPress 5.0+ 与 PHP 7.4+，许可证为 GPL-2.0-or-later。
 
 ## 快速导航
 
@@ -20,7 +20,7 @@ Admin Kit 解决 WordPress 后台菜单杂乱、默认组件过多、登录入�
 
 ## 核心能力
 
-- 后台菜单拖拽排序、上下移动、顶级菜单与子菜单显示/隐藏（Menu Tab 独立渲染）。
+- 后台菜单拖拽排序、上下移动、顶级菜单与子菜单显示/隐藏（Menu Tab 独立渲染）；按角色定制后台外观、Metabox、管理工具栏与侧边菜单（`ui` Tab）。
 - 管理工具栏、仪表盘小工具、WordPress 标志、前台管理工具栏清理。
 - 表情符号、oEmbed、Heartbeat 性能选项与内置缓存层（TTL 60–86400 秒，默认 3600）。
 - 隐藏 WordPress 版本、禁用 XML-RPC、限制匿名 REST API；权限项位于 `permissions.*`，包括限制后台访问与限制指定页面。

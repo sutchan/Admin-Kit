@@ -1,9 +1,9 @@
 # 配置说明
 
-> **适用基线**：2.0.0　|　**更新日期**：2026-12-10　|　**状态**：Wiki 配置页
-> 中文显示名为「Admin Kit」，英文品牌为 Admin Kit；设置入口为 **设置 > Admin Kit / Admin Kit**。
+> **适用基线**：3.3.2　|　**更新日期**：2026-12-23　|　**状态**：Wiki 配置页
+> 中文显示名为「管理工具箱」，英文品牌为 Admin Kit；设置入口为 **设置 > 管理工具箱**（英文界面 Settings > Admin Kit）。
 
-设置页共八个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`。其中 `menu` 为独立渲染的菜单管理界面，不属于 settings section；其余七个设置 Tab 合计 33 个字段。
+设置页共九个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`、界面定制 `ui`。其中 `menu` 为独立渲染的菜单管理界面，不属于 settings section；其余八个设置 Tab 合计 48 个字段（Access 7 / Login 7，Security 4）。
 
 ## 常规
 
@@ -48,6 +48,10 @@
 - 六项检查：`php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`。
 - 设置严重级别过滤与后台提示（`diagnostics.severity_filter` / `show_warnings`）。
 - 自动诊断结果缓存 12 小时；`captcha_gd_missing` 仅提示 GD 缺失与验证码校验被跳过。
+
+## 界面定制
+
+- 按角色作用域定制后台外观、Metabox、管理工具栏节点与侧边菜单高级交互（`ui` Tab）；破坏性操作提供原生二次确认与服务端确认参数校验。
 
 ## 数据库与 AJAX 边界
 

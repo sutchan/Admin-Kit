@@ -2,7 +2,7 @@
  * Admin Kit — Admin UI shared AJAX helper
  *
  * @package AdminKit
- * @version 3.3.1
+ * @version 3.3.2
  */
 (function ($) {
     'use strict';

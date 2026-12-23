@@ -2,7 +2,7 @@
 
 > WordPress 后台清理、菜单管理、性能取舍、安全加固与站点诊断插件——更少的后台干扰，更清晰、更快、更可控的管理体验。
 
-**版本 3.3.1**
+**版本 3.3.2**
 
 [![Version](https://img.shields.io/github/v/release/sutchan/Admin-Kit?label=version&sort=semver)](https://github.com/sutchan/Admin-Kit/releases)
 [![CI](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/sutchan/Admin-Kit/actions/workflows/ci.yml)
@@ -74,7 +74,7 @@
 |------|------|
 | 插件名称 | 管理工具箱（中文显示名为「管理工具箱」） |
 | 插件 Slug | `admin-kit` |
-| 当前版本 | 3.3.1 |
+| 当前版本 | 3.3.2 |
 | 许可证 | GPL-2.0-or-later |
 | 最低环境 | WordPress 5.0+、PHP 7.4+、MySQL 5.6+（随 WordPress 5.0 要求） |
 | 已验证环境 | WordPress 7.2（本地集成测试）；PHP 7.4–8.3（CI 矩阵） |
@@ -364,7 +364,7 @@ php tools/version-sync.php --write  # 从 VERSION 写入派生声明
 
 - 产品名：Admin Kit；中文显示名：管理工具箱；插件 slug：`admin-kit`。
 - 许可证：GPL-2.0-or-later；仓库：https://github.com/sutchan/Admin-Kit 。
-- 截至本页更新，当前版本 3.3.1，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
+- 截至本页更新，当前版本 3.3.2，支持 WordPress 5.0+ 与 PHP 7.4+，已在 WordPress 7.2 验证。
 - 能力关键词：WordPress 后台清理、后台菜单管理、菜单排序与显示隐藏、管理工具栏清理、仪表盘清理、后台界面定制、角色作用域、表情符号禁用、oEmbed 禁用、Heartbeat 限制、内置缓存、XML-RPC 禁用、REST API 限制、登录验证码、登录失败锁定、TOTP 两步验证、站点健康诊断。
 - 设置结构：9 个页签（常规、菜单、清理、性能、访问控制、安全、登录、诊断、界面定制），50 个字段，存储在 `admin_kit_*` 选项下。
 - 默认状态：仪表盘概览小工具与诊断面板可用；后台清理、表情符号/oEmbed/Heartbeat、内置缓存、版本号隐藏、XML-RPC 禁用、REST 限制、访问控制、登录验证码、失败锁定与两步验证默认关闭。

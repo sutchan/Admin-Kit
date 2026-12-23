@@ -3,6 +3,16 @@
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
 > 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
+## [3.3.2] - 2026-12-23
+
+### 文档（Docs）
+
+- docs(wporg): `AdminKit/readme.txt` 补齐 3.2.5 / 3.3.0 / 3.3.1 的 `== Changelog ==` 条目与 3.3.0 的 `== Upgrade Notice ==`，使提交包说明与 `CHANGELOG.md` 对齐；Installation 中文入口由「设置 > Admin Kit」修正为「设置 > 管理工具箱」。
+
+### 说明（Notes）
+
+- 3.3.1 官方终检通过（Plugin Check `No errors found`；官方 Readme Validator 0 error / 0 warning / 1 note，仅 Donate link，按 D-11 留空）；终检发现 `readme.txt` 变更记录滞后于 3.2.4 且中文入口未同步。按用户决策（D-15）升 patch 至 3.3.2，以绕过 `release.yml` 幂等闸门、产出含完整说明的新 Release 包，不改写已发布的 `v3.3.1`。
+
 ## [3.3.1] - 2026-12-22
 
 ### 变更（Changed）

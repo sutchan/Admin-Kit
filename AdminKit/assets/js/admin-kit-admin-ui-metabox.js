@@ -2,7 +2,7 @@
  * Admin Kit — Metabox manager UI
  *
  * @package AdminKit
- * @version 3.3.1
+ * @version 3.3.2
  */
 (function ($) {
     'use strict';

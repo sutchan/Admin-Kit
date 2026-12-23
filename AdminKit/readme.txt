@@ -4,7 +4,7 @@ Tags: admin, cleanup, performance, security, menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.3.1
+Stable tag: 3.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,7 @@ https://github.com/sutchan/Admin-Kit
 
 1. Upload the `admin-kit` folder to the `/wp-content/plugins/` directory.
 2. Activate "Admin Kit" through the "Plugins" menu in WordPress.
-3. Open Settings > Admin Kit (Chinese UI: 设置 > Admin Kit), review the defaults, and enable the options you need.
+3. Open Settings > Admin Kit (Chinese UI: 设置 > 管理工具箱), review the defaults, and enable the options you need.
 
 == Screenshots ==
 
@@ -79,6 +79,23 @@ All options, transients, user meta, scheduled events and log/cache directories a
 removed when the plugin is uninstalled.
 
 == Changelog ==
+
+= 3.3.2 =
+* Docs: readme.txt changelog brought up to date with 3.2.5, 3.3.0 and 3.3.1; the Chinese installation entry now matches the Chinese display name (管理工具箱).
+
+= 3.3.1 =
+* i18n(zh_CN): the Chinese display name is now 管理工具箱 (zh_CN.po and MO for msgid "Admin Kit"); compound strings, the English brand, plugin header Plugin Name and slug admin-kit are unchanged.
+* Docs: 18 Chinese documents aligned to the new display name while preserving English branding, historical rename records and technical identifiers.
+
+= 3.3.0 =
+* Feature: destructive actions now show an explicit warning and require secondary confirmation via native window.confirm, stating the consequences and irreversibility; cancelling aborts the action. Covers menu reset, hide all menus, custom menu item deletion, toolbar node deletion and administrator reset of another user's 2FA.
+* Security: standalone irreversible actions (menu reset / settings import / 2FA reset) also require an explicit server-side confirmation parameter (admin_kit_confirm=1 or admin_kit_two_factor_confirm=1); requests without confirmation are rejected without changing data.
+* Tested: PHPUnit 192 tests / 1529 assertions; i18n catalogs synchronized at 319 entries.
+
+= 3.2.5 =
+* Fix: database cache batch DELETE now invalidates the alloptions object cache, so get_option() in the same request no longer returns deleted cache entries.
+* Fix: admin toolbar href inputs use type="text" instead of type="url", so # placeholder values do not trigger browser validation that blocks the entire settings form; URLs remain sanitized server-side with esc_url_raw().
+* Tested: PHPUnit 187 tests / 1515 assertions.
 
 = 3.2.4 =
 * Performance: database cache clearing now deletes in batches with one DELETE ... WHERE option_name IN (...) per 500 entries instead of one delete_option() per entry, cutting database round-trips from O(entries) to O(entries/500).
@@ -168,6 +185,9 @@ For older releases and the full changelog, see CHANGELOG.md in the plugin reposi
 https://github.com/sutchan/Admin-Kit/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 3.3.0 =
+Destructive actions now require explicit secondary confirmation before they run. Existing settings are preserved; no manual migration required.
 
 = 3.2.0 =
 New Admin UI tab adds role-scoped appearance controls, Metabox Manager, Admin Toolbar customizer and advanced menu interactions. Existing settings are preserved; open the Dashboard or a post editor once to discover Metaboxes.

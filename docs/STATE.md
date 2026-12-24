@@ -1,6 +1,6 @@
 # 管理工具箱项目进度快照
 
-> **适用基线**：3.3.2　|　**更新日期**：2026-12-23　|　**状态**：现行快照（进度与风险速览）
+> **适用基线**：3.3.2　|　**更新日期**：2026-12-24　|　**状态**：现行快照（进度与风险速览）
 > 本文面向团队成员快速了解当前进展与风险点；完整任务明细以 [`tasks.md`](tasks.md) 与 [`tasks-done.md`](tasks-done.md) 为准，版本变更历史以根 [`CHANGELOG.md`](../CHANGELOG.md) 为准。
 
 ## 目录
@@ -31,8 +31,9 @@
 | 多站点与大表实证 | 2026-12-20 | VERIFY-006 子目录多站点（`.tmp/ms-runtime` 两站点，历史实证环境已清理）逐站配置与卸载残留复核通过；VERIFY-008 万级数据（`.tmp/big-runtime`，历史实证环境已清理）压测基线通过并驱动 3.2.4 批量化 | 已完成 |
 | 全功能与 UI 实测、两处缺陷修复 | 3.2.5（2026-12-22） | WordPress 7.1.5 + SQLite 真机全功能探针 22 项（服务端）+ 浏览器 UI 实测：9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；实测发现并修复两处缺陷——缓存批量 `DELETE` 未失效 `alloptions`（修复后探针 22/22）、工具栏 `#` 占位 URL 的 `type="url"` 阻断整表提交 | 已完成 |
 | 破坏性操作二次确认机制 | 3.3.0（2026-12-22） | 为菜单重置、隐藏全部、自定义菜单项/工具栏节点删除、管理员重置他人 2FA 增加原生 confirm 警告；独立不可逆 action（重置/导入/2FA）服务端强制 `admin_kit_confirm` / `admin_kit_two_factor_confirm` 校验，取消或缺参不执行；浏览器 CDP 实测 6 类操作取消/确认分支全部符合预期 | 已完成 |
+| 冗余注释清理与 PHPCS 注释规则放宽 | 2026-12-24（不升版本，记 `CHANGELOG [Unreleased]`） | 93 个 PHP 文件删除 882 行（442 行模板摘要 + 440 行多余空行）、精简 447 行 `@param ... 参数说明.` 占位；`AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 防空 docblock；全量验收绿灯 | 已完成 |
 
-**当前质量基线（3.3.2，2026-12-23 实测；沿用 3.3.1 门禁）**：PHPUnit **192 tests / 1529 assertions**（含破坏性确认 5 例）、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.2）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**、官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link）。
+**当前质量基线（3.3.2，2026-12-24 实测；沿用 3.3.1 门禁）**：PHPUnit **192 tests / 1529 assertions**（含破坏性确认 5 例）、PHPCS **197 文件 0 error / 0 warning**（已放宽两条注释占位规则）、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.2）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**、官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link）。
 
 ## 2. 进行中事项
 

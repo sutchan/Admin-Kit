@@ -49,8 +49,6 @@ class Settings_Fields {
         return self::$instance;
     }
     /**
-     * Constructor
-     *
      * @return void
      */
     public function __construct() {

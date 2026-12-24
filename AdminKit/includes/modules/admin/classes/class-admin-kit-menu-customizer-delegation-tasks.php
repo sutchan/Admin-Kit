@@ -33,8 +33,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Customize admin menu (delegated)
-     *
      * @return void
      */
     public function customize_admin_menu(): void {
@@ -42,8 +40,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Customize admin bar (delegated)
-     *
      * @return void
      */
     public function customize_admin_bar(): void {
@@ -51,8 +47,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Get menu customizer settings (delegated)
-     *
      * @return array
      */
     public function get_settings(): array {
@@ -60,9 +54,7 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Save menu customizer settings (delegated)
-     *
-     * @param array $settings 参数说明.
+     * @param array $settings
      * @return bool
      */
     public function save_settings( array $settings ): bool {
@@ -70,8 +62,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Reset menu customizer settings (delegated)
-     *
      * @return bool
      */
     public function reset_settings(): bool {
@@ -79,11 +69,9 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Create menu group (delegated)
-     *
-     * @param string $group_id 参数说明.
-     * @param string $group_name 参数说明.
-     * @param array  $menu_items 参数说明.
+     * @param string $group_id
+     * @param string $group_name
+     * @param array  $menu_items
      * @return bool
      */
     public function create_menu_group( $group_id, $group_name, $menu_items = array() ): bool {
@@ -91,9 +79,7 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Delete menu group (delegated)
-     *
-     * @param string $group_id 参数说明.
+     * @param string $group_id
      * @return bool
      */
     public function delete_menu_group( $group_id ): bool {
@@ -101,10 +87,8 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Update menu group (delegated)
-     *
-     * @param string $group_id 参数说明.
-     * @param array  $group_settings 参数说明.
+     * @param string $group_id
+     * @param array  $group_settings
      * @return bool
      */
     public function update_menu_group( $group_id, $group_settings ): bool {
@@ -112,8 +96,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Get menu group settings (delegated)
-     *
      * @return array
      */
     public function get_menu_groups(): array {
@@ -121,8 +103,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Get admin menu structure (delegated)
-     *
      * @return array
      */
     public function get_admin_menu_structure(): array {
@@ -130,8 +110,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Get admin bar structure (delegated)
-     *
      * @return array
      */
     public function get_admin_bar_structure(): array {
@@ -139,8 +117,6 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Export menu customizer settings (delegated)
-     *
      * @return array
      */
     public function export_settings(): array {
@@ -148,9 +124,7 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Import menu customizer settings (delegated)
-     *
-     * @param array $import_data 参数说明.
+     * @param array $import_data
      * @return bool
      */
     public function import_settings( array $import_data ): bool {
@@ -158,10 +132,8 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Apply menu order (delegated)
-     *
-     * @param array $menu 参数说明.
-     * @param array $menu_order 参数说明.
+     * @param array $menu
+     * @param array $menu_order
      * @return void
      */
     public function apply_menu_order( array &$menu, array $menu_order ): void {
@@ -169,10 +141,8 @@ trait MenuCustomizerDelegationTasks {
     }
 
     /**
-     * Apply menu groups (delegated)
-     *
-     * @param array $menu 参数说明.
-     * @param array $menu_groups 参数说明.
+     * @param array $menu
+     * @param array $menu_groups
      * @return void
      */
     public function apply_menu_groups( array &$menu, array $menu_groups ): void {

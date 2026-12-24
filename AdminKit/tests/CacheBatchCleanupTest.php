@@ -31,8 +31,6 @@ class CacheBatchCleanupTest extends TestCase {
     }
 
     /**
-     * 清理全局状态。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -51,8 +49,6 @@ class CacheBatchCleanupTest extends TestCase {
         return new class( $rows, $read_only ) {
 
             /**
-             * 表名。
-             *
              * @var string
              */
             public $options = 'wp_options';

@@ -24,8 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait LoginAttemptsTasks {
 
     /**
-     * Restrict login attempts (delegated)
-     *
      * @return void
      */
     public function restrict_login_attempts(): void {
@@ -33,11 +31,9 @@ trait LoginAttemptsTasks {
     }
 
     /**
-     * Check login attempts (delegated)
-     *
-     * @param object $user 参数说明.
-     * @param string $username 参数说明.
-     * @param string $password 参数说明.
+     * @param object $user
+     * @param string $username
+     * @param string $password
      * @return object
      */
     public function check_login_attempts( $user, $username, $password ) {
@@ -45,9 +41,7 @@ trait LoginAttemptsTasks {
     }
 
     /**
-     * Log failed login (delegated)
-     *
-     * @param string $username 参数说明.
+     * @param string $username
      * @return void
      */
     public function log_failed_login( $username ) {

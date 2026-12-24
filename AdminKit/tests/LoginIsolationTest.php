@@ -26,8 +26,6 @@ require_once __DIR__ . '/bootstrap.php';
 class LoginIsolationTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -43,8 +41,6 @@ class LoginIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -75,8 +71,6 @@ class LoginIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 test_captcha_transient_key_includes_browser_fingerprint。
-     *
      * @return void
      */
     public function test_captcha_transient_key_includes_browser_fingerprint(): void {
@@ -106,8 +100,6 @@ class LoginIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 test_captcha_code_is_not_overwritten_by_another_browser。
-     *
      * @return void
      */
     public function test_captcha_code_is_not_overwritten_by_another_browser(): void {

@@ -14,7 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// 引入拆分出的 Cache trait
 require_once __DIR__ . '/class-admin-kit-cache-api-tasks.php';
 require_once __DIR__ . '/class-admin-kit-cache-memory-tasks.php';
 require_once __DIR__ . '/class-admin-kit-cache-database-tasks.php';
@@ -40,8 +39,6 @@ class Cache {
     public const CACHE_CLEANUP_BATCH_LIMIT = 1000;
 
     /**
-     * Singleton instance
-     *
      * @var Cache
      */
     private static $instance = null;
@@ -71,8 +68,6 @@ class Cache {
     private $cache_expiration = 3600;
 
     /**
-     * Get singleton instance
-     *
      * @return Cache
      */
     public static function getInstance() {
@@ -83,8 +78,6 @@ class Cache {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

@@ -23,8 +23,6 @@ require_once __DIR__ . '/bootstrap.php';
 class PermissionsRestrictionTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -35,8 +33,6 @@ class PermissionsRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -47,8 +43,6 @@ class PermissionsRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 test_restrict_specific_pages_fields_are_declared。
-     *
      * @return void
      */
     public function test_restrict_specific_pages_fields_are_declared(): void {
@@ -60,8 +54,6 @@ class PermissionsRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 test_restrict_specific_pages_defaults_are_registered。
-     *
      * @return void
      */
     public function test_restrict_specific_pages_defaults_are_registered(): void {

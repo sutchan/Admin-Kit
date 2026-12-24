@@ -47,8 +47,6 @@ class Menu_Customizer_Tree {
     use MenuCustomizerTreeAdvancedTasks;
 
     /**
-     * 设置操作处理器
-     *
      * @var Menu_Customizer_Options
      */
     private $options;
@@ -61,8 +59,6 @@ class Menu_Customizer_Tree {
     private $saved_menu_order = array();
 
     /**
-     * 说明。
-     *
      * @param Menu_Customizer_Options|null $options 设置操作处理器.
      * @return void
      */

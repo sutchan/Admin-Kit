@@ -16,18 +16,14 @@ if ( ! class_exists( 'WP_Admin_Bar' ) ) {
      */
     class WP_Admin_Bar {
         /**
-         * 执行 remove_node。
-         *
-         * @param mixed $id 参数说明.
+         * @param mixed $id
          * @return void
          */
         public function remove_node( $id ) {
         }
 
         /**
-         * 执行 get_node。
-         *
-         * @param mixed $id 参数说明.
+         * @param mixed $id
          * @return mixed
          */
         public function get_node( $id ) {
@@ -35,17 +31,13 @@ if ( ! class_exists( 'WP_Admin_Bar' ) ) {
         }
 
         /**
-         * 执行 add_node。
-         *
-         * @param mixed $node 参数说明.
+         * @param mixed $node
          * @return void
          */
         public function add_node( $node ) {
         }
 
         /**
-         * 执行 get_nodes。
-         *
          * @return mixed
          */
         public function get_nodes() {
@@ -59,19 +51,15 @@ if ( ! class_exists( 'WP_Error' ) ) {
      */
     class WP_Error {
         /**
-         * 执行 __construct。
-         *
-         * @param mixed $code 参数说明.
-         * @param mixed $message 参数说明.
-         * @param mixed $data 参数说明.
+         * @param mixed $code
+         * @param mixed $message
+         * @param mixed $data
          * @return void
          */
         public function __construct( $code = '', $message = '', $data = '' ) {
         }
 
         /**
-         * 执行 get_error_code。
-         *
          * @return mixed
          */
         public function get_error_code() {
@@ -79,9 +67,7 @@ if ( ! class_exists( 'WP_Error' ) ) {
         }
 
         /**
-         * 执行 get_error_message。
-         *
-         * @param mixed $code 参数说明.
+         * @param mixed $code
          * @return mixed
          */
         public function get_error_message( $code = '' ) {
@@ -89,9 +75,7 @@ if ( ! class_exists( 'WP_Error' ) ) {
         }
 
         /**
-         * 执行 get_error_messages。
-         *
-         * @param mixed $code 参数说明.
+         * @param mixed $code
          * @return mixed
          */
         public function get_error_messages( $code = '' ) {
@@ -105,15 +89,11 @@ if ( ! class_exists( 'wpdb' ) ) {
      */
     class wpdb {
         /**
-         * 成员说明。
-         *
          * @var mixed
          */
         public $db_version;
 
         /**
-         * 执行 db_version。
-         *
          * @return mixed
          */
         public function db_version() {
@@ -121,9 +101,7 @@ if ( ! class_exists( 'wpdb' ) ) {
         }
 
         /**
-         * 执行 query。
-         *
-         * @param mixed $query 参数说明.
+         * @param mixed $query
          * @return mixed
          */
         public function query( $query ) {
@@ -131,10 +109,8 @@ if ( ! class_exists( 'wpdb' ) ) {
         }
 
         /**
-         * 执行 get_results。
-         *
-         * @param mixed $query 参数说明.
-         * @param mixed $output 参数说明.
+         * @param mixed $query
+         * @param mixed $output
          * @return mixed
          */
         public function get_results( $query, $output = OBJECT ) {
@@ -142,11 +118,9 @@ if ( ! class_exists( 'wpdb' ) ) {
         }
 
         /**
-         * 执行 get_row。
-         *
-         * @param mixed $query 参数说明.
-         * @param mixed $output 参数说明.
-         * @param mixed $y 参数说明.
+         * @param mixed $query
+         * @param mixed $output
+         * @param mixed $y
          * @return mixed
          */
         public function get_row( $query, $output = OBJECT, $y = 0 ) {
@@ -154,10 +128,8 @@ if ( ! class_exists( 'wpdb' ) ) {
         }
 
         /**
-         * 执行 get_col。
-         *
-         * @param mixed $query 参数说明.
-         * @param mixed $x 参数说明.
+         * @param mixed $query
+         * @param mixed $x
          * @return mixed
          */
         public function get_col( $query, $x = 0 ) {
@@ -165,11 +137,9 @@ if ( ! class_exists( 'wpdb' ) ) {
         }
 
         /**
-         * 执行 get_var。
-         *
-         * @param mixed $query 参数说明.
-         * @param mixed $x 参数说明.
-         * @param mixed $y 参数说明.
+         * @param mixed $query
+         * @param mixed $x
+         * @param mixed $y
          * @return mixed
          */
         public function get_var( $query, $x = 0, $y = 0 ) {
@@ -177,9 +147,7 @@ if ( ! class_exists( 'wpdb' ) ) {
         }
 
         /**
-         * 执行 prepare。
-         *
-         * @param mixed $query 参数说明.
+         * @param mixed $query
          * @param mixed ...$args 参数说明.
          * @return mixed
          */

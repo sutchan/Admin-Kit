@@ -12,10 +12,8 @@ if ( defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'wp_delete_attachment' ) ) {
     /**
-     * 执行 wp_delete_attachment。
-     *
-     * @param mixed $post_id 参数说明.
-     * @param mixed $force_delete 参数说明.
+     * @param mixed $post_id
+     * @param mixed $force_delete
      * @return mixed
      */
     function wp_delete_attachment( $post_id, $force_delete = false ) {
@@ -24,10 +22,8 @@ if ( ! function_exists( 'wp_delete_attachment' ) ) {
 }
 if ( ! function_exists( 'wp_delete_post' ) ) {
     /**
-     * 执行 wp_delete_post。
-     *
-     * @param mixed $post_id 参数说明.
-     * @param mixed $force_delete 参数说明.
+     * @param mixed $post_id
+     * @param mixed $force_delete
      * @return mixed
      */
     function wp_delete_post( $post_id, $force_delete = false ) {
@@ -36,10 +32,8 @@ if ( ! function_exists( 'wp_delete_post' ) ) {
 }
 if ( ! function_exists( 'wp_send_json_error' ) ) {
     /**
-     * 执行 wp_send_json_error。
-     *
-     * @param mixed $response 参数说明.
-     * @param mixed $status_code 参数说明.
+     * @param mixed $response
+     * @param mixed $status_code
      * @return void
      */
     function wp_send_json_error( $response = null, $status_code = null ) {
@@ -47,9 +41,7 @@ if ( ! function_exists( 'wp_send_json_error' ) ) {
 }
 if ( ! function_exists( 'wp_send_json_success' ) ) {
     /**
-     * 执行 wp_send_json_success。
-     *
-     * @param mixed $response 参数说明.
+     * @param mixed $response
      * @return void
      */
     function wp_send_json_success( $response = null ) {
@@ -57,10 +49,8 @@ if ( ! function_exists( 'wp_send_json_success' ) ) {
 }
 if ( ! function_exists( 'wp_count_posts' ) ) {
     /**
-     * 执行 wp_count_posts。
-     *
-     * @param mixed $type 参数说明.
-     * @param mixed $perm 参数说明.
+     * @param mixed $type
+     * @param mixed $perm
      * @return mixed
      */
     function wp_count_posts( $type = 'post', $perm = '' ) {
@@ -69,8 +59,6 @@ if ( ! function_exists( 'wp_count_posts' ) ) {
 }
 if ( ! function_exists( 'wp_count_comments' ) ) {
     /**
-     * 执行 wp_count_comments。
-     *
      * @return mixed
      */
     function wp_count_comments() {
@@ -79,9 +67,7 @@ if ( ! function_exists( 'wp_count_comments' ) ) {
 }
 if ( ! function_exists( 'count_users' ) ) {
     /**
-     * 执行 count_users。
-     *
-     * @param mixed $strategy 参数说明.
+     * @param mixed $strategy
      * @return mixed
      */
     function count_users( $strategy = 'time' ) {
@@ -90,9 +76,7 @@ if ( ! function_exists( 'count_users' ) ) {
 }
 if ( ! function_exists( 'get_plugins' ) ) {
     /**
-     * 执行 get_plugins。
-     *
-     * @param mixed $plugin_folder 参数说明.
+     * @param mixed $plugin_folder
      * @return mixed
      */
     function get_plugins( $plugin_folder = '' ) {
@@ -101,9 +85,7 @@ if ( ! function_exists( 'get_plugins' ) ) {
 }
 if ( ! function_exists( 'wp_get_themes' ) ) {
     /**
-     * 执行 wp_get_themes。
-     *
-     * @param mixed $args 参数说明.
+     * @param mixed $args
      * @return mixed
      */
     function wp_get_themes( $args = array() ) {
@@ -112,10 +94,8 @@ if ( ! function_exists( 'wp_get_themes' ) ) {
 }
 if ( ! function_exists( 'wp_get_theme' ) ) {
     /**
-     * 执行 wp_get_theme。
-     *
-     * @param mixed $stylesheet 参数说明.
-     * @param mixed $theme_root 参数说明.
+     * @param mixed $stylesheet
+     * @param mixed $theme_root
      * @return mixed
      */
     function wp_get_theme( $stylesheet = null, $theme_root = null ) {
@@ -128,9 +108,7 @@ if ( ! class_exists( 'WP_Roles' ) ) {
      */
     class WP_Roles {
         /**
-         * 执行 get_role。
-         *
-         * @param mixed $role 参数说明.
+         * @param mixed $role
          * @return mixed
          */
         public function get_role( $role ) {
@@ -144,8 +122,6 @@ if ( ! class_exists( 'WP_Theme' ) ) {
      */
     class WP_Theme {
         /**
-         * 执行 parent。
-         *
          * @return mixed
          */
         public function parent() {
@@ -153,9 +129,7 @@ if ( ! class_exists( 'WP_Theme' ) ) {
         }
 
         /**
-         * 执行 get。
-         *
-         * @param mixed $header 参数说明.
+         * @param mixed $header
          * @return mixed
          */
         public function get( $header ) {

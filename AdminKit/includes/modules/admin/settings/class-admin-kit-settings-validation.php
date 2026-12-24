@@ -26,8 +26,6 @@ require_once __DIR__ . '/class-admin-kit-settings-field-definitions.php';
 class Settings_Validation {
 
     /**
-     * 成员说明。
-     *
      * @var mixed
      */
     private static $instance = null;
@@ -46,8 +44,6 @@ class Settings_Validation {
     }
 
     /**
-     * 执行 __construct。
-     *
      * @return void
      */
     private function __construct() {}

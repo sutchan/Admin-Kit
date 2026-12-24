@@ -12,8 +12,6 @@ if ( defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'is_ssl' ) ) {
     /**
-     * 执行 is_ssl。
-     *
      * @return mixed
      */
     function is_ssl() {
@@ -22,9 +20,7 @@ if ( ! function_exists( 'is_ssl' ) ) {
 }
 if ( ! function_exists( 'wp_kses_post' ) ) {
     /**
-     * 执行 wp_kses_post。
-     *
-     * @param mixed $data 参数说明.
+     * @param mixed $data
      * @return mixed
      */
     function wp_kses_post( $data ) {
@@ -33,9 +29,7 @@ if ( ! function_exists( 'wp_kses_post' ) ) {
 }
 if ( ! function_exists( 'sanitize_html_class' ) ) {
     /**
-     * 执行 sanitize_html_class。
-     *
-     * @param mixed $class 参数说明.
+     * @param mixed $class
      * @return mixed
      */
     function sanitize_html_class( $class ) {
@@ -44,11 +38,9 @@ if ( ! function_exists( 'sanitize_html_class' ) ) {
 }
 if ( ! function_exists( 'update_user_meta' ) ) {
     /**
-     * 执行 update_user_meta。
-     *
-     * @param mixed $user_id 参数说明.
-     * @param mixed $meta_key 参数说明.
-     * @param mixed $meta_value 参数说明.
+     * @param mixed $user_id
+     * @param mixed $meta_key
+     * @param mixed $meta_value
      * @return mixed
      */
     function update_user_meta( $user_id, $meta_key, $meta_value ) {
@@ -57,11 +49,9 @@ if ( ! function_exists( 'update_user_meta' ) ) {
 }
 if ( ! function_exists( 'get_user_meta' ) ) {
     /**
-     * 执行 get_user_meta。
-     *
-     * @param mixed $user_id 参数说明.
-     * @param mixed $meta_key 参数说明.
-     * @param mixed $single 参数说明.
+     * @param mixed $user_id
+     * @param mixed $meta_key
+     * @param mixed $single
      * @return mixed
      */
     function get_user_meta( $user_id, $meta_key = '', $single = false ) {
@@ -70,9 +60,7 @@ if ( ! function_exists( 'get_user_meta' ) ) {
 }
 if ( ! function_exists( 'get_userdata' ) ) {
     /**
-     * 执行 get_userdata。
-     *
-     * @param mixed $user_id 参数说明.
+     * @param mixed $user_id
      * @return mixed
      */
     function get_userdata( $user_id ) {
@@ -81,10 +69,8 @@ if ( ! function_exists( 'get_userdata' ) ) {
 }
 if ( ! function_exists( 'wp_login_url' ) ) {
     /**
-     * 执行 wp_login_url。
-     *
-     * @param mixed $redirect 参数说明.
-     * @param mixed $force_reauth 参数说明.
+     * @param mixed $redirect
+     * @param mixed $force_reauth
      * @return mixed
      */
     function wp_login_url( $redirect = '', $force_reauth = false ) {
@@ -93,11 +79,9 @@ if ( ! function_exists( 'wp_login_url' ) ) {
 }
 if ( ! function_exists( 'add_role' ) ) {
     /**
-     * 执行 add_role。
-     *
-     * @param mixed $role 参数说明.
-     * @param mixed $display_name 参数说明.
-     * @param mixed $capabilities 参数说明.
+     * @param mixed $role
+     * @param mixed $display_name
+     * @param mixed $capabilities
      * @return mixed
      */
     function add_role( $role, $display_name, $capabilities = array() ) {
@@ -106,9 +90,7 @@ if ( ! function_exists( 'add_role' ) ) {
 }
 if ( ! function_exists( 'get_role' ) ) {
     /**
-     * 执行 get_role。
-     *
-     * @param mixed $role 参数说明.
+     * @param mixed $role
      * @return mixed
      */
     function get_role( $role ) {
@@ -117,9 +99,7 @@ if ( ! function_exists( 'get_role' ) ) {
 }
 if ( ! function_exists( 'remove_role' ) ) {
     /**
-     * 执行 remove_role。
-     *
-     * @param mixed $role 参数说明.
+     * @param mixed $role
      * @return mixed
      */
     function remove_role( $role ) {
@@ -128,10 +108,8 @@ if ( ! function_exists( 'remove_role' ) ) {
 }
 if ( ! function_exists( 'wp_delete_comment' ) ) {
     /**
-     * 执行 wp_delete_comment。
-     *
-     * @param mixed $comment_id 参数说明.
-     * @param mixed $force_delete 参数说明.
+     * @param mixed $comment_id
+     * @param mixed $force_delete
      * @return mixed
      */
     function wp_delete_comment( $comment_id, $force_delete = false ) {
@@ -140,8 +118,6 @@ if ( ! function_exists( 'wp_delete_comment' ) ) {
 }
 if ( ! function_exists( '_get_cron_array' ) ) {
     /**
-     * 执行 _get_cron_array。
-     *
      * @return mixed
      */
     function _get_cron_array() {
@@ -150,11 +126,9 @@ if ( ! function_exists( '_get_cron_array' ) ) {
 }
 if ( ! function_exists( 'wp_unschedule_event' ) ) {
     /**
-     * 执行 wp_unschedule_event。
-     *
-     * @param mixed $timestamp 参数说明.
-     * @param mixed $hook 参数说明.
-     * @param mixed $args 参数说明.
+     * @param mixed $timestamp
+     * @param mixed $hook
+     * @param mixed $args
      * @return mixed
      */
     function wp_unschedule_event( $timestamp, $hook, $args = array() ) {

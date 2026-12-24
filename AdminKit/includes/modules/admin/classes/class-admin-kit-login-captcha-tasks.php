@@ -24,8 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait LoginCaptchaTasks {
 
     /**
-     * Initialize CAPTCHA (delegated)
-     *
      * @return void
      */
     public function init_captcha() {
@@ -33,8 +31,6 @@ trait LoginCaptchaTasks {
     }
 
     /**
-     * Generate CAPTCHA image (delegated)
-     *
      * @return void
      */
     public function generate_captcha_image() {
@@ -42,8 +38,6 @@ trait LoginCaptchaTasks {
     }
 
     /**
-     * Render CAPTCHA form (delegated)
-     *
      * @return void
      */
     public function render_captcha() {
@@ -51,11 +45,9 @@ trait LoginCaptchaTasks {
     }
 
     /**
-     * Verify CAPTCHA (delegated)
-     *
-     * @param object $user 参数说明.
-     * @param string $username 参数说明.
-     * @param string $password 参数说明.
+     * @param object $user
+     * @param string $username
+     * @param string $password
      * @return object
      */
     public function verify_captcha( $user, $username, $password ) {

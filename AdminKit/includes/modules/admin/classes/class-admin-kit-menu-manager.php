@@ -31,8 +31,6 @@ class Menu_Manager {
     use MenuManagerDelegationTasks;
 
     /**
-     * Singleton instance
-     *
      * @var Menu_Manager
      */
     private static $instance = null;
@@ -52,8 +50,6 @@ class Menu_Manager {
     private $restrict;
 
     /**
-     * Get singleton instance
-     *
      * @return Menu_Manager
      */
     public static function getInstance() {
@@ -64,8 +60,6 @@ class Menu_Manager {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

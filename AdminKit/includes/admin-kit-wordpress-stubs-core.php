@@ -35,9 +35,7 @@ if ( ! defined( 'WP_DEBUG_DISPLAY' ) ) {
 
 if ( ! function_exists( 'get_plugin_data' ) ) {
     /**
-     * 执行 get_plugin_data。
-     *
-     * @param mixed $plugin_file 参数说明.
+     * @param mixed $plugin_file
      * @return mixed
      */
     function get_plugin_data( $plugin_file ) {
@@ -46,9 +44,7 @@ if ( ! function_exists( 'get_plugin_data' ) ) {
 }
 if ( ! function_exists( 'wp_send_json' ) ) {
     /**
-     * 执行 wp_send_json。
-     *
-     * @param mixed $response 参数说明.
+     * @param mixed $response
      * @return void
      */
     function wp_send_json( $response ) {
@@ -56,10 +52,8 @@ if ( ! function_exists( 'wp_send_json' ) ) {
 }
 if ( ! function_exists( 'wp_verify_nonce' ) ) {
     /**
-     * 执行 wp_verify_nonce。
-     *
-     * @param mixed $nonce 参数说明.
-     * @param mixed $action 参数说明.
+     * @param mixed $nonce
+     * @param mixed $action
      * @return mixed
      */
     function wp_verify_nonce( $nonce, $action = -1 ) {
@@ -68,14 +62,12 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
 }
 if ( ! function_exists( 'add_options_page' ) ) {
     /**
-     * 执行 add_options_page。
-     *
-     * @param mixed $page_title 参数说明.
-     * @param mixed $menu_title 参数说明.
-     * @param mixed $capability 参数说明.
-     * @param mixed $menu_slug 参数说明.
-     * @param mixed $function 参数说明.
-     * @param mixed $position 参数说明.
+     * @param mixed $page_title
+     * @param mixed $menu_title
+     * @param mixed $capability
+     * @param mixed $menu_slug
+     * @param mixed $function
+     * @param mixed $position
      * @return mixed
      */
     function add_options_page( $page_title, $menu_title, $capability, $menu_slug, $function = '', $position = null ) {
@@ -84,11 +76,9 @@ if ( ! function_exists( 'add_options_page' ) ) {
 }
 if ( ! function_exists( 'checked' ) ) {
     /**
-     * 执行 checked。
-     *
-     * @param mixed $checked 参数说明.
-     * @param mixed $current 参数说明.
-     * @param mixed $echo 参数说明.
+     * @param mixed $checked
+     * @param mixed $current
+     * @param mixed $echo
      * @return mixed
      */
     function checked( $checked, $current = true, $echo = true ) {
@@ -97,8 +87,6 @@ if ( ! function_exists( 'checked' ) ) {
 }
 if ( ! function_exists( 'get_admin_page_title' ) ) {
     /**
-     * 执行 get_admin_page_title。
-     *
      * @return mixed
      */
     function get_admin_page_title() {
@@ -107,9 +95,7 @@ if ( ! function_exists( 'get_admin_page_title' ) ) {
 }
 if ( ! function_exists( 'settings_fields' ) ) {
     /**
-     * 执行 settings_fields。
-     *
-     * @param mixed $option_group 参数说明.
+     * @param mixed $option_group
      * @return void
      */
     function settings_fields( $option_group ) {
@@ -117,9 +103,7 @@ if ( ! function_exists( 'settings_fields' ) ) {
 }
 if ( ! function_exists( 'do_settings_sections' ) ) {
     /**
-     * 执行 do_settings_sections。
-     *
-     * @param mixed $page 参数说明.
+     * @param mixed $page
      * @return void
      */
     function do_settings_sections( $page ) {
@@ -127,13 +111,11 @@ if ( ! function_exists( 'do_settings_sections' ) ) {
 }
 if ( ! function_exists( 'submit_button' ) ) {
     /**
-     * 执行 submit_button。
-     *
-     * @param mixed $text 参数说明.
-     * @param mixed $type 参数说明.
-     * @param mixed $name 参数说明.
-     * @param mixed $wrap 参数说明.
-     * @param mixed $other_attributes 参数说明.
+     * @param mixed $text
+     * @param mixed $type
+     * @param mixed $name
+     * @param mixed $wrap
+     * @param mixed $other_attributes
      * @return mixed
      */
     function submit_button( $text = null, $type = 'primary', $name = 'submit', $wrap = true, $other_attributes = array() ) {
@@ -142,9 +124,7 @@ if ( ! function_exists( 'submit_button' ) ) {
 }
 if ( ! function_exists( 'current_user_can' ) ) {
     /**
-     * 执行 current_user_can。
-     *
-     * @param mixed $capability 参数说明.
+     * @param mixed $capability
      * @return mixed
      */
     function current_user_can( $capability ) {
@@ -153,10 +133,8 @@ if ( ! function_exists( 'current_user_can' ) ) {
 }
 if ( ! function_exists( 'get_option' ) ) {
     /**
-     * 执行 get_option。
-     *
-     * @param mixed $option 参数说明.
-     * @param mixed $default 参数说明.
+     * @param mixed $option
+     * @param mixed $default
      * @return mixed
      */
     function get_option( $option, $default = false ) {
@@ -165,10 +143,8 @@ if ( ! function_exists( 'get_option' ) ) {
 }
 if ( ! function_exists( 'update_option' ) ) {
     /**
-     * 执行 update_option。
-     *
-     * @param mixed $option 参数说明.
-     * @param mixed $value 参数说明.
+     * @param mixed $option
+     * @param mixed $value
      * @return mixed
      */
     function update_option( $option, $value ) {
@@ -177,9 +153,7 @@ if ( ! function_exists( 'update_option' ) ) {
 }
 if ( ! function_exists( 'delete_option' ) ) {
     /**
-     * 执行 delete_option。
-     *
-     * @param mixed $option 参数说明.
+     * @param mixed $option
      * @return mixed
      */
     function delete_option( $option ) {

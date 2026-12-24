@@ -35,7 +35,7 @@ trait MenuManagerDelegationTasks {
     /**
      * Save menu items (delegated to data handler)
      *
-     * @param array $menu_items 参数说明.
+     * @param array $menu_items
      * @return array
      */
     public function save_menu_items( $menu_items ) {
@@ -43,8 +43,6 @@ trait MenuManagerDelegationTasks {
     }
 
     /**
-     * Apply role-based menu restrictions (delegated)
-     *
      * @return void
      */
     public function apply_role_based_menu_restrictions() {

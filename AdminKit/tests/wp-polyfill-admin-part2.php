@@ -17,30 +17,22 @@ if ( ! class_exists( 'WP_Error' ) ) {
      */
     class WP_Error {
         /**
-         * 成员说明。
-         *
          * @var mixed
          */
         protected $code;
         /**
-         * 成员说明。
-         *
          * @var mixed
          */
         protected $message;
         /**
-         * 成员说明。
-         *
          * @var mixed
          */
         protected $data;
 
         /**
-         * 执行 __construct。
-         *
-         * @param mixed $code 参数说明.
-         * @param mixed $message 参数说明.
-         * @param mixed $data 参数说明.
+         * @param mixed $code
+         * @param mixed $message
+         * @param mixed $data
          * @return void
          */
         public function __construct( $code = '', $message = '', $data = '' ) {
@@ -50,8 +42,6 @@ if ( ! class_exists( 'WP_Error' ) ) {
         }
 
         /**
-         * 执行 get_error_code。
-         *
          * @return mixed
          */
         public function get_error_code() {
@@ -59,8 +49,6 @@ if ( ! class_exists( 'WP_Error' ) ) {
         }
 
         /**
-         * 执行 get_error_message。
-         *
          * @return mixed
          */
         public function get_error_message() {
@@ -68,8 +56,6 @@ if ( ! class_exists( 'WP_Error' ) ) {
         }
 
         /**
-         * 执行 get_error_data。
-         *
          * @return mixed
          */
         public function get_error_data() {
@@ -84,10 +70,8 @@ if ( ! isset( $GLOBALS['admin_kit_test_json'] ) ) {
 
 if ( ! function_exists( 'wp_send_json_error' ) ) {
     /**
-     * 执行 wp_send_json_error。
-     *
-     * @param mixed $data 参数说明.
-     * @param mixed $status_code 参数说明.
+     * @param mixed $data
+     * @param mixed $status_code
      * @return mixed
      */
     function wp_send_json_error( $data = null, $status_code = null ) {
@@ -97,10 +81,8 @@ if ( ! function_exists( 'wp_send_json_error' ) ) {
 
 if ( ! function_exists( 'wp_send_json_success' ) ) {
     /**
-     * 执行 wp_send_json_success。
-     *
-     * @param mixed $data 参数说明.
-     * @param mixed $status_code 参数说明.
+     * @param mixed $data
+     * @param mixed $status_code
      * @return mixed
      */
     function wp_send_json_success( $data = null, $status_code = null ) {

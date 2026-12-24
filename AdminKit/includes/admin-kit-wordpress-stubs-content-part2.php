@@ -16,19 +16,15 @@ if ( ! class_exists( 'ADMIN_KIT_Errors' ) ) {
      */
     class ADMIN_KIT_Errors {
         /**
-         * 执行 add。
-         *
-         * @param mixed $code 参数说明.
-         * @param mixed $message 参数说明.
+         * @param mixed $code
+         * @param mixed $message
          * @return void
          */
         public function add( $code, $message ) {
         }
 
         /**
-         * 执行 get。
-         *
-         * @param mixed $code 参数说明.
+         * @param mixed $code
          * @return mixed
          */
         public function get( $code = '' ) {
@@ -36,9 +32,7 @@ if ( ! class_exists( 'ADMIN_KIT_Errors' ) ) {
         }
 
         /**
-         * 执行 has。
-         *
-         * @param mixed $code 参数说明.
+         * @param mixed $code
          * @return mixed
          */
         public function has( $code = '' ) {
@@ -46,9 +40,7 @@ if ( ! class_exists( 'ADMIN_KIT_Errors' ) ) {
         }
 
         /**
-         * 执行 get_error_messages。
-         *
-         * @param mixed $code 参数说明.
+         * @param mixed $code
          * @return mixed
          */
         public function get_error_messages( $code = '' ) {
@@ -59,10 +51,8 @@ if ( ! class_exists( 'ADMIN_KIT_Errors' ) ) {
 
 if ( ! function_exists( 'wp_strip_all_tags' ) ) {
     /**
-     * 执行 wp_strip_all_tags。
-     *
-     * @param mixed $text 参数说明.
-     * @param mixed $remove_breaks 参数说明.
+     * @param mixed $text
+     * @param mixed $remove_breaks
      * @return string
      */
     function wp_strip_all_tags( $text, $remove_breaks = false ) {

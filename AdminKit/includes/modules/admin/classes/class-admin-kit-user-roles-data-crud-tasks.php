@@ -50,9 +50,9 @@ trait UserRolesDataCrudTasks {
     /**
      * Create new role
      *
-     * @param string $role_slug 参数说明.
-     * @param string $role_name 参数说明.
-     * @param array  $capabilities 参数说明.
+     * @param string $role_slug
+     * @param string $role_name
+     * @param array  $capabilities
      * @return array Create result
      */
     public function create_role( string $role_slug, string $role_name, array $capabilities = array() ): array {
@@ -88,7 +88,7 @@ trait UserRolesDataCrudTasks {
     /**
      * Delete role
      *
-     * @param string $role_slug 参数说明.
+     * @param string $role_slug
      * @return array Delete result
      */
     public function delete_role( $role_slug ) {
@@ -122,9 +122,9 @@ trait UserRolesDataCrudTasks {
     /**
      * Duplicate role
      *
-     * @param string $role_slug 参数说明.
-     * @param string $new_role_name 参数说明.
-     * @param string $new_role_slug 参数说明.
+     * @param string $role_slug
+     * @param string $new_role_name
+     * @param string $new_role_slug
      * @return array Duplicate result
      */
     public function duplicate_role( $role_slug, $new_role_name, $new_role_slug ) {

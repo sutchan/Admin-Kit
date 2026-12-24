@@ -25,8 +25,8 @@ trait LoginAttemptsCleanupTasks {
     /**
      * 登录成功后清空计数，避免同一 IP 的正常用户被历史失败次数连带锁定
      *
-     * @param string $user_login 参数说明.
-     * @param object $user 参数说明.
+     * @param string $user_login
+     * @param object $user
      * @return void
      */
     public function clear_login_attempts( $user_login, $user = null ): void {

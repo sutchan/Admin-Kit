@@ -59,8 +59,6 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_partial_update_preserves_other_groups。
-     *
      * @return void
      */
     public function test_partial_update_preserves_other_groups(): void {
@@ -81,8 +79,6 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_update_settings_returns_true_when_value_is_unchanged。
-     *
      * @return void
      */
     public function test_update_settings_returns_true_when_value_is_unchanged(): void {
@@ -93,8 +89,6 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_get_version_matches_plugin_header。
-     *
      * 兜底实现改为解析引导主文件的插件头 `Version:`，不再返回过期的硬编码值。
      *
      * @return void
@@ -110,8 +104,6 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_get_plugin_url_does_not_produce_site_root_path。
-     *
      * 常量缺失时旧实现会拼出 `/assets/...`（指向站点根目录而非插件目录）。
      *
      * @return void
@@ -124,8 +116,6 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_sanitize_array_does_not_leak_reference。
-     *
      * 递归消毒使用 `foreach ( $data as &$value )`，若不 unset 会让 `$value`
      * 持续引用数组末元素，调用方复用同名变量时会被意外改写。
      *
@@ -154,8 +144,6 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_admin_kit_sanitize_array_does_not_leak_reference。
-     *
      * @return void
      */
     public function test_admin_kit_sanitize_array_does_not_leak_reference(): void {
@@ -178,8 +166,6 @@ class CoreFunctionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_admin_kit_sanitize_array_rejects_non_scalar_values。
-     *
      * @return void
      */
     public function test_admin_kit_sanitize_array_rejects_non_scalar_values(): void {

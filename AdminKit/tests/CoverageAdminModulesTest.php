@@ -81,38 +81,26 @@ class CoverageAdminModulesTest extends TestCase {
         $GLOBALS['admin_kit_test_options']['admin_kit_settings'] = array( 'general' => array( 'dashboard_widget' => 1 ) );
         $wpdb                       = new class() {
             /**
-             * 表名。
-             *
              * @var string
              */
             public $options = 'wp_options';
             /**
-             * 表名。
-             *
              * @var string
              */
             public $postmeta = 'wp_postmeta';
             /**
-             * 表名。
-             *
              * @var string
              */
             public $posts = 'wp_posts';
             /**
-             * 表名。
-             *
              * @var string
              */
             public $termmeta = 'wp_termmeta';
             /**
-             * 表名。
-             *
              * @var string
              */
             public $terms = 'wp_terms';
             /**
-             * 表名。
-             *
              * @var string
              */
             public $dbname = 'wp';

@@ -24,8 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait SettingsRegistrationTasks {
 
     /**
-     * 执行 register_settings_page。
-     *
      * @return void
      */
     public function register_settings_page() {
@@ -58,8 +56,6 @@ trait SettingsRegistrationTasks {
     }
 
     /**
-     * 执行 register_settings。
-     *
      * @return void
      */
     public function register_settings() {
@@ -129,8 +125,6 @@ trait SettingsRegistrationTasks {
     }
 
     /**
-     * 执行 register_settings_fields。
-     *
      * @return void
      */
     private function register_settings_fields() {

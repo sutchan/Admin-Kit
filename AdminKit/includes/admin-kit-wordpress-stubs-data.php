@@ -12,14 +12,12 @@ if ( defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'add_submenu_page' ) ) {
     /**
-     * 执行 add_submenu_page。
-     *
-     * @param mixed $parent_slug 参数说明.
-     * @param mixed $page_title 参数说明.
-     * @param mixed $menu_title 参数说明.
-     * @param mixed $capability 参数说明.
-     * @param mixed $menu_slug 参数说明.
-     * @param mixed $function 参数说明.
+     * @param mixed $parent_slug
+     * @param mixed $page_title
+     * @param mixed $menu_title
+     * @param mixed $capability
+     * @param mixed $menu_slug
+     * @param mixed $function
      * @return mixed
      */
     function add_submenu_page( $parent_slug, $page_title, $menu_title, $capability, $menu_slug, $function = '' ) {
@@ -28,10 +26,8 @@ if ( ! function_exists( 'add_submenu_page' ) ) {
 }
 if ( ! function_exists( 'override_function' ) ) {
     /**
-     * 执行 override_function。
-     *
-     * @param mixed $function 参数说明.
-     * @param mixed $callback 参数说明.
+     * @param mixed $function
+     * @param mixed $callback
      * @return mixed
      */
     function override_function( $function, $callback ) {
@@ -40,11 +36,9 @@ if ( ! function_exists( 'override_function' ) ) {
 }
 if ( ! function_exists( 'runkit_function_redefine' ) ) {
     /**
-     * 执行 runkit_function_redefine。
-     *
-     * @param mixed $function_name 参数说明.
-     * @param mixed $argument_list 参数说明.
-     * @param mixed $code 参数说明.
+     * @param mixed $function_name
+     * @param mixed $argument_list
+     * @param mixed $code
      * @return mixed
      */
     function runkit_function_redefine( $function_name, $argument_list, $code ) {
@@ -53,13 +47,11 @@ if ( ! function_exists( 'runkit_function_redefine' ) ) {
 }
 if ( ! function_exists( 'wp_enqueue_script' ) ) {
     /**
-     * 执行 wp_enqueue_script。
-     *
-     * @param mixed $handle 参数说明.
-     * @param mixed $src 参数说明.
-     * @param mixed $deps 参数说明.
-     * @param mixed $ver 参数说明.
-     * @param mixed $in_footer 参数说明.
+     * @param mixed $handle
+     * @param mixed $src
+     * @param mixed $deps
+     * @param mixed $ver
+     * @param mixed $in_footer
      * @return void
      */
     function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
@@ -67,11 +59,9 @@ if ( ! function_exists( 'wp_enqueue_script' ) ) {
 }
 if ( ! function_exists( 'wp_localize_script' ) ) {
     /**
-     * 执行 wp_localize_script。
-     *
-     * @param mixed $handle 参数说明.
-     * @param mixed $object_name 参数说明.
-     * @param mixed $l10n 参数说明.
+     * @param mixed $handle
+     * @param mixed $object_name
+     * @param mixed $l10n
      * @return void
      */
     function wp_localize_script( $handle, $object_name, $l10n ) {
@@ -79,9 +69,7 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
 }
 if ( ! function_exists( 'wp_create_nonce' ) ) {
     /**
-     * 执行 wp_create_nonce。
-     *
-     * @param mixed $action 参数说明.
+     * @param mixed $action
      * @return mixed
      */
     function wp_create_nonce( $action = -1 ) {
@@ -90,10 +78,8 @@ if ( ! function_exists( 'wp_create_nonce' ) ) {
 }
 if ( ! function_exists( 'size_format' ) ) {
     /**
-     * 执行 size_format。
-     *
-     * @param mixed $bytes 参数说明.
-     * @param mixed $decimals 参数说明.
+     * @param mixed $bytes
+     * @param mixed $decimals
      * @return mixed
      */
     function size_format( $bytes, $decimals = 0 ) {
@@ -102,8 +88,6 @@ if ( ! function_exists( 'size_format' ) ) {
 }
 if ( ! function_exists( 'get_locale' ) ) {
     /**
-     * 执行 get_locale。
-     *
      * @return mixed
      */
     function get_locale() {
@@ -112,8 +96,6 @@ if ( ! function_exists( 'get_locale' ) ) {
 }
 if ( ! function_exists( 'is_multisite' ) ) {
     /**
-     * 执行 is_multisite。
-     *
      * @return mixed
      */
     function is_multisite() {
@@ -122,9 +104,7 @@ if ( ! function_exists( 'is_multisite' ) ) {
 }
 if ( ! function_exists( 'plugin_dir_path' ) ) {
     /**
-     * 执行 plugin_dir_path。
-     *
-     * @param mixed $file 参数说明.
+     * @param mixed $file
      * @return mixed
      */
     function plugin_dir_path( $file ) {
@@ -133,9 +113,7 @@ if ( ! function_exists( 'plugin_dir_path' ) ) {
 }
 if ( ! function_exists( 'plugin_dir_url' ) ) {
     /**
-     * 执行 plugin_dir_url。
-     *
-     * @param mixed $file 参数说明.
+     * @param mixed $file
      * @return mixed
      */
     function plugin_dir_url( $file ) {
@@ -144,9 +122,7 @@ if ( ! function_exists( 'plugin_dir_url' ) ) {
 }
 if ( ! function_exists( 'flush_rewrite_rules' ) ) {
     /**
-     * 执行 flush_rewrite_rules。
-     *
-     * @param mixed $hard 参数说明.
+     * @param mixed $hard
      * @return void
      */
     function flush_rewrite_rules( $hard = true ) {
@@ -154,10 +130,8 @@ if ( ! function_exists( 'flush_rewrite_rules' ) ) {
 }
 if ( ! function_exists( 'get_bloginfo' ) ) {
     /**
-     * 执行 get_bloginfo。
-     *
-     * @param mixed $show 参数说明.
-     * @param mixed $filter 参数说明.
+     * @param mixed $show
+     * @param mixed $filter
      * @return mixed
      */
     function get_bloginfo( $show = '', $filter = 'raw' ) {
@@ -166,8 +140,6 @@ if ( ! function_exists( 'get_bloginfo' ) ) {
 }
 if ( ! function_exists( 'get_admin_bar' ) ) {
     /**
-     * 执行 get_admin_bar。
-     *
      * @return mixed
      */
     function get_admin_bar() {

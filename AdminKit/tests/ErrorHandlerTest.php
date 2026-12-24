@@ -29,15 +29,11 @@ use AdminKit\Modules\Utilities\Classes\Helpers;
 class ErrorHandlerTest extends TestCase {
 
     /**
-     * 说明。
-     *
      * @var Helpers
      */
     private $helpers;
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -45,8 +41,6 @@ class ErrorHandlerTest extends TestCase {
     }
 
     /**
-     * 执行 test_custom_error_handler_does_not_swallow_errors。
-     *
      * @return void
      */
     public function test_custom_error_handler_does_not_swallow_errors(): void {
@@ -56,8 +50,6 @@ class ErrorHandlerTest extends TestCase {
     }
 
     /**
-     * 执行 test_register_error_handler_is_deprecated_noop。
-     *
      * @return void
      */
     public function test_register_error_handler_is_deprecated_noop(): void {

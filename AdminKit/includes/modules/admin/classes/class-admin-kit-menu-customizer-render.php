@@ -30,15 +30,11 @@ class Menu_Customizer_Render {
     use MenuCustomizerStructureSortTasks;
 
     /**
-     * 设置操作处理器
-     *
      * @var Menu_Customizer_Options
      */
     private $options;
 
     /**
-     * 说明。
-     *
      * @param Menu_Customizer_Options|null $options 设置操作处理器.
      * @return void
      */
@@ -145,7 +141,7 @@ class Menu_Customizer_Render {
     /**
      * Import menu customizer settings
      *
-     * @param array $import_data 参数说明.
+     * @param array $import_data
      * @return bool
      */
     public function import_settings( array $import_data ): bool {

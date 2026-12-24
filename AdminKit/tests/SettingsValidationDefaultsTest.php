@@ -22,8 +22,6 @@ require_once __DIR__ . '/bootstrap.php';
 class SettingsValidationDefaultsTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -32,8 +30,6 @@ class SettingsValidationDefaultsTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -42,8 +38,6 @@ class SettingsValidationDefaultsTest extends TestCase {
     }
 
     /**
-     * 执行 test_defaults_cover_every_declared_field。
-     *
      * @return void
      */
     public function test_defaults_cover_every_declared_field(): void {
@@ -62,8 +56,6 @@ class SettingsValidationDefaultsTest extends TestCase {
     }
 
     /**
-     * 执行 test_deep_merge_keeps_defaults_for_missing_nested_keys。
-     *
      * @return void
      */
     public function test_deep_merge_keeps_defaults_for_missing_nested_keys(): void {
@@ -82,8 +74,6 @@ class SettingsValidationDefaultsTest extends TestCase {
     }
 
     /**
-     * 执行 test_field_declarations_are_consistent。
-     *
      * @return void
      */
     public function test_field_declarations_are_consistent(): void {
@@ -108,8 +98,6 @@ class SettingsValidationDefaultsTest extends TestCase {
     }
 
     /**
-     * 执行 test_field_tab_distribution_matches_settings_layout。
-     *
      * @return void
      */
     public function test_field_tab_distribution_matches_settings_layout(): void {

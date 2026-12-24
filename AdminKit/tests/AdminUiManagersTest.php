@@ -33,8 +33,6 @@ class AdminUiManagersTest extends TestCase {
     }
 
     /**
-     * 清理全局状态。
-     *
      * @return void
      */
     protected function tearDown(): void {

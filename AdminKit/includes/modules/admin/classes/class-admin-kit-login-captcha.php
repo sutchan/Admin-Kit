@@ -134,9 +134,9 @@ class Login_Captcha {
     /**
      * Verify CAPTCHA
      *
-     * @param object $user 参数说明.
-     * @param string $username 参数说明.
-     * @param string $password 参数说明.
+     * @param object $user
+     * @param string $username
+     * @param string $password
      * @return object
      */
     public function verify_captcha( $user, $username, $password ) {

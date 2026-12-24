@@ -49,7 +49,7 @@ class Error_Config {
     /**
      * 设置日志级别
      *
-     * @param string $log_level 参数说明.
+     * @param string $log_level
      * @return void
      */
     public function set_log_level( string $log_level ): void {
@@ -70,7 +70,7 @@ class Error_Config {
     /**
      * 判断某个级别是否应被记录
      *
-     * @param string $log_level 参数说明.
+     * @param string $log_level
      * @return bool
      */
     public function should_log( string $log_level ): bool {

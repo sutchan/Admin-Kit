@@ -100,7 +100,7 @@ trait ErrorLoggingTasks {
     /**
      * Set log level
      *
-     * @param string $log_level 参数说明.
+     * @param string $log_level
      * @return void
      */
     public function set_log_level( string $log_level ) {

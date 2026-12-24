@@ -16,10 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'sanitize_html_class' ) ) {
     /**
-     * 执行 sanitize_html_class。
-     *
-     * @param mixed $class 参数说明.
-     * @param mixed $fallback 参数说明.
+     * @param mixed $class
+     * @param mixed $fallback
      * @return mixed
      */
     function sanitize_html_class( $class, $fallback = '' ) {
@@ -29,9 +27,7 @@ if ( ! function_exists( 'sanitize_html_class' ) ) {
 }
 if ( ! function_exists( 'wp_kses_post' ) ) {
     /**
-     * 执行 wp_kses_post。
-     *
-     * @param mixed $data 参数说明.
+     * @param mixed $data
      * @return mixed
      */
     function wp_kses_post( $data ) {
@@ -40,8 +36,6 @@ if ( ! function_exists( 'wp_kses_post' ) ) {
 }
 if ( ! function_exists( 'wp_get_current_user' ) ) {
     /**
-     * 执行 wp_get_current_user。
-     *
      * @return mixed
      */
     function wp_get_current_user() {
@@ -57,10 +51,8 @@ if ( ! function_exists( 'wp_get_current_user' ) ) {
 }
 if ( ! function_exists( 'wp_json_encode' ) ) {
     /**
-     * 执行 wp_json_encode。
-     *
-     * @param mixed $data 参数说明.
-     * @param mixed $flags 参数说明.
+     * @param mixed $data
+     * @param mixed $flags
      * @return mixed
      */
     function wp_json_encode( $data, $flags = 0 ) {
@@ -69,10 +61,8 @@ if ( ! function_exists( 'wp_json_encode' ) ) {
 }
 if ( ! function_exists( 'wp_parse_args' ) ) {
     /**
-     * 执行 wp_parse_args。
-     *
-     * @param mixed $args 参数说明.
-     * @param mixed $defaults 参数说明.
+     * @param mixed $args
+     * @param mixed $defaults
      * @return mixed
      */
     function wp_parse_args( $args, $defaults = array() ) {
@@ -87,10 +77,8 @@ if ( ! function_exists( 'wp_parse_args' ) ) {
 }
 if ( ! function_exists( 'wp_parse_str' ) ) {
     /**
-     * 执行 wp_parse_str。
-     *
-     * @param mixed $string 参数说明.
-     * @param mixed $array 参数说明.
+     * @param mixed $string
+     * @param mixed $array
      * @return mixed
      */
     function wp_parse_str( $string, &$array ) {
@@ -101,10 +89,8 @@ if ( ! function_exists( 'wp_parse_str' ) ) {
 }
 if ( ! function_exists( 'get_user_by' ) ) {
     /**
-     * 执行 get_user_by。
-     *
-     * @param mixed $field 参数说明.
-     * @param mixed $value 参数说明.
+     * @param mixed $field
+     * @param mixed $value
      * @return mixed
      */
     function get_user_by( $field, $value ) {
@@ -113,10 +99,8 @@ if ( ! function_exists( 'get_user_by' ) ) {
 }
 if ( ! function_exists( 'user_can' ) ) {
     /**
-     * 执行 user_can。
-     *
-     * @param mixed $user 参数说明.
-     * @param mixed $capability 参数说明.
+     * @param mixed $user
+     * @param mixed $capability
      * @return mixed
      */
     function user_can( $user, $capability ) {
@@ -125,10 +109,8 @@ if ( ! function_exists( 'user_can' ) ) {
 }
 if ( ! function_exists( 'wp_redirect' ) ) {
     /**
-     * 执行 wp_redirect。
-     *
-     * @param mixed $location 参数说明.
-     * @param mixed $status 参数说明.
+     * @param mixed $location
+     * @param mixed $status
      * @return mixed
      */
     function wp_redirect( $location, $status = 302 ) {
@@ -138,12 +120,10 @@ if ( ! function_exists( 'wp_redirect' ) ) {
 
 if ( ! function_exists( 'plugin_dir_url' ) ) {
     /**
-     * 执行 plugin_dir_url。
-     *
      * 返回固定测试前缀 + 传入目录路径，使「常量缺失时回退到 plugin_dir_url()」
      * 的分支可被单元测试覆盖。
      *
-     * @param mixed $file 参数说明.
+     * @param mixed $file
      * @return mixed
      */
     function plugin_dir_url( $file ) {
@@ -155,9 +135,7 @@ if ( ! function_exists( 'plugin_dir_url' ) ) {
 }
 if ( ! function_exists( 'plugin_dir_path' ) ) {
     /**
-     * 执行 plugin_dir_path。
-     *
-     * @param mixed $file 参数说明.
+     * @param mixed $file
      * @return mixed
      */
     function plugin_dir_path( $file ) {

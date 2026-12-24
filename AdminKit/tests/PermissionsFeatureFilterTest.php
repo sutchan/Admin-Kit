@@ -24,8 +24,6 @@ require_once __DIR__ . '/bootstrap.php';
 class PermissionsFeatureFilterTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -36,8 +34,6 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -48,8 +44,6 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 test_restrict_features_field_is_declared。
-     *
      * `permissions.restrict_features` 此前只有读取方、没有字段声明与默认值，
      * 导致该设置永远不可达（死设置键）。
      *
@@ -63,8 +57,6 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 test_restrict_features_defaults_are_registered。
-     *
      * @return void
      */
     public function test_restrict_features_defaults_are_registered(): void {
@@ -75,8 +67,6 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 test_restrict_features_registers_no_filter_when_disabled。
-     *
      * @return void
      */
     public function test_restrict_features_registers_no_filter_when_disabled(): void {
@@ -91,8 +81,6 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 test_restrict_features_registers_filter_when_enabled。
-     *
      * @return void
      */
     public function test_restrict_features_registers_filter_when_enabled(): void {
@@ -107,8 +95,6 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 test_filter_user_capabilities_removes_privileged_caps_for_non_admin。
-     *
      * @return void
      */
     public function test_filter_user_capabilities_removes_privileged_caps_for_non_admin(): void {
@@ -151,11 +137,9 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 test_restricted_pages_are_normalized。
-     *
      * @dataProvider restricted_pages_provider
-     * @param mixed $raw 参数说明.
-     * @param array $expected 参数说明.
+     * @param mixed $raw
+     * @param array $expected
      * @return void
      */
     public function test_restricted_pages_are_normalized( $raw, array $expected ): void {
@@ -169,8 +153,6 @@ class PermissionsFeatureFilterTest extends TestCase {
     }
 
     /**
-     * 执行 restricted_pages_provider。
-     *
      * @return array
      */
     public function restricted_pages_provider(): array {

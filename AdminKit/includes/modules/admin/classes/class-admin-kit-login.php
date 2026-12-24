@@ -36,8 +36,6 @@ class Login {
     use LoginTwoFactorTasks;
 
     /**
-     * Singleton instance
-     *
      * @var Login
      */
     private static $instance;
@@ -71,8 +69,6 @@ class Login {
     private $attempts;
 
     /**
-     * Get singleton instance
-     *
      * @return Login
      */
     public static function getInstance() {
@@ -83,8 +79,6 @@ class Login {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

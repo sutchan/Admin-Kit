@@ -24,9 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait SettingsEnqueueTasks {
 
     /**
-     * 执行 enqueue_scripts。
-     *
-     * @param string $hook 参数说明.
+     * @param string $hook
      * @return mixed
      */
     public function enqueue_scripts( string $hook ) {

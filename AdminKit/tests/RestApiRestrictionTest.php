@@ -29,8 +29,6 @@ use AdminKit\Modules\Utilities\Classes\Resources;
 class RestApiRestrictionTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -45,8 +43,6 @@ class RestApiRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 test_filter_registered_on_rest_api_init_when_enabled。
-     *
      * @return void
      */
     public function test_filter_registered_on_rest_api_init_when_enabled(): void {
@@ -61,8 +57,6 @@ class RestApiRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 test_filter_not_registered_when_disabled。
-     *
      * @return void
      */
     public function test_filter_not_registered_when_disabled(): void {
@@ -77,8 +71,6 @@ class RestApiRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 test_anonymous_request_gets_403_error。
-     *
      * @return void
      */
     public function test_anonymous_request_gets_403_error(): void {
@@ -93,8 +85,6 @@ class RestApiRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 test_authenticated_request_passes_through。
-     *
      * @return void
      */
     public function test_authenticated_request_passes_through(): void {
@@ -107,8 +97,6 @@ class RestApiRestrictionTest extends TestCase {
     }
 
     /**
-     * 执行 test_existing_error_is_preserved。
-     *
      * @return void
      */
     public function test_existing_error_is_preserved(): void {

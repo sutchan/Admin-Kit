@@ -28,8 +28,6 @@ class User_Roles {
     use UserRolesDelegationTasks;
 
     /**
-     * Singleton instance
-     *
      * @var User_Roles
      */
     private static $instance;
@@ -42,8 +40,6 @@ class User_Roles {
     private $data;
 
     /**
-     * Get singleton instance
-     *
      * @return User_Roles
      */
     public static function getInstance() {
@@ -54,8 +50,6 @@ class User_Roles {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

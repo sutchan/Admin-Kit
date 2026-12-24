@@ -22,8 +22,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Permissions {
     /**
-     * Singleton instance
-     *
      * @var Permissions
      */
     private static $instance;
@@ -40,8 +38,6 @@ class Permissions {
      */
     private $restrict;
     /**
-     * Get singleton instance
-     *
      * @return Permissions
      */
     public static function getInstance() {
@@ -51,8 +47,6 @@ class Permissions {
         return self::$instance;
     }
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {
@@ -140,35 +134,27 @@ class Permissions {
         return $allcaps;
     }
     /**
-     * Check if user has permission to access a feature (delegated)
-     *
-     * @param string $feature 参数说明.
-     * @param int    $user_id 参数说明.
+     * @param string $feature
+     * @param int    $user_id
      * @return bool
      */
     public function has_feature_permission( string $feature, ?int $user_id = null ): bool {
         return $this->checker->has_feature_permission( $feature, $user_id );
     }
     /**
-     * Get user permissions (delegated)
-     *
-     * @param int $user_id 参数说明.
+     * @param int $user_id
      * @return array
      */
     public function get_user_permissions( $user_id = null ) {
         return $this->checker->get_user_permissions( $user_id );
     }
     /**
-     * Restrict access to admin pages (delegated)
-     *
      * @return void
      */
     public function restrict_admin_access(): void {
         $this->restrict->restrict_admin_access();
     }
     /**
-     * Restrict access to specific admin pages (delegated)
-     *
      * @return void
      */
     public function restrict_specific_admin_pages(): void {

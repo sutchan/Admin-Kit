@@ -29,8 +29,6 @@ use AdminKit\Modules\Admin\Settings\Settings_Fields;
 class SettingsFieldsEchoTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -39,8 +37,6 @@ class SettingsFieldsEchoTest extends TestCase {
     }
 
     /**
-     * 执行 test_echo_prefers_nested_admin_kit_settings_value。
-     *
      * @return void
      */
     public function test_echo_prefers_nested_admin_kit_settings_value(): void {
@@ -84,9 +80,7 @@ class SettingsFieldsEchoTest extends TestCase {
     }
 
     /**
-     * 执行 render。
-     *
-     * @param array $args 参数说明.
+     * @param array $args
      * @return string
      */
     private function render( array $args ): string {

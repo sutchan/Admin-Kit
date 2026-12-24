@@ -34,15 +34,11 @@ class AdminUi {
     use AdminUISiteTasks;
 
     /**
-     * Singleton instance
-     *
      * @var AdminUi|null
      */
     private static $instance = null;
 
     /**
-     * Get singleton instance
-     *
      * @return AdminUi
      */
     public static function getInstance() {

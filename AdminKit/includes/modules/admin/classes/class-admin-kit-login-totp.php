@@ -26,8 +26,8 @@ class Login_TOTP {
     /**
      * Verify two-factor authentication code against user secret
      *
-     * @param string $code 参数说明.
-     * @param string $secret 参数说明.
+     * @param string $code
+     * @param string $secret
      * @return bool
      */
     public function verify( string $code, string $secret ): bool {
@@ -56,8 +56,8 @@ class Login_TOTP {
     /**
      * Generate OTP code from secret and counter
      *
-     * @param string $secret 参数说明.
-     * @param int    $counter 参数说明.
+     * @param string $secret
+     * @param int    $counter
      * @return string
      */
     public function generate_otp( string $secret, int $counter ): string {
@@ -85,7 +85,7 @@ class Login_TOTP {
     /**
      * Base32 decode function
      *
-     * @param string $str 参数说明.
+     * @param string $str
      * @return string
      */
     public function base32_decode( string $str ): string {

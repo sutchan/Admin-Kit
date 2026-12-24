@@ -30,8 +30,6 @@ use AdminKit\Modules\Utilities\Classes\ADMIN_KIT_Errors;
 class ResponseTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -39,8 +37,6 @@ class ResponseTest extends TestCase {
     }
 
     /**
-     * 执行 test_success_payload。
-     *
      * @return void
      */
     public function test_success_payload(): void {
@@ -53,8 +49,6 @@ class ResponseTest extends TestCase {
     }
 
     /**
-     * 执行 test_error_payload_with_error_code。
-     *
      * @return void
      */
     public function test_error_payload_with_error_code(): void {

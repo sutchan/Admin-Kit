@@ -31,8 +31,6 @@ use AdminKit\Modules\Admin\Classes\Menu_Customizer_Render;
 class MenuCustomizerOptionsTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -47,8 +45,6 @@ class MenuCustomizerOptionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_single_option_key。
-     *
      * @return void
      */
     public function test_single_option_key(): void {
@@ -56,8 +52,6 @@ class MenuCustomizerOptionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_save_and_get_use_only_own_key。
-     *
      * @return void
      */
     public function test_save_and_get_use_only_own_key(): void {
@@ -76,8 +70,6 @@ class MenuCustomizerOptionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_ajax_actions_registered_without_legacy_flag。
-     *
      * @return void
      */
     public function test_ajax_actions_registered_without_legacy_flag(): void {
@@ -93,8 +85,6 @@ class MenuCustomizerOptionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_legacy_menu_customizer_migrated。
-     *
      * @return void
      */
     public function test_legacy_menu_customizer_migrated(): void {
@@ -111,8 +101,6 @@ class MenuCustomizerOptionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_save_is_successful_when_value_is_unchanged。
-     *
      * @return void
      */
     public function test_save_is_successful_when_value_is_unchanged(): void {
@@ -128,8 +116,6 @@ class MenuCustomizerOptionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_save_preserves_unspecified_keys。
-     *
      * @return void
      */
     public function test_save_preserves_unspecified_keys(): void {
@@ -150,8 +136,6 @@ class MenuCustomizerOptionsTest extends TestCase {
     }
 
     /**
-     * 执行 test_export_import_go_through_options。
-     *
      * @return void
      */
     public function test_export_import_go_through_options(): void {

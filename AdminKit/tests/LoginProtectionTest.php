@@ -25,8 +25,6 @@ require_once __DIR__ . '/bootstrap.php';
 class LoginProtectionTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -37,8 +35,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -51,7 +47,7 @@ class LoginProtectionTest extends TestCase {
     /**
      * 写入设置并刷新请求内缓存
      *
-     * @param array $settings 参数说明.
+     * @param array $settings
      * @return void
      */
     private function set_settings( array $settings ): void {
@@ -60,8 +56,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_captcha_registers_no_hooks_when_disabled。
-     *
      * @return void
      */
     public function test_captcha_registers_no_hooks_when_disabled(): void {
@@ -74,8 +68,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_captcha_registers_hooks_when_enabled。
-     *
      * @return void
      */
     public function test_captcha_registers_hooks_when_enabled(): void {
@@ -88,8 +80,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_login_attempts_registers_no_hooks_when_disabled。
-     *
      * @return void
      */
     public function test_login_attempts_registers_no_hooks_when_disabled(): void {
@@ -102,8 +92,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_login_attempts_registers_hooks_when_enabled。
-     *
      * @return void
      */
     public function test_login_attempts_registers_hooks_when_enabled(): void {
@@ -117,8 +105,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_two_factor_registers_no_hooks_when_disabled。
-     *
      * @return void
      */
     public function test_two_factor_registers_no_hooks_when_disabled(): void {
@@ -131,8 +117,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_two_factor_registers_hooks_when_enabled。
-     *
      * @return void
      */
     public function test_two_factor_registers_hooks_when_enabled(): void {
@@ -146,8 +130,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_totp_matches_rfc6238_vector。
-     *
      * @return void
      */
     public function test_totp_matches_rfc6238_vector(): void {
@@ -160,8 +142,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_generated_two_factor_secret_is_160_bit。
-     *
      * @return void
      */
     public function test_generated_two_factor_secret_is_160_bit(): void {
@@ -173,8 +153,6 @@ class LoginProtectionTest extends TestCase {
     }
 
     /**
-     * 执行 test_totp_ignores_line_breaks_in_secret。
-     *
      * @return void
      */
     public function test_totp_ignores_line_breaks_in_secret(): void {

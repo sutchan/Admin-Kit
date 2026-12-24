@@ -24,8 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait SettingsRenderTasks {
 
     /**
-     * 执行 render_general_settings_section。
-     *
      * @return void
      */
     public function render_general_settings_section() {
@@ -33,8 +31,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_cleanup_settings_section。
-     *
      * @return void
      */
     public function render_cleanup_settings_section() {
@@ -42,8 +38,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_performance_settings_section。
-     *
      * @return void
      */
     public function render_performance_settings_section() {
@@ -51,8 +45,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_access_settings_section。
-     *
      * @return void
      */
     public function render_access_settings_section() {
@@ -60,8 +52,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_security_settings_section。
-     *
      * @return void
      */
     public function render_security_settings_section() {
@@ -69,8 +59,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_login_settings_section。
-     *
      * @return void
      */
     public function render_login_settings_section() {
@@ -78,8 +66,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_diagnostics_settings_section。
-     *
      * @return void
      */
     public function render_diagnostics_settings_section() {
@@ -87,8 +73,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_ui_settings_section。
-     *
      * @return void
      */
     public function render_ui_settings_section() {
@@ -111,8 +95,6 @@ trait SettingsRenderTasks {
     }
 
     /**
-     * 执行 render_settings_page。
-     *
      * @return void
      */
     public function render_settings_page() {

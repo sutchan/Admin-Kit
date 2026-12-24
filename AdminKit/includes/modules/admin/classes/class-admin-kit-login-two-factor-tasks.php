@@ -24,8 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait LoginTwoFactorTasks {
 
     /**
-     * Initialize two-factor auth (delegated)
-     *
      * @return void
      */
     public function init_two_factor_auth() {
@@ -33,9 +31,7 @@ trait LoginTwoFactorTasks {
     }
 
     /**
-     * Generate two-factor secret (delegated)
-     *
-     * @param int $user_id 参数说明.
+     * @param int $user_id
      * @return void
      */
     public function generate_two_factor_secret( $user_id ) {
@@ -43,9 +39,7 @@ trait LoginTwoFactorTasks {
     }
 
     /**
-     * Update two-factor secret (delegated)
-     *
-     * @param int $user_id 参数说明.
+     * @param int $user_id
      * @return void
      */
     public function update_two_factor_secret( $user_id ) {
@@ -53,8 +47,6 @@ trait LoginTwoFactorTasks {
     }
 
     /**
-     * Create random secret (delegated)
-     *
      * @return string
      */
     public function create_random_secret() {
@@ -62,8 +54,6 @@ trait LoginTwoFactorTasks {
     }
 
     /**
-     * Render two-factor form (delegated)
-     *
      * @return void
      */
     public function render_two_factor_form() {
@@ -71,10 +61,8 @@ trait LoginTwoFactorTasks {
     }
 
     /**
-     * Check two-factor auth (delegated)
-     *
-     * @param object $user 参数说明.
-     * @param string $password 参数说明.
+     * @param object $user
+     * @param string $password
      * @return object
      */
     public function check_two_factor_auth( $user, $password ) {

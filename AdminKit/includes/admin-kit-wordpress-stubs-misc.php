@@ -12,12 +12,10 @@ if ( defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'wp_schedule_event' ) ) {
     /**
-     * 执行 wp_schedule_event。
-     *
-     * @param mixed $timestamp 参数说明.
-     * @param mixed $recurrence 参数说明.
-     * @param mixed $hook 参数说明.
-     * @param mixed $args 参数说明.
+     * @param mixed $timestamp
+     * @param mixed $recurrence
+     * @param mixed $hook
+     * @param mixed $args
      * @return mixed
      */
     function wp_schedule_event( $timestamp, $recurrence, $hook, $args = array() ) {
@@ -26,8 +24,6 @@ if ( ! function_exists( 'wp_schedule_event' ) ) {
 }
 if ( ! function_exists( 'wp_cache_flush' ) ) {
     /**
-     * 执行 wp_cache_flush。
-     *
      * @return mixed
      */
     function wp_cache_flush() {
@@ -36,8 +32,6 @@ if ( ! function_exists( 'wp_cache_flush' ) ) {
 }
 if ( ! function_exists( 'get_num_queries' ) ) {
     /**
-     * 执行 get_num_queries。
-     *
      * @return mixed
      */
     function get_num_queries() {
@@ -46,10 +40,8 @@ if ( ! function_exists( 'get_num_queries' ) ) {
 }
 if ( ! function_exists( 'timer_stop' ) ) {
     /**
-     * 执行 timer_stop。
-     *
-     * @param mixed $echo 参数说明.
-     * @param mixed $precision 参数说明.
+     * @param mixed $echo
+     * @param mixed $precision
      * @return mixed
      */
     function timer_stop( $echo = 0, $precision = 3 ) {
@@ -58,10 +50,8 @@ if ( ! function_exists( 'timer_stop' ) ) {
 }
 if ( ! function_exists( 'wp_remote_get' ) ) {
     /**
-     * 执行 wp_remote_get。
-     *
-     * @param mixed $url 参数说明.
-     * @param mixed $args 参数说明.
+     * @param mixed $url
+     * @param mixed $args
      * @return mixed
      */
     function wp_remote_get( $url, $args = array() ) {
@@ -70,9 +60,7 @@ if ( ! function_exists( 'wp_remote_get' ) ) {
 }
 if ( ! function_exists( 'is_wp_error' ) ) {
     /**
-     * 执行 is_wp_error。
-     *
-     * @param mixed $thing 参数说明.
+     * @param mixed $thing
      * @return mixed
      */
     function is_wp_error( $thing ) {
@@ -81,9 +69,7 @@ if ( ! function_exists( 'is_wp_error' ) ) {
 }
 if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
     /**
-     * 执行 wp_remote_retrieve_response_code。
-     *
-     * @param mixed $response 参数说明.
+     * @param mixed $response
      * @return mixed
      */
     function wp_remote_retrieve_response_code( $response ) {
@@ -92,9 +78,7 @@ if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
 }
 if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
     /**
-     * 执行 wp_remote_retrieve_body。
-     *
-     * @param mixed $response 参数说明.
+     * @param mixed $response
      * @return mixed
      */
     function wp_remote_retrieve_body( $response ) {
@@ -103,10 +87,8 @@ if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
 }
 if ( ! function_exists( 'wp_upload_dir' ) ) {
     /**
-     * 执行 wp_upload_dir。
-     *
-     * @param mixed $time 参数说明.
-     * @param mixed $create 参数说明.
+     * @param mixed $time
+     * @param mixed $create
      * @return mixed
      */
     function wp_upload_dir( $time = null, $create = true ) {
@@ -115,9 +97,7 @@ if ( ! function_exists( 'wp_upload_dir' ) ) {
 }
 if ( ! function_exists( 'includes_url' ) ) {
     /**
-     * 执行 includes_url。
-     *
-     * @param mixed $path 参数说明.
+     * @param mixed $path
      * @return mixed
      */
     function includes_url( $path = '' ) {
@@ -126,12 +106,10 @@ if ( ! function_exists( 'includes_url' ) ) {
 }
 if ( ! function_exists( 'wp_cache_get' ) ) {
     /**
-     * 执行 wp_cache_get。
-     *
-     * @param mixed $key 参数说明.
-     * @param mixed $group 参数说明.
-     * @param mixed $force 参数说明.
-     * @param mixed $found 参数说明.
+     * @param mixed $key
+     * @param mixed $group
+     * @param mixed $force
+     * @param mixed $found
      * @return mixed
      */
     function wp_cache_get( $key, $group = '', $force = false, &$found = null ) {
@@ -140,9 +118,7 @@ if ( ! function_exists( 'wp_cache_get' ) ) {
 }
 if ( ! function_exists( 'opcache_get_status' ) ) {
     /**
-     * 执行 opcache_get_status。
-     *
-     * @param mixed $force 参数说明.
+     * @param mixed $force
      * @return mixed
      */
     function opcache_get_status( $force = false ) {
@@ -151,8 +127,6 @@ if ( ! function_exists( 'opcache_get_status' ) ) {
 }
 if ( ! function_exists( 'opcache_reset' ) ) {
     /**
-     * 执行 opcache_reset。
-     *
      * @return mixed
      */
     function opcache_reset() {
@@ -161,11 +135,9 @@ if ( ! function_exists( 'opcache_reset' ) ) {
 }
 if ( ! function_exists( 'set_transient' ) ) {
     /**
-     * 执行 set_transient。
-     *
-     * @param mixed $transient 参数说明.
-     * @param mixed $value 参数说明.
-     * @param mixed $expiration 参数说明.
+     * @param mixed $transient
+     * @param mixed $value
+     * @param mixed $expiration
      * @return mixed
      */
     function set_transient( $transient, $value, $expiration = 0 ) {
@@ -174,9 +146,7 @@ if ( ! function_exists( 'set_transient' ) ) {
 }
 if ( ! function_exists( 'get_transient' ) ) {
     /**
-     * 执行 get_transient。
-     *
-     * @param mixed $transient 参数说明.
+     * @param mixed $transient
      * @return mixed
      */
     function get_transient( $transient ) {

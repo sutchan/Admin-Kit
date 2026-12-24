@@ -30,15 +30,11 @@ class Settings {
     use SettingsEnqueueTasks;
 
     /**
-     * 成员说明。
-     *
      * @var self|null
      */
     private static $instance = null;
 
     /**
-     * 执行 getInstance。
-     *
      * @return mixed
      */
     public static function getInstance() {
@@ -49,8 +45,6 @@ class Settings {
     }
 
     /**
-     * 执行 __construct。
-     *
      * @return void
      */
     private function __construct() {
@@ -58,8 +52,6 @@ class Settings {
     }
 
     /**
-     * 执行 init。
-     *
      * @return void
      */
     public function init() {

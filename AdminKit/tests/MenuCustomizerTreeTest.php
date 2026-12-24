@@ -22,8 +22,6 @@ require_once __DIR__ . '/bootstrap.php';
 class MenuCustomizerTreeTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -33,8 +31,6 @@ class MenuCustomizerTreeTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -43,8 +39,6 @@ class MenuCustomizerTreeTest extends TestCase {
     }
 
     /**
-     * 执行 test_hidden_items_are_removed_but_protected_items_remain。
-     *
      * @return void
      */
     public function test_hidden_items_are_removed_but_protected_items_remain(): void {
@@ -121,8 +115,6 @@ class MenuCustomizerTreeTest extends TestCase {
     }
 
     /**
-     * 执行 test_menu_order_keeps_separator_with_previous_item。
-     *
      * @return void
      */
     public function test_menu_order_keeps_separator_with_previous_item(): void {
@@ -146,8 +138,6 @@ class MenuCustomizerTreeTest extends TestCase {
     }
 
     /**
-     * 执行 test_separator_after_unknown_item_stays_at_end。
-     *
      * @return void
      */
     public function test_separator_after_unknown_item_stays_at_end(): void {
@@ -168,8 +158,6 @@ class MenuCustomizerTreeTest extends TestCase {
     }
 
     /**
-     * 执行 test_reset_without_existing_option_is_successful。
-     *
      * @return void
      */
     public function test_reset_without_existing_option_is_successful(): void {
@@ -179,8 +167,6 @@ class MenuCustomizerTreeTest extends TestCase {
     }
 
     /**
-     * 执行 test_menu_groups_keep_grouped_items。
-     *
      * @return void
      */
     public function test_menu_groups_keep_grouped_items(): void {

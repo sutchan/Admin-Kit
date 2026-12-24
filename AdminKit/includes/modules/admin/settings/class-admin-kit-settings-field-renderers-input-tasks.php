@@ -26,7 +26,7 @@ trait SettingsFieldRenderersInputTasks {
     /**
      * Render text field
      *
-     * @param mixed $args 参数说明.
+     * @param mixed $args
      * @return void
      */
     public function render_text_field( $args ) {
@@ -44,7 +44,7 @@ trait SettingsFieldRenderersInputTasks {
     /**
      * Render textarea field
      *
-     * @param mixed $args 参数说明.
+     * @param mixed $args
      * @return void
      */
     public function render_textarea_field( $args ) {
@@ -62,7 +62,7 @@ trait SettingsFieldRenderersInputTasks {
     /**
      * Render checkbox field
      *
-     * @param mixed $args 参数说明.
+     * @param mixed $args
      * @return void
      */
     public function render_checkbox_field( $args ) {
@@ -80,7 +80,7 @@ trait SettingsFieldRenderersInputTasks {
     /**
      * Render radio field
      *
-     * @param mixed $args 参数说明.
+     * @param mixed $args
      * @return void
      */
     public function render_radio_field( $args ) {
@@ -110,7 +110,7 @@ trait SettingsFieldRenderersInputTasks {
     /**
      * Render select field
      *
-     * @param mixed $args 参数说明.
+     * @param mixed $args
      * @return void
      */
     public function render_select_field( $args ) {
@@ -133,7 +133,7 @@ trait SettingsFieldRenderersInputTasks {
     /**
      * Render number field
      *
-     * @param mixed $args 参数说明.
+     * @param mixed $args
      * @return void
      */
     public function render_number_field( $args ) {

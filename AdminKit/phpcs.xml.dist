@@ -48,6 +48,12 @@
         -->
         <exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
         <!--
+            允许省略无信息量的 PHPDoc 摘要与 @param 占位描述（如「执行 xxx。」/「参数说明.」）；
+            docblock 本身、@param/@return 标签及非空注释规则仍启用，避免空注释与无文档函数。
+        -->
+        <exclude name="Generic.Commenting.DocComment.MissingShort"/>
+        <exclude name="Squiz.Commenting.FunctionComment.MissingParamComment"/>
+        <!--
             WordPress 钩子回调的签名由钩子决定（如 $user_login 未使用时也必须声明），
             未使用参数属于预期行为。
         -->

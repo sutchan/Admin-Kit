@@ -27,15 +27,11 @@ class Resources {
     use ResourcesStatsTasks;
 
     /**
-     * Singleton instance
-     *
      * @var Resources
      */
     private static $instance = null;
 
     /**
-     * Get singleton instance
-     *
      * @return Resources
      */
     public static function getInstance() {
@@ -46,8 +42,6 @@ class Resources {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

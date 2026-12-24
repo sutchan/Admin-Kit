@@ -26,14 +26,10 @@ class Settings_Scripts {
      */
     private $styles;
     /**
-     * 成员说明。
-     *
      * @var mixed
      */
     private static $instance = null;
     /**
-     * 执行 getInstance。
-     *
      * @return mixed
      */
     public static function getInstance() {
@@ -43,8 +39,6 @@ class Settings_Scripts {
         return self::$instance;
     }
     /**
-     * 执行 __construct。
-     *
      * @return void
      */
     private function __construct() {

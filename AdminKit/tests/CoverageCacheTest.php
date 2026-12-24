@@ -105,8 +105,6 @@ class CoverageCacheTest extends TestCase {
         );
         $GLOBALS['wpdb']                                        = new class() {
             /**
-             * 表名。
-             *
              * @var string
              */
             public $options = 'wp_options';

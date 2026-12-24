@@ -23,8 +23,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Core {
 
     /**
-     * Singleton instance
-     *
      * @var Core
      */
     private static $instance = null;
@@ -58,8 +56,6 @@ class Core {
     private $diagnostics_health;
 
     /**
-     * Get singleton instance
-     *
      * @return Core
      */
     public static function getInstance() {
@@ -70,8 +66,6 @@ class Core {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

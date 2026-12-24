@@ -14,10 +14,8 @@
 
 if ( ! function_exists( '__' ) ) {
     /**
-     * 执行 __。
-     *
-     * @param mixed $text 参数说明.
-     * @param mixed $domain 参数说明.
+     * @param mixed $text
+     * @param mixed $domain
      * @return mixed
      */
     function __( $text, $domain = '' ) {
@@ -27,12 +25,10 @@ if ( ! function_exists( '__' ) ) {
 
 if ( ! function_exists( '_n' ) ) {
     /**
-     * 执行 _n。
-     *
-     * @param mixed $single 参数说明.
-     * @param mixed $plural 参数说明.
-     * @param mixed $number 参数说明.
-     * @param mixed $domain 参数说明.
+     * @param mixed $single
+     * @param mixed $plural
+     * @param mixed $number
+     * @param mixed $domain
      * @return mixed
      */
     function _n( $single, $plural, $number, $domain = '' ) {
@@ -42,10 +38,8 @@ if ( ! function_exists( '_n' ) ) {
 
 if ( ! function_exists( 'esc_html__' ) ) {
     /**
-     * 执行 esc_html__。
-     *
-     * @param mixed $text 参数说明.
-     * @param mixed $domain 参数说明.
+     * @param mixed $text
+     * @param mixed $domain
      * @return mixed
      */
     function esc_html__( $text, $domain = '' ) {

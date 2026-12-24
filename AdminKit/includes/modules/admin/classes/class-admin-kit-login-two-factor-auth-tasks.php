@@ -63,8 +63,8 @@ trait LoginTwoFactorAuthTasks {
      * 提交验证码时必须与本次通过密码校验的用户是同一账号，否则拒绝，
      * 避免“用 A 账号的密码 + B 账号的验证码”登录成功。
      *
-     * @param object $user 参数说明.
-     * @param string $password 参数说明.
+     * @param object $user
+     * @param string $password
      * @return object
      */
     public function check_two_factor_auth( $user, $password ) {

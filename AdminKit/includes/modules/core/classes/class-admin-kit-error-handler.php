@@ -33,8 +33,6 @@ class Error_Handler {
     use ErrorLoggingTasks;
 
     /**
-     * Singleton instance
-     *
      * @var Error_Handler
      */
     private static $instance = null;
@@ -82,8 +80,6 @@ class Error_Handler {
     private $last_logged_error = '';
 
     /**
-     * Get singleton instance
-     *
      * @return Error_Handler
      */
     public static function getInstance() {
@@ -94,8 +90,6 @@ class Error_Handler {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

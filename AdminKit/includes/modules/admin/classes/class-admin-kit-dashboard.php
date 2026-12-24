@@ -30,8 +30,6 @@ class Dashboard {
     use DashboardAjaxTasks;
 
     /**
-     * Singleton instance
-     *
      * @var Dashboard
      */
     private static $instance = null;
@@ -44,8 +42,6 @@ class Dashboard {
     private $data;
 
     /**
-     * Get singleton instance
-     *
      * @return Dashboard
      */
     public static function getInstance() {
@@ -56,8 +52,6 @@ class Dashboard {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

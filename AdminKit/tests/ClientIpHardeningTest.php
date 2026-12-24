@@ -24,8 +24,6 @@ require_once __DIR__ . '/bootstrap.php';
 class ClientIpHardeningTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -33,8 +31,6 @@ class ClientIpHardeningTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {

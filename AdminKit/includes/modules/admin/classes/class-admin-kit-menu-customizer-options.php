@@ -66,7 +66,7 @@ class Menu_Customizer_Options {
     /**
      * Save menu customizer settings
      *
-     * @param array $settings 参数说明.
+     * @param array $settings
      * @return bool
      */
     public function save_settings( array $settings ): bool {

@@ -11,6 +11,8 @@
 
 - chore: 全仓冗余清理，移除 166 个受跟踪文件——无引用资源 `assets/hero-banner.svg`、跨仓库旧作业记录 `wp-worklog/2026-12-09.md`、过时文档与已结项提案（`docs/changes/`、`docs/releases/`、`docs/project.md`、`docs/spec-config.yaml`、`docs/spec-changelog.md`、`docs/seo-after-20261207.json`）及只读历史归档（`archive/legacy-includes-1.9.12/`、`docs/archive/`）；同步修正文档索引与归档约定。插件运行时代码与 CI 门禁不受影响，按项目规则纯文档/冗余清理不提升插件版本。
 
+- refactor(comments): 清理插件代码中 93 个 PHP 文件的机械模板注释——共删除 882 行（442 行无信息量的复述摘要，如「执行 XXX。」、`(delegated)`、泛化中英文摘要，以及 440 行随之产生的多余空行），精简 447 行 `@param ... 参数说明.` 占位描述，保留有实质解释的注释、docblock 结构与 `@param` / `@return` 标签；同步在 `AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 等规则确保无空 docblock。验收：version-sync 3.3.2、PHP lint、PHPCS 197/197、PHPUnit 192 tests / 1529 assertions 全通过；纯注释与门禁配置调整不提升插件版本。
+
 ## [3.3.2] - 2026-12-23
 
 ### 文档（Docs）

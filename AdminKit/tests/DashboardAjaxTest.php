@@ -21,8 +21,6 @@ require_once __DIR__ . '/bootstrap.php';
 class DashboardAjaxTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -31,8 +29,6 @@ class DashboardAjaxTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -41,8 +37,6 @@ class DashboardAjaxTest extends TestCase {
     }
 
     /**
-     * 执行 make_handler。
-     *
      * @return mixed
      */
     private function make_handler() {
@@ -50,8 +44,6 @@ class DashboardAjaxTest extends TestCase {
             use DashboardAjaxTasks;
 
             /**
-             * 执行 get_dashboard_stats。
-             *
              * @return array
              */
             public function get_dashboard_stats(): array {
@@ -66,8 +58,6 @@ class DashboardAjaxTest extends TestCase {
     }
 
     /**
-     * 执行 test_invalid_nonce_is_rejected。
-     *
      * @return void
      */
     public function test_invalid_nonce_is_rejected(): void {

@@ -12,8 +12,6 @@ if ( defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'is_user_logged_in' ) ) {
     /**
-     * 执行 is_user_logged_in。
-     *
      * @return mixed
      */
     function is_user_logged_in() {
@@ -22,10 +20,8 @@ if ( ! function_exists( 'is_user_logged_in' ) ) {
 }
 if ( ! function_exists( 'wp_next_scheduled' ) ) {
     /**
-     * 执行 wp_next_scheduled。
-     *
-     * @param mixed $hook 参数说明.
-     * @param mixed $args 参数说明.
+     * @param mixed $hook
+     * @param mixed $args
      * @return mixed
      */
     function wp_next_scheduled( $hook, $args = array() ) {

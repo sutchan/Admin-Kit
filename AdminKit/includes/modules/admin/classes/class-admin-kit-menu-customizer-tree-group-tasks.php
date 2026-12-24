@@ -26,8 +26,8 @@ trait MenuCustomizerTreeGroupTasks {
     /**
      * Apply menu groups to admin menu
      *
-     * @param array $menu 参数说明.
-     * @param array $menu_groups 参数说明.
+     * @param array $menu
+     * @param array $menu_groups
      * @return void
      */
     public function apply_menu_groups( array &$menu, array $menu_groups ): void {

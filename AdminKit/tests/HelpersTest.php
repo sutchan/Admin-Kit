@@ -34,15 +34,11 @@ use AdminKit\Modules\Utilities\Classes\Helpers;
 class HelpersTest extends TestCase {
 
     /**
-     * 说明。
-     *
      * @var Helpers
      */
     private $helpers;
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {

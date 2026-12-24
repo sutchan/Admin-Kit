@@ -29,7 +29,7 @@ trait LoginTwoFactorSecretTasks {
      * 仅写入密钥，不自动启用两步验证：用户在个人资料页确认验证码后才置
      * `admin_kit_two_factor_enabled`，避免“有密钥但用户从未扫码”导致登录锁死。
      *
-     * @param int $user_id 参数说明.
+     * @param int $user_id
      * @return void
      */
     public function generate_two_factor_secret( $user_id ): void {
@@ -90,7 +90,7 @@ trait LoginTwoFactorSecretTasks {
     /**
      * Update two-factor authentication secret
      *
-     * @param int $user_id 参数说明.
+     * @param int $user_id
      * @return void
      */
     public function update_two_factor_secret( $user_id ): void {

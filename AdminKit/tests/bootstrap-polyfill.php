@@ -14,9 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'sanitize_text_field' ) ) {
     /**
-     * 执行 sanitize_text_field。
-     *
-     * @param mixed $value 参数说明.
+     * @param mixed $value
      * @return mixed
      */
     function sanitize_text_field( $value ) {
@@ -32,10 +30,8 @@ if ( ! function_exists( 'sanitize_text_field' ) ) {
 
 if ( ! function_exists( 'get_option' ) ) {
     /**
-     * 执行 get_option。
-     *
-     * @param mixed $key 参数说明.
-     * @param mixed $default 参数说明.
+     * @param mixed $key
+     * @param mixed $default
      * @return mixed
      */
     function get_option( $key = '', $default = false ) {
@@ -47,10 +43,8 @@ if ( ! function_exists( 'get_option' ) ) {
 
 if ( ! function_exists( 'update_option' ) ) {
     /**
-     * 执行 update_option。
-     *
-     * @param mixed $key 参数说明.
-     * @param mixed $value 参数说明.
+     * @param mixed $key
+     * @param mixed $value
      * @return mixed
      */
     function update_option( $key = '', $value = '' ) {
@@ -66,9 +60,7 @@ if ( ! function_exists( 'update_option' ) ) {
 
 if ( ! function_exists( 'delete_option' ) ) {
     /**
-     * 执行 delete_option。
-     *
-     * @param mixed $key 参数说明.
+     * @param mixed $key
      * @return mixed
      */
     function delete_option( $key = '' ) {
@@ -87,9 +79,7 @@ if ( ! isset( $GLOBALS['admin_kit_test_options'] ) ) {
 
 if ( ! function_exists( 'sanitize_key' ) ) {
     /**
-     * 执行 sanitize_key。
-     *
-     * @param mixed $key 参数说明.
+     * @param mixed $key
      * @return mixed
      */
     function sanitize_key( $key ) {
@@ -99,10 +89,8 @@ if ( ! function_exists( 'sanitize_key' ) ) {
 
 if ( ! function_exists( 'wp_verify_nonce' ) ) {
     /**
-     * 执行 wp_verify_nonce。
-     *
-     * @param mixed $nonce 参数说明.
-     * @param mixed $action 参数说明.
+     * @param mixed $nonce
+     * @param mixed $action
      * @return mixed
      */
     function wp_verify_nonce( $nonce, $action = '' ) {
@@ -112,9 +100,7 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
 
 if ( ! function_exists( 'current_user_can' ) ) {
     /**
-     * 执行 current_user_can。
-     *
-     * @param mixed $capability 参数说明.
+     * @param mixed $capability
      * @return mixed
      */
     function current_user_can( $capability ) {
@@ -130,10 +116,8 @@ if ( ! function_exists( 'current_user_can' ) ) {
 
 if ( ! function_exists( 'apply_filters' ) ) {
     /**
-     * 执行 apply_filters。
-     *
-     * @param mixed $hook_name 参数说明.
-     * @param mixed $value 参数说明.
+     * @param mixed $hook_name
+     * @param mixed $value
      * @return mixed
      */
     function apply_filters( $hook_name, $value ) {
@@ -143,9 +127,7 @@ if ( ! function_exists( 'apply_filters' ) ) {
 
 if ( ! function_exists( 'wp_unslash' ) ) {
     /**
-     * 执行 wp_unslash。
-     *
-     * @param mixed $value 参数说明.
+     * @param mixed $value
      * @return mixed
      */
     function wp_unslash( $value ) {
@@ -155,9 +137,7 @@ if ( ! function_exists( 'wp_unslash' ) ) {
 
 if ( ! function_exists( 'esc_html' ) ) {
     /**
-     * 执行 esc_html。
-     *
-     * @param mixed $text 参数说明.
+     * @param mixed $text
      * @return mixed
      */
     function esc_html( $text ) {

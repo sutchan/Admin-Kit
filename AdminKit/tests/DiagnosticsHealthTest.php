@@ -21,8 +21,6 @@ require_once __DIR__ . '/bootstrap.php';
 class DiagnosticsHealthTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -33,8 +31,6 @@ class DiagnosticsHealthTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -45,8 +41,6 @@ class DiagnosticsHealthTest extends TestCase {
     }
 
     /**
-     * 执行 test_register_does_nothing_when_disabled。
-     *
      * @return void
      */
     public function test_register_does_nothing_when_disabled(): void {
@@ -62,8 +56,6 @@ class DiagnosticsHealthTest extends TestCase {
     }
 
     /**
-     * 执行 test_register_skips_notice_when_warnings_disabled。
-     *
      * @return void
      */
     public function test_register_skips_notice_when_warnings_disabled(): void {
@@ -82,8 +74,6 @@ class DiagnosticsHealthTest extends TestCase {
     }
 
     /**
-     * 执行 test_severity_filter_uses_threshold_semantics。
-     *
      * @return void
      */
     public function test_severity_filter_uses_threshold_semantics(): void {

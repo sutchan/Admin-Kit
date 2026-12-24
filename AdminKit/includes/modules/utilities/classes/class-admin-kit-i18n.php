@@ -24,15 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class i18n {
 
     /**
-     * Singleton instance
-     *
      * @var i18n
      */
     private static $instance = null;
 
     /**
-     * Get singleton instance
-     *
      * @return i18n
      */
     public static function getInstance() {
@@ -43,8 +39,6 @@ class i18n {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

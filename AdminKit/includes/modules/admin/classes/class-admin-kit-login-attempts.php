@@ -64,9 +64,9 @@ class Login_Attempts {
     /**
      * 检查登录尝试次数
      *
-     * @param object $user 参数说明.
-     * @param string $username 参数说明.
-     * @param string $password 参数说明.
+     * @param object $user
+     * @param string $username
+     * @param string $password
      * @return object
      */
     public function check_login_attempts( $user, $username, $password ) {
@@ -106,7 +106,7 @@ class Login_Attempts {
     /**
      * 记录登录失败
      *
-     * @param string $username 参数说明.
+     * @param string $username
      * @return void
      */
     public function log_failed_login( $username ): void {

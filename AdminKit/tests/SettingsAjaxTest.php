@@ -33,7 +33,7 @@ class SettingsAjaxTest extends TestCase {
     /**
      * 反射调用 Settings::sanitize_settings
      *
-     * @param mixed $value 参数说明.
+     * @param mixed $value
      * @return class
      */
     private function call_sanitize( $value ) {
@@ -43,8 +43,6 @@ class SettingsAjaxTest extends TestCase {
     }
 
     /**
-     * 执行 test_sanitize_string_strips_tags。
-     *
      * @return void
      */
     public function test_sanitize_string_strips_tags() {
@@ -52,8 +50,6 @@ class SettingsAjaxTest extends TestCase {
     }
 
     /**
-     * 执行 test_sanitize_array_recursive。
-     *
      * @return void
      */
     public function test_sanitize_array_recursive() {
@@ -67,8 +63,6 @@ class SettingsAjaxTest extends TestCase {
     }
 
     /**
-     * 执行 test_sanitize_preserves_scalars。
-     *
      * @return void
      */
     public function test_sanitize_preserves_scalars() {

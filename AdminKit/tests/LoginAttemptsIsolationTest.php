@@ -24,8 +24,6 @@ require_once __DIR__ . '/bootstrap.php';
 class LoginAttemptsIsolationTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -41,8 +39,6 @@ class LoginAttemptsIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -71,8 +67,6 @@ class LoginAttemptsIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 test_login_attempt_key_scopes_by_username。
-     *
      * @return void
      */
     public function test_login_attempt_key_scopes_by_username(): void {
@@ -94,8 +88,6 @@ class LoginAttemptsIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 test_failed_logins_do_not_lock_other_users_on_same_ip。
-     *
      * @return void
      */
     public function test_failed_logins_do_not_lock_other_users_on_same_ip(): void {
@@ -132,8 +124,6 @@ class LoginAttemptsIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 test_failed_logins_use_fixed_window_not_sliding。
-     *
      * @return void
      */
     public function test_failed_logins_use_fixed_window_not_sliding(): void {
@@ -164,8 +154,6 @@ class LoginAttemptsIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 test_successful_login_clears_only_own_counter。
-     *
      * @return void
      */
     public function test_successful_login_clears_only_own_counter(): void {
@@ -184,8 +172,6 @@ class LoginAttemptsIsolationTest extends TestCase {
     }
 
     /**
-     * 执行 test_non_scalar_usernames_are_ignored。
-     *
      * @return void
      */
     public function test_non_scalar_usernames_are_ignored(): void {

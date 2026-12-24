@@ -22,8 +22,6 @@ require_once __DIR__ . '/bootstrap.php';
 class SettingsValidationTest extends TestCase {
 
     /**
-     * 执行 setUp。
-     *
      * @return void
      */
     protected function setUp(): void {
@@ -32,8 +30,6 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
-     * 执行 tearDown。
-     *
      * @return void
      */
     protected function tearDown(): void {
@@ -42,8 +38,6 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
-     * 执行 test_preserves_unmanaged_groups_and_rewrites_declared_fields。
-     *
      * @return void
      */
     public function test_preserves_unmanaged_groups_and_rewrites_declared_fields(): void {
@@ -83,8 +77,6 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
-     * 执行 test_checkbox_array_input_is_treated_as_unchecked。
-     *
      * @return void
      */
     public function test_checkbox_array_input_is_treated_as_unchecked(): void {
@@ -98,8 +90,6 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
-     * 执行 test_invalid_select_falls_back_to_first_option。
-     *
      * @return void
      */
     public function test_invalid_select_falls_back_to_first_option(): void {
@@ -113,8 +103,6 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
-     * 执行 test_non_array_input_returns_existing_settings。
-     *
      * @return void
      */
     public function test_non_array_input_returns_existing_settings(): void {
@@ -129,8 +117,6 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
-     * 执行 test_numeric_fields_are_clamped_to_max。
-     *
      * @return void
      */
     public function test_numeric_fields_are_clamped_to_max(): void {
@@ -171,8 +157,6 @@ class SettingsValidationTest extends TestCase {
     }
 
     /**
-     * 执行 test_diagnostics_fields_validate_and_fall_back。
-     *
      * @return void
      */
     public function test_diagnostics_fields_validate_and_fall_back(): void {

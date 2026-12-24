@@ -30,15 +30,11 @@ class Menu_Customizer {
     use MenuCustomizerAjaxTasks;
 
     /**
-     * Singleton instance
-     *
      * @var Menu_Customizer
      */
     private static $instance = null;
 
     /**
-     * 设置操作处理器
-     *
      * @var Menu_Customizer_Options
      */
     private $options;
@@ -58,8 +54,6 @@ class Menu_Customizer {
     private $render;
 
     /**
-     * Get singleton instance
-     *
      * @return Menu_Customizer
      */
     public static function getInstance() {
@@ -70,8 +64,6 @@ class Menu_Customizer {
     }
 
     /**
-     * Constructor
-     *
      * @return void
      */
     private function __construct() {

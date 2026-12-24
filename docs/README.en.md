@@ -31,19 +31,19 @@
 | `README.en.md` (this file) | English mirror of the documentation index | Meta standard (EN, 1 of 8) |
 | `tasks.md` | Active / backlog task list (2 open items) | Unfinished items only |
 | `tasks-done.md` | Archive of completed tasks and historical progress logs | Append-only; keeps the main list compact |
-| [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | Background, goals, technology stack, architecture design, directory tour | Current (ZH / EN) |
-| [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | Environment requirements, installation and configuration, multi-environment setups, verification | Current (ZH / EN) |
-| [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md) | Per-module core features, business flow diagrams and key logic | Current (ZH / EN) |
-| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP interface: path / method / parameters / responses / error codes / examples; OpenAPI 3.1 machine-readable contract (5 registered AJAX actions) | Current (ZH; `openapi.yaml` is language-neutral) |
+| [`overview.md`](overview.md) / [`overview.en.md`](overview.en.md) | Background, goals, technology stack, architecture design, directory tour | Current (ZH / EN) |
+| [`installation-guide.md`](installation-guide.md) / [`installation-guide.en.md`](installation-guide.en.md) | Environment requirements, installation and configuration, multi-environment setups, verification | Current (ZH / EN) |
+| [`overview-modules.md`](overview-modules.md) / [`overview-modules.en.md`](overview-modules.en.md) | Per-module core features, business flow diagrams and key logic | Current (ZH / EN) |
+| [`api-interface.md`](api-interface.md) / [`openapi.yaml`](openapi.yaml) | HTTP interface: path / method / parameters / responses / error codes / examples; OpenAPI 3.1 machine-readable contract (5 registered AJAX actions) | Current (ZH; `openapi.yaml` is language-neutral) |
 | [`user-guide.md`](user-guide.md) / [`user-guide.en.md`](user-guide.en.md) | Roles and capabilities, operation flow diagrams, step-by-step procedures | Current (ZH / EN) |
 | [`video-tutorial.md`](video-tutorial.md) | Video tutorial script and storyboard: episode plan, narration, on-screen actions and asset checklist (T015) | Current (no English mirror) |
-| [`FAQ与故障排除.md`](FAQ与故障排除.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | Frequently asked questions, troubleshooting matrix, diagnostics, emergency recovery | Current (ZH / EN) |
-| [`优化建议.md`](优化建议.md) / [`optimizations.en.md`](optimizations.en.md) | Code / architecture / performance / UX evaluation with 12 optimization proposals (background, plan, impact, priority, implementation status) | Evaluation (12 implemented; coverage/multisite verification still open) |
+| [`faq-troubleshooting.md`](faq-troubleshooting.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | Frequently asked questions, troubleshooting matrix, diagnostics, emergency recovery | Current (ZH / EN) |
+| [`optimizations.md`](optimizations.md) / [`optimizations.en.md`](optimizations.en.md) | Code / architecture / performance / UX evaluation with 12 optimization proposals (background, plan, impact, priority, implementation status) | Evaluation (12 implemented; coverage/multisite verification still open) |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | Quick reference for global functions, filters, options and core classes (T014) | Quick reference; the OpenAPI documents above are authoritative for the HTTP contract |
-| [`版本管理规范.md`](版本管理规范.md) | Root `VERSION` as single version source, managed declarations, update flow, freeze scope and validation | Authoritative |
-| [`测试计划.md`](测试计划.md) | Full test strategy: scope, layers, environment and tooling, functional/compatibility/security/performance, boundaries, acceptance, defects and regression, case organization and reporting | Authoritative |
-| [`临时文件管理规范.md`](临时文件管理规范.md) | Temporary-file directory, naming and cleanup conventions | Quick reference — ZH only |
-| [`SEO-GEO.md`](SEO-GEO.md) | GitHub repository SEO/GEO baseline, keywords, structured content, checks and impact evaluation | Current |
+| [`version-management.md`](version-management.md) | Root `VERSION` as single version source, managed declarations, update flow, freeze scope and validation | Authoritative |
+| [`test-plan.md`](test-plan.md) | Full test strategy: scope, layers, environment and tooling, functional/compatibility/security/performance, boundaries, acceptance, defects and regression, case organization and reporting | Authoritative |
+| [`temporary-files.md`](temporary-files.md) | Temporary-file directory, naming and cleanup conventions | Quick reference — ZH only |
+| [`seo-geo.md`](seo-geo.md) | GitHub repository SEO/GEO baseline, keywords, structured content, checks and impact evaluation | Current |
 | [`wiki/`](wiki/) | GitHub Wiki content source (Home / Installation / Configuration / FAQ / Troubleshooting) | Wiki content source |
 
 ### 1.3 Other Directories
@@ -61,9 +61,9 @@
 
 | Reader | Path |
 |--------|------|
-| Site administrators | [`用户操作指南`](user-guide.md) → [`安装部署指南`](安装部署指南.md) → [`FAQ与故障排除`](FAQ与故障排除.md) |
-| Developers / extension authors | [`项目概述`](项目概述.md) → [`功能模块说明`](功能模块说明.md) → [`API接口文档`](API接口文档.md) + [`openapi.yaml`](openapi.yaml) |
-| Contributors / AI assistants | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) → this index → [`tasks.md`](tasks.md) → [`优化建议.md`](优化建议.md) |
+| Site administrators | [`用户操作指南`](user-guide.md) → [`安装部署指南`](installation-guide.md) → [`FAQ与故障排除`](faq-troubleshooting.md) |
+| Developers / extension authors | [`项目概述`](overview.md) → [`功能模块说明`](overview-modules.md) → [`API接口文档`](api-interface.md) + [`openapi.yaml`](openapi.yaml) |
+| Contributors / AI assistants | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) → this index → [`tasks.md`](tasks.md) → [`optimizations.md`](optimizations.md) |
 | English readers | this file → [`user-guide.en.md`](user-guide.en.md) → [`installation-guide.en.md`](installation-guide.en.md) → [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) → [`api-reference.en.md`](api-reference.en.md) → [`overview.en.md`](overview.en.md) |
 
 ---
@@ -113,7 +113,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Change type | Documents that must be updated |
 |-------------|------------------------------|
-| Version bump | Edit only the root `VERSION`, then run `php tools/version-sync.php --write`; derived plugin header / `ADMIN_KIT_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`版本管理规范.md`](版本管理规范.md) |
+| Version bump | Edit only the root `VERSION`, then run `php tools/version/version-sync.php --write`; derived plugin header / `ADMIN_KIT_VERSION`, `readme.txt`, `README.md`/`README.en.md`, language file headers, `@version` and governance-document baselines are synced automatically. Add a version section to `CHANGELOG.md` manually. Documentation-only changes do not bump the version. See [`version-management.md`](version-management.md) |
 | Directory layout change | `.github/CONTRIBUTING.md` §2, `DEVELOPMENT.md`, `AGENTS.md` §2, this file §1, `AdminKit/includes/modules/README.md` |
 | New or changed public API | `CHANGELOG.md`, the matching `docs/specs/<feature>/spec.md` |
 | Completed governance split | `docs/tasks.md` (move out) → `docs/tasks-done.md` (archive). Completed tasks and historical progress logs follow the same path; update `CHANGELOG.md` |
@@ -175,7 +175,7 @@ After changing code, check whether documentation needs syncing using the table b
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
 | 1.6 | 2.0.0 | 2026-12-11 | Tanox | Clarified that `tasks-done.md` archives both completed tasks and historical progress logs, and that the main list must not retain a historical progress-log section (documentation-only, no version bump) |
-| 1.5 | 2.0.0 | 2026-12-10 | Tanox | `插件提交规范.md`（Plugin Submission Guidelines）raised to 1.5: restored the inline ignores for the migration-layer `rename()` and the `wpca_update_settings` compatibility bridge, bringing the packaged plugin back to 0 ERROR / 0 WARNING; `Tested up to` raised to 7.2 after testing; documentation-only, no version bump |
+| 1.5 | 2.0.0 | 2026-12-10 | Tanox | `plugin-submission-guide.md`（Plugin Submission Guidelines）raised to 1.5: restored the inline ignores for the migration-layer `rename()` and the `wpca_update_settings` compatibility bridge, bringing the packaged plugin back to 0 ERROR / 0 WARNING; `Tested up to` raised to 7.2 after testing; documentation-only, no version bump |
 | 1.4 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 2.0.0 baseline (Admin Kit / admin-kit, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.3 | 1.10.7 | 2026-12-09 | Tanox | Authoritative standard changed to `.github/CONTRIBUTING.md` (root copy deleted); de-duplicated the document map, registered all 8 English mirrors and the version/temporary-file spec rows, and synced the 1.10.7 verification baseline (documentation-only, no version bump) |
 | 1.2 | 1.10.6 | 2026-12-09 | Tanox | Merged the former `openspec/` into `docs/specs`, `docs/changes` and `docs/archive`, retired OPENSPEC markers, and added §6 Spec and Proposal Flow |

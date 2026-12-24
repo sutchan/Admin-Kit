@@ -1,7 +1,7 @@
 # 管理工具箱用户操作指南
 
 > **适用基线**：3.3.2　|　**更新日期**：2026-12-10　|　**状态**：用户文档
-> 中文显示名为「管理工具箱」，英文品牌为 Admin Kit；设置入口为 **设置 > 管理工具箱 / 管理工具箱**。本文面向站点管理员与编辑用户。安装部署见 [`安装部署指南.md`](安装部署指南.md)；常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；功能背景见 [`功能模块说明.md`](功能模块说明.md)。
+> 中文显示名为「管理工具箱」，英文品牌为 Admin Kit；设置入口为 **设置 > 管理工具箱 / 管理工具箱**。本文面向站点管理员与编辑用户。安装部署见 [`installation-guide.md`](installation-guide.md)；常见问题见 [`faq-troubleshooting.md`](faq-troubleshooting.md)；功能背景见 [`overview-modules.md`](overview-modules.md)。
 
 ## 目录
 
@@ -34,7 +34,7 @@
 
 ## 2. 快速开始
 
-1. 安装并启用插件（见 [`安装部署指南.md`](安装部署指南.md) §3）。
+1. 安装并启用插件（见 [`installation-guide.md`](installation-guide.md) §3）。
 2. 进入后台 **设置 > 管理工具箱 / 管理工具箱**；页面有九个 Tab：常规 `general`、菜单 `menu`、清理 `cleanup`、性能 `performance`、访问控制 `access`、安全 `security`、登录 `login`、诊断 `diagnostics`、界面定制 `ui`。
 3. 八个设置 Tab（`general`/`cleanup`/`performance`/`access`/`security`/`login`/`diagnostics`/`ui`）合计 **50 个设置字段**；`menu` Tab 为独立渲染的菜单管理界面，不属于 settings section，也不计入这 50 个字段。
 4. 保持默认开关，逐项启用功能并在前台/后台验证效果。
@@ -164,7 +164,7 @@ sequenceDiagram
 2. 6 项检查为 `php_version`、`wp_version`、`debug_display`、`rest_api_open`、`captcha_gd_missing`、`xmlrpc_open`；报告缓存 12 小时。
 3. 用 `severity_filter` 按严重级别过滤告警，`show_warnings` 控制告警展示。
 4. `captcha_gd_missing` 仅提示 GD 不可用且验证码强制校验被跳过，不拒绝登录请求。
-5. 结合 [`FAQ与故障排除.md`](FAQ与故障排除.md) §3 的 WordPress `WP_DEBUG`、浏览器 Network 与数据库核对方法定位问题；诊断结果不自动修改站点配置。
+5. 结合 [`faq-troubleshooting.md`](faq-troubleshooting.md) §3 的 WordPress `WP_DEBUG`、浏览器 Network 与数据库核对方法定位问题；诊断结果不自动修改站点配置。
 
 ## 7. 保存、重置、导入导出与 AJAX
 

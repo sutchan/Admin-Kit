@@ -1,7 +1,7 @@
 # Admin Kit API 参考（T014）
 
 > **适用基线**：3.3.2　|　**更新日期**：2026-12-10　|　**状态**：快速参考
-> **HTTP 接口权威契约**见 [`API接口文档.md`](API接口文档.md) 与 [`openapi.yaml`](openapi.yaml)；本文为全局函数/选项/核心类速查，与权威文档保持同一事实。扩展能力规范见 [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md)，不做前瞻性承诺。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
+> **HTTP 接口权威契约**见 [`api-interface.md`](api-interface.md) 与 [`openapi.yaml`](openapi.yaml)；本文为全局函数/选项/核心类速查，与权威文档保持同一事实。扩展能力规范原提案已于 3.3.2 冗余清理中移除，接口仍处规范阶段，不做前瞻性承诺。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
 
 ## 全局函数库（`admin_kit_*` 前缀）
 
@@ -55,7 +55,7 @@ jQuery.post( ajaxurl, {
 
 失败示例（nonce 缺失）：`{"success":false,"error_code":1007,"message":"Invalid nonce","data":{}}`。
 权限不足示例：`{"success":false,"error_code":1002,"message":"Insufficient permissions","data":{}}`。
-运行期不发送 CSP；仪表盘仅返回只读统计，不提供数据库备份/恢复。完整契约见 [`API接口文档.md`](API接口文档.md) 与 [`openapi.yaml`](openapi.yaml)。
+运行期不发送 CSP；仪表盘仅返回只读统计，不提供数据库备份/恢复。完整契约见 [`api-interface.md`](api-interface.md) 与 [`openapi.yaml`](openapi.yaml)。
 
 ## 核心类（`AdminKit\Modules\*` 权威体系）
 
@@ -72,7 +72,7 @@ jQuery.post( ajaxurl, {
 
 ## 扩展 API（规范阶段）
 
-扩展注册/生命周期接口以 [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md) 为准，参考实现见 [`examples/sample-extension.php`](../examples/sample-extension.php)。接口落地前以本文标注「规范阶段」为准，不保证向后兼容。
+扩展注册/生命周期接口的原规范提案已随 3.3.2 历史归档清理移除，接口仍处规范阶段；参考实现见 [`examples/sample-extension.php`](../examples/sample-extension.php)。接口落地前以本文标注「规范阶段」为准，不保证向后兼容。
 
 ---
 

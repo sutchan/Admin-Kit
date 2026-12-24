@@ -1,7 +1,7 @@
 /**
  * Admin Kit — 后台菜单管理界面交互
  *
- * 拖拽排序、上下移动、子菜单展开、显示状态与设置表单联动。
+ * 控件绑定、子菜单展开、显示状态与设置表单联动；拖拽排序由 admin-kit-menu-manager-dragdrop.js 承担。
  *
  * @package AdminKit
  * @version 3.3.2
@@ -13,116 +13,6 @@
     'use strict';
 
     var Menu = window.AdminKit && window.AdminKit.Menu;
-    var dragged = null;
-    var subDragged = null;
-
-    function clearDragState() {
-        $('#admin-kit-menu-list .admin-kit-menu-item').removeClass('dragging drag-over-top drag-over-bottom');
-        $('#admin-kit-menu-list .admin-kit-menu-subitem').removeClass('dragging');
-        $('#admin-kit-menu-list .admin-kit-menu-sublist').removeClass('drag-over');
-        dragged = null;
-        subDragged = null;
-    }
-
-    function bindDragAndDrop() {
-        var $list = $('#admin-kit-menu-list');
-
-        $list.on('dragstart', '.admin-kit-menu-item', function (event) {
-            dragged = this;
-
-            if (event.originalEvent && event.originalEvent.dataTransfer) {
-                event.originalEvent.dataTransfer.effectAllowed = 'move';
-                event.originalEvent.dataTransfer.setData('text/plain', $(this).attr('data-slug'));
-            }
-
-            $(this).addClass('dragging');
-        });
-
-        $list.on('dragover', '.admin-kit-menu-item', function (event) {
-            event.preventDefault();
-
-            if (!dragged || dragged === this) {
-                return;
-            }
-
-            var rect = this.getBoundingClientRect();
-            var after = event.originalEvent.clientY > rect.top + rect.height / 2;
-
-            $(this).toggleClass('drag-over-bottom', after)
-                .toggleClass('drag-over-top', !after);
-        });
-
-        $list.on('dragleave', '.admin-kit-menu-item', function () {
-            $(this).removeClass('drag-over-top drag-over-bottom');
-        });
-
-        $list.on('drop', '.admin-kit-menu-item', function (event) {
-            event.preventDefault();
-
-            if (!dragged || dragged === this) {
-                clearDragState();
-                return;
-            }
-
-            var $target = $(this);
-
-            if ($target.hasClass('drag-over-bottom')) {
-                $target.after(dragged);
-            } else {
-                $target.before(dragged);
-            }
-
-            clearDragState();
-        });
-
-        $list.on('dragstart', '.admin-kit-menu-subitem', function (event) {
-            subDragged = this;
-            event.stopPropagation();
-
-            if (event.originalEvent && event.originalEvent.dataTransfer) {
-                event.originalEvent.dataTransfer.effectAllowed = 'move';
-            }
-
-            $(this).addClass('dragging');
-        });
-
-        $list.on('dragover', '.admin-kit-menu-sublist', function (event) {
-            if (!subDragged) {
-                return;
-            }
-
-            event.preventDefault();
-            event.stopPropagation();
-            $(this).addClass('drag-over');
-        });
-
-        $list.on('dragleave', '.admin-kit-menu-sublist', function () {
-            $(this).removeClass('drag-over');
-        });
-
-        $list.on('drop', '.admin-kit-menu-sublist', function (event) {
-            if (!subDragged) {
-                return;
-            }
-
-            event.preventDefault();
-            event.stopPropagation();
-
-            var $listItem = $(this);
-            var parent = String($listItem.attr('data-parent') || '');
-            var child = String($(subDragged).attr('data-slug') || '');
-
-            if (parent && child && parent !== child) {
-                $(subDragged).attr('data-parent', parent);
-                $listItem.append(subDragged);
-                $listItem.prop('hidden', false);
-            }
-
-            clearDragState();
-        });
-
-        $list.on('dragend', '.admin-kit-menu-item', clearDragState);
-    }
 
     function bindControls() {
         $('#admin-kit-menu-save').on('click', Menu.save);
@@ -232,7 +122,7 @@
             return;
         }
 
-        bindDragAndDrop();
+        window.AdminKit.MenuUI.bindDragAndDrop();
         bindControls();
         syncSubmitButton();
 

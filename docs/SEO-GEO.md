@@ -47,7 +47,7 @@
 | 社交预览 | `assets/social-preview.jpg`（1280×640，148,992 字节）已上传到 GitHub Settings，仓库页面 `og:image` 返回同尺寸同 SHA256 图片 | 本地文件 + `og:image` 校验 |
 | 最新 Release | body 更新为约 948 字符的结构化说明：安装、版本变更、升级注意、验证与完整变更链接 | GitHub API releases |
 | Release 工作流 | 从 `CHANGELOG.md` 提取当前版本段落，生成结构化 notes；不再只靠 `--generate-notes` | `.github/workflows/release.yml` |
-| GEO 文件 | 新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py` 与 `tools/repo_seo_lib.py` | 本地文件 + 检查脚本 |
+| GEO 文件 | 新增 `llms.txt`、`CITATION.cff`、`docs/seo-geo.md`、`tools/seo/repo-seo-check.py` 与 `tools/seo/repo_seo_lib.py` | 本地文件 + 检查脚本 |
 | Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明 | 本地文件 |
 | 社区健康文件 | 历史快照：2026-12-07 同步到 1.10.1；当前已同步到 2.0.0，`.github/SECURITY.md` 支持表为 1.11.x | `git diff` / `.github/` 文件头 |
 
@@ -73,11 +73,11 @@
 - `CITATION.cff`：标准软件引用元数据，含版本、许可证、关键词与仓库地址。
 - `docs/wiki/`：Wiki 页面内容源（Home、Installation、Configuration、FAQ、Troubleshooting）。
 - `.github/workflows/release.yml`：从 `CHANGELOG.md` 自动提取当前版本段落，生成结构化 Release notes。
-- `tools/repo_seo_check.py` + `tools/repo_seo_lib.py`：通过 GitHub REST API 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件。
-- `tools/version-sync-declarations.php`：把 `README.md` / `README.en.md` / `CITATION.cff` / `llms.txt` 的版本展示纳入版本一致性门禁。
+- `tools/seo/repo-seo-check.py` + `tools/seo/repo_seo_lib.py`：通过 GitHub REST API 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件。
+- `tools/version/version-sync-declarations.php`：把 `README.md` / `README.en.md` / `CITATION.cff` / `llms.txt` 的版本展示纳入版本一致性门禁。
 - `.github/CONTRIBUTING.md` / `.github/SECURITY.md` / `.github/SUPPORT.md`：刷新适用基线与支持版本表。
 - GitHub 远端：仓库名改为 `Admin-Kit`，description、topics、homepage、has_wiki 已通过 REST API 更新；Release body 已更新。
-- 仓库内引用：`README*`、`AGENTS.md`、`CITATION.cff`、`index.html`、`llms.txt`、`docs/wiki/*`、`docs/specs/*`、`.github/*`、插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To` 与 `tools/repo_seo_*.py` 默认仓库名统一为新地址。
+- 仓库内引用：`README*`、`AGENTS.md`、`CITATION.cff`、`index.html`、`llms.txt`、`docs/wiki/*`、`docs/specs/*`、`.github/*`、插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To` 与 `tools/seo/repo_seo_*` 默认仓库名统一为新地址。
 
 ## 6. 面向生成式引擎的内容结构
 
@@ -135,7 +135,7 @@ GitHub 会剥离 README 中的 `<script>`，因此不在 README 内联 JSON-LD�
 ### 7.1 远端检查（推送后）
 
 ```bash
-python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit \
+python tools/seo/repo-seo-check.py --owner sutchan --repo Admin-Kit \
   --output .tmp/seo-check.json
 ```
 
@@ -201,13 +201,13 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 
 | 文件 | 版本 | 说明 |
 |------|------|------|
-| `docs/SEO-GEO.md` | 1.10.1 | 新建；记录 SEO/GEO 基线、实现与验收 |
-| `tools/repo_seo_check.py` | 1.10.1 | 新建；SEO/GEO 可重复检查入口 |
-| `tools/repo_seo_lib.py` | 1.10.1 | 新建；SEO/GEO 检查逻辑 |
+| `docs/seo-geo.md` | 1.10.1 | 新建；记录 SEO/GEO 基线、实现与验收 |
+| `tools/seo/repo-seo-check.py` | 1.10.1 | 新建；SEO/GEO 可重复检查入口 |
+| `tools/seo/repo_seo_lib.py` | 1.10.1 | 新建；SEO/GEO 检查逻辑 |
 | `README.md` | 1.10.1 | 重构用户入口与结构化事实 |
 | `README.en.md` | 1.10.1 | 英文镜像同步 |
-| `docs/SEO-GEO.md` | 1.10.7 | 复核当前版本基线、中文显示名与社区规范入口；1.10.1 行为历史快照 |
-| `docs/SEO-GEO.md` | 1.11.2 | 同步 管理工具箱 / admin-kit 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
-| `docs/SEO-GEO.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit`、About/Homepage/Topics 更新与仓库内链接同步 |
+| `docs/seo-geo.md` | 1.10.7 | 复核当前版本基线、中文显示名与社区规范入口；1.10.1 行为历史快照 |
+| `docs/seo-geo.md` | 1.11.2 | 同步 管理工具箱 / admin-kit 与 1.11.2 验证基线；1.10.7 及更早为历史快照 |
+| `docs/seo-geo.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit`、About/Homepage/Topics 更新与仓库内链接同步 |
 | `README.md` / `README.en.md` | 2.0.0 | 2026-12-11 重构为「问题 → 能力 → 验证」结构：新增「为什么选择」、设置页签字段表、升级与迁移、可复制的本地校验命令与结构化 AI 事实块；修正登录能力入口归属 |
 | `README.md` / `README.en.md` / `llms.txt` | 3.0.0 | 2026-12-12 校正字段数、前缀统一版本、2.0.0 改名对象与破坏性版本指向；补充默认开启/关闭、不做什么、版本线迁移表与升级后数据保留说明 |

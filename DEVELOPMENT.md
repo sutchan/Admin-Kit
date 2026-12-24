@@ -49,7 +49,7 @@ composer phpcbf           # 自动修复格式问题
 find AdminKit -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
-本机无全局 PHP 时，可临时使用 `.tmp/php/php.exe`（不入库）执行只读校验，例如 `.tmp/php/php.exe tools/version-sync.php`；不得据此声称完整测试通过。按 `.github/CONTRIBUTING.md` §8 在提交信息标注「待 CI/PHP 环境验证」，最终以 `.github/workflows/ci.yml` 全绿为准。
+本机无全局 PHP 时，可临时使用 `.tmp/php/php.exe`（不入库）执行只读校验，例如 `.tmp/php/php.exe tools/version/version-sync.php`；不得据此声称完整测试通过。按 `.github/CONTRIBUTING.md` §8 在提交信息标注「待 CI/PHP 环境验证」，最终以 `.github/workflows/ci.yml` 全绿为准。
 
 ## 4. 添加一个新模块
 
@@ -63,10 +63,10 @@ find AdminKit -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
 ## 5. 版本与发布
 
-版本号唯一来源为仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 是派生声明。只改 `VERSION` 后运行 `php tools/version-sync.php --write`，再用 `php tools/version-sync.php` 校验；语义、发布步骤与冻结范围见 `.github/CONTRIBUTING.md` §9 与 `docs/版本管理规范.md`。变更记录写入根 `CHANGELOG.md`。
+版本号唯一来源为仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 是派生声明。只改 `VERSION` 后运行 `php tools/version/version-sync.php --write`，再用 `php tools/version/version-sync.php` 校验；语义、发布步骤与冻结范围见 `.github/CONTRIBUTING.md` §9 与 `docs/version-management.md`。变更记录写入根 `CHANGELOG.md`。
 
-> 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除，版本同步仅使用 `tools/version-sync.php`。
+> 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除，版本同步仅使用 `tools/version/version-sync.php`。
 
 ## 6. 验证基线
 
-发布记录中的基线数据：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **6 文件 0 失败**；覆盖率 **29.78%（1201/4033，非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。
+发布记录中的基线数据：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**（含 `tools/`，排除 `vendor/`）、JS 语法 **6 文件 0 失败**；覆盖率 **29.78%（1201/4033，非阻塞）**。版本校验路径修正为 `.github/CONTRIBUTING.md` 后，`php tools/version/version-sync.php` 只读校验应通过；`git diff --check` 也须通过。

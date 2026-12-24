@@ -1,7 +1,7 @@
 # 管理工具箱 FAQ 与故障排除指南
 
 > **适用基线**：3.3.2　|　**更新日期**：2026-12-10　|　**状态**：用户文档
-> 中文显示名为「管理工具箱」，设置入口为 **设置 > 管理工具箱 / 管理工具箱**。前置阅读：[`安装部署指南.md`](安装部署指南.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`优化建议.md`](优化建议.md) 与 [`tasks.md`](tasks.md)。
+> 中文显示名为「管理工具箱」，设置入口为 **设置 > 管理工具箱 / 管理工具箱**。前置阅读：[`installation-guide.md`](installation-guide.md)、[`user-guide.md`](user-guide.md)。本文列出**当前版本已知现象**；缺陷跟踪见 [`optimizations.md`](optimizations.md) 与 [`tasks.md`](tasks.md)。
 
 ## 目录
 
@@ -50,7 +50,7 @@
 `admin_kit_dashboard_stats` 异步读取数据库体积（`database_size`）、transients 数量（`transients`）、孤立 postmeta（`orphaned_postmeta`）与孤立 termmeta（`orphaned_termmeta`），结果经插件缓存层缓存。统计是**只读**的，不执行备份、恢复或表优化；如需这些操作请使用站点运维工具。
 
 **Q12：如何知道某个功能是否启用？**
-查看 `admin_kit_settings` 选项（数据库 `wp_options` 或 `admin_kit_get_settings()`）；权限项在 `permissions.*`（限制后台访问、限制指定页面、页面列表、限制特权功能），激活默认值见 [`安装部署指南.md`](安装部署指南.md) §4.2。
+查看 `admin_kit_settings` 选项（数据库 `wp_options` 或 `admin_kit_get_settings()`）；权限项在 `permissions.*`（限制后台访问、限制指定页面、页面列表、限制特权功能），激活默认值见 [`installation-guide.md`](installation-guide.md) §4.2。
 
 **Q13：从旧版本升级后，菜单与缓存数据会怎样？**
 菜单定制数据会在首次读取时从 `admin_kit_settings.menu_customizer` **幂等迁移**到 `admin_kit_menu_customizer_settings`，旧数据保留不删除；插件激活时的默认设置不会覆盖已有值。文件缓存已迁至 `uploads/admin-kit-cache/`，旧目录 `AdminKit/cache/` 不再使用，可在确认后手动删除。若升级后定制项未生效，先清空对象缓存再重试（见 Q2）。
@@ -82,7 +82,7 @@
 3. **浏览器开发者工具**：检查控制台错误、Network 中 `admin-ajax.php` 请求与响应、设置页语义 ID（`admin-kit-settings-tabs` 等）。
 4. **数据库核对**：`wp_options` 中查询 `admin_kit_%`；缓存项前缀 `admin_kit_cache_%`；用户元数据前缀 `admin_kit_`；2FA 使用 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`。
 5. **自动加载冒烟测试**：`tests/PluginAutoloadSmokeTest.php` 检查类可加载（需 PHP 环境，由 CI 执行）。
-6. **版本核对**：根目录 `VERSION` 是唯一版本源，`AdminKit/admin-kit.php` 的 `Version:` 与 `ADMIN_KIT_VERSION` 由 `tools/version-sync.php --write` 同步；运行 `php tools/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
+6. **版本核对**：根目录 `VERSION` 是唯一版本源，`AdminKit/admin-kit.php` 的 `Version:` 与 `ADMIN_KIT_VERSION` 由 `tools/version/version-sync.php --write` 同步；运行 `php tools/version/version-sync.php` 校验一致性。版本历史见 `CHANGELOG.md`。
 
 ## 4. 紧急恢复
 
@@ -92,11 +92,11 @@
 | 数据库异常写入 | 从站点备份恢复 `wp_options` 中 `admin_kit_%` 记录；或执行 `DELETE FROM wp_options WHERE option_name LIKE 'admin_kit_%'`（**先由运维工具备份**）。插件本身不提供数据库备份/恢复 |
 | 登录被 2FA 锁定 | 优先使用未使用的恢复码登录；仍无法登录时由管理员在用户资料页重置 2FA，或通过数据库清除对应 user 的 `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`（先备份） |
 | AJAX 全面失败 | 检查 `admin-ajax.php` 是否可访问、nonce 字段名是否为 `_wpnonce`、动作串是否为 `admin_kit_ajax_nonce`、是否使用管理员账号 |
-| 升级后异常 | 按 [`安装部署指南.md`](安装部署指南.md) §7 回滚插件目录与站点数据库备份 |
+| 升级后异常 | 按 [`installation-guide.md`](installation-guide.md) §7 回滚插件目录与站点数据库备份 |
 
 ## 5. 提交问题前检查清单
 
-- [ ] 根 `VERSION` 与插件头 `Version:`、`ADMIN_KIT_VERSION` 一致（`php tools/version-sync.php` 通过），包完整（含 `includes/modules/`、`uninstall.php`）
+- [ ] 根 `VERSION` 与插件头 `Version:`、`ADMIN_KIT_VERSION` 一致（`php tools/version/version-sync.php` 通过），包完整（含 `includes/modules/`、`uninstall.php`）
 - [ ] 已按 FAQ 与故障排除矩阵自查
 - [ ] 记录 WordPress/PHP/MySQL 版本、浏览器、复现步骤、Network 响应体
 - [ ] 明确区分“已知限制”与新问题

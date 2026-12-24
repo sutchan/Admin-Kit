@@ -71,4 +71,4 @@ wp plugin install admin-kit.zip --activate
 - Issues: https://github.com/sutchan/Admin-Kit/issues
 - Releases: https://github.com/sutchan/Admin-Kit/releases
 - Wiki: https://github.com/sutchan/Admin-Kit/wiki
-- SEO/GEO notes: https://github.com/sutchan/Admin-Kit/blob/main/docs/SEO-GEO.md
+- SEO/GEO notes: https://github.com/sutchan/Admin-Kit/blob/main/docs/seo-geo.md

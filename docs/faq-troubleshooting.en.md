@@ -1,8 +1,8 @@
 # Admin Kit FAQ and Troubleshooting Guide (English)
 
 > **Applies to**: 3.3.2  |  **Last updated**: 2026-12-09  |  **Status**: User documentation
-> The Chinese display name is 「Admin Kit」 and the settings entry is **Settings > Admin Kit / Admin Kit**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`优化建议.md`](优化建议.md) and [`tasks.md`](tasks.md).
-> The Simplified Chinese original is [`FAQ与故障排除.md`](FAQ与故障排除.md); when the two diverge, the Chinese original wins.
+> The Chinese display name is 「Admin Kit」 and the settings entry is **Settings > Admin Kit / Admin Kit**. Read first: [`installation-guide.en.md`](installation-guide.en.md), [`user-guide.en.md`](user-guide.en.md). This document lists **known behaviours of the current version**; defect tracking lives in [`optimizations.md`](optimizations.md) and [`tasks.md`](tasks.md).
+> The Simplified Chinese original is [`faq-troubleshooting.md`](faq-troubleshooting.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
 
@@ -83,7 +83,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 3. **Browser developer tools**: check console errors, the `admin-ajax.php` requests and responses in Network, and the settings page semantic IDs (`admin-kit-settings-tabs` and so on).
 4. **Database verification**: query `admin_kit_%` in `wp_options`; the cache entry prefix is `admin_kit_cache_%`; user meta uses the `admin_kit_` prefix; 2FA uses `admin_kit_two_factor_enabled` / `admin_kit_two_factor_secret` / `admin_kit_two_factor_recovery_codes`.
 5. **Autoload smoke test**: `tests/PluginAutoloadSmokeTest.php` verifies that the classes load (requires a PHP environment; executed by CI).
-6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `ADMIN_KIT_VERSION` in `AdminKit/admin-kit.php` are synchronized by `tools/version-sync.php --write`. Run `php tools/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
+6. **Version verification**: the root `VERSION` file is the single source of truth; `Version:` and `ADMIN_KIT_VERSION` in `AdminKit/admin-kit.php` are synchronized by `tools/version/version-sync.php --write`. Run `php tools/version/version-sync.php` to verify consistency. Version history lives in `CHANGELOG.md`.
 
 ## 4. Emergency Recovery
 
@@ -97,7 +97,7 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 
 ## 5. Pre-Submission Checklist
 
-- [ ] The root `VERSION`, plugin header `Version:`, and `ADMIN_KIT_VERSION` agree (`php tools/version-sync.php` passes), and the package is complete (contains `includes/modules/` and `uninstall.php`)
+- [ ] The root `VERSION`, plugin header `Version:`, and `ADMIN_KIT_VERSION` agree (`php tools/version/version-sync.php` passes), and the package is complete (contains `includes/modules/` and `uninstall.php`)
 - [ ] You have worked through this FAQ and the troubleshooting matrix
 - [ ] You recorded the WordPress/PHP/MySQL versions, the browser, the reproduction steps and the Network response body
 - [ ] You can clearly separate "known limitation" from a new problem
@@ -110,8 +110,8 @@ No. The runtime does not emit Content-Security-Policy. Do not treat CSP as an im
 | 1.7 | 2.0.1 | 2026-12-11 | Tanox | Synced to 2.0.1: 33 settings fields (new dashboard widget toggle under General) and the `admin_kit_client_ip` filter for lockout IP resolution (documentation only) |
 | 1.6 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit / admin-kit, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | Corrected GD-absent behaviour, CSP boundary, 2FA meta, uninstall cleanup, multisite, read-only database statistics and the five AJAX actions |
-| 1.4 | 1.10.0 | 2026-12-07 | Tanox | Documented the Menu tab, hidden-item recovery and protected menus; aligned with `FAQ与故障排除.md` v1.5 |
+| 1.4 | 1.10.0 | 2026-12-07 | Tanox | Documented the Menu tab, hidden-item recovery and protected menus; aligned with `faq-troubleshooting.md` v1.5 |
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Diagnostics tab delivered (switch, 12-hour report cache, `#admin-kit-health-notice`); settings entry corrected to `options-general.php?page=admin-kit` |
-| 1.2 | 1.9.18 | 2026-12-01 | Tanox | Synced the login protection wording: Q4/Q5 and the matrix now reflect switches that are off by default and 2FA binding on the profile page; aligned with `FAQ与故障排除.md` v1.3 |
-| 1.1 | 1.9.18 | 2026-11-25 | Tanox | Added the post-upgrade data migration entry (Q13); corrected the 2FA recovery-code statement; aligned with `FAQ与故障排除.md` v1.2 |
-| 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `FAQ与故障排除.md`: 12 FAQ entries, troubleshooting matrix, diagnostics, emergency recovery and the pre-submission checklist |
+| 1.2 | 1.9.18 | 2026-12-01 | Tanox | Synced the login protection wording: Q4/Q5 and the matrix now reflect switches that are off by default and 2FA binding on the profile page; aligned with `faq-troubleshooting.md` v1.3 |
+| 1.1 | 1.9.18 | 2026-11-25 | Tanox | Added the post-upgrade data migration entry (Q13); corrected the 2FA recovery-code statement; aligned with `faq-troubleshooting.md` v1.2 |
+| 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `faq-troubleshooting.md`: 12 FAQ entries, troubleshooting matrix, diagnostics, emergency recovery and the pre-submission checklist |

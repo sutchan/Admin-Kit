@@ -287,13 +287,13 @@ add_filter( 'admin_kit_update_settings', function ( array $settings ): array {
 
 - 开发指南：[`DEVELOPMENT.md`](DEVELOPMENT.md)
 - 贡献规范：[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
-- 版本管理：[`docs/版本管理规范.md`](docs/版本管理规范.md)
-- 提交与发布：[`docs/插件提交规范.md`](docs/插件提交规范.md)
+- 版本管理：[`docs/version-management.md`](docs/version-management.md)
+- 提交与发布：[`docs/plugin-submission-guide.md`](docs/plugin-submission-guide.md)
 - 项目指令：[`AGENTS.md`](AGENTS.md)
 - 文档索引：[`docs/README.md`](docs/README.md)
 - 规范与提案：[`docs/specs/`](docs/specs/)
 - 扩展示例：[`examples/sample-extension.php`](examples/sample-extension.php)
-- SEO/GEO 说明：[`docs/SEO-GEO.md`](docs/SEO-GEO.md)
+- SEO/GEO 说明：[`docs/seo-geo.md`](docs/seo-geo.md)
 - AI 检索摘要：[`llms.txt`](llms.txt)
 - 引用元数据：[`CITATION.cff`](CITATION.cff)
 
@@ -322,11 +322,11 @@ composer test     # PHPUnit
 composer phpcs    # WordPress Coding Standards
 
 cd ..
-php tools/version-sync.php          # 只读校验版本一致性
-php tools/version-sync.php --write  # 从 VERSION 写入派生声明
+php tools/version/version-sync.php          # 只读校验版本一致性
+php tools/version/version-sync.php --write  # 从 VERSION 写入派生声明
 ```
 
-**3.0.1 验证基线**：PHPUnit **122 tests / 460 assertions**、PHPCS **155 文件 0 error / 0 warning**、PHP lint 通过；覆盖率保持非阻塞报告。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version-sync.php` 同步。
+**3.0.1 验证基线**：PHPUnit **122 tests / 460 assertions**、PHPCS **155 文件 0 error / 0 warning**、PHP lint 通过；覆盖率保持非阻塞报告。版本号唯一来源为根目录 `VERSION`，派生声明由 `php tools/version/version-sync.php` 同步。
 
 ## 安全与隐私
 

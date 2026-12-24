@@ -8,8 +8,8 @@
  * every managed version declaration.
  *
  * Usage:
- *   php tools/version-sync.php            # check only (default, CI mode)
- *   php tools/version-sync.php --write    # apply the version to managed files
+ *   php tools/version/version-sync.php            # check only (default, CI mode)
+ *   php tools/version/version-sync.php --write    # apply the version to managed files
  *
  * @package AdminKit
  */
@@ -19,7 +19,7 @@ declare(strict_types=1);
 require __DIR__ . '/version-sync-lib.php';
 require __DIR__ . '/version-sync-declarations.php';
 
-$root         = dirname( __DIR__ );
+$root         = dirname( __DIR__, 2 );
 $version_file = $root . '/VERSION';
 
 if ( ! is_file( $version_file ) ) {
@@ -67,5 +67,5 @@ if ( empty( $errors ) ) {
 foreach ( $errors as $error ) {
 	echo '[FAIL] ' . $error . PHP_EOL;
 }
-echo 'Version consistency check failed: ' . count( $errors ) . ' mismatch(es). Run `php tools/version-sync.php --write`.' . PHP_EOL;
+echo 'Version consistency check failed: ' . count( $errors ) . ' mismatch(es). Run `php tools/version/version-sync.php --write`.' . PHP_EOL;
 exit( 1 );

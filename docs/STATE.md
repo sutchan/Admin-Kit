@@ -52,13 +52,13 @@
    - 上传 `admin-kit-v3.3.2.zip`（来自 [v3.3.2 Release](https://github.com/sutchan/Admin-Kit/releases/tag/v3.3.2)）；文件名保持 `admin-kit-v3.3.2.zip`。
    - 填表核对：Plugin Name `Admin Kit`、slug `admin-kit`、`Contributors: xepin`、`Stable tag: 3.3.2`、`Tested up to: 7.2`；Donate link 按 D-11 留空（该 note 不影响审核）。
    - 确认发布包顶层含 `admin-kit.php` / `readme.txt` / `uninstall.php` / `assets` / `includes` / `languages`，无 `tests/` / `vendor/` / `tools/`。
-   - 提交后记录审核状态并反馈，由我更新 `tasks.md` / `STATE.md` 并归档 WPORG-001。
+   - 提交后记录审核状态并反馈，由我更新 `tasks.md` / `state.md` 并归档 WPORG-001。
    - 审核通过后配置仓库 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与变量 `WPORG_ENABLED=true`，后续版本由 `release.yml` 的 `wporg` job 自动同步。
 2. **落实 B-T015 录制资源（2027 年 1 月上旬前）**
    - 录屏与剪辑资源/人力；脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)。
    - 若 1 月上旬仍无法到位，重新以弹出选项评估排期或范围，不静默延期。
 3. **维护质量门禁与版本纪律**
-   - 新增代码同步补测，维持覆盖率 ≥70% 的阻断门禁；提交前跑 PHPUnit / PHPCS / PHP lint / `php tools/version-sync.php`。
+   - 新增代码同步补测，维持覆盖率 ≥70% 的阻断门禁；提交前跑 PHPUnit / PHPCS / PHP lint / `php tools/version/version-sync.php`。
    - 纯文档变更不提升版本，记入 `CHANGELOG.md` `[Unreleased]`；完成任务移入 `docs/tasks-done.md` 并同步本快照。
 4. **保持文档同步**
    - 改动功能后同步 `docs/specs/` 对应规范、中文语言包与 8 份英文镜像中受影响项。
@@ -93,7 +93,7 @@
 |------|------|
 | 覆盖率余量小 | 当前 71.80%（门槛 70%），新增代码必须同步补测；CI 覆盖率 job 为阻断 |
 | 超限文件 | 非测试 PHP 源文件 >200 行必须拆分（「主类/主 trait + 任务 trait」）；测试文件按用例聚合可超 200 行；当前 0 个超限 |
-| 版本单一来源 | 只改根 `VERSION`，用 `php tools/version-sync.php --write` 同步；校验用 `php tools/version-sync.php`；禁止批量刷写文件头注释 |
+| 版本单一来源 | 只改根 `VERSION`，用 `php tools/version/version-sync.php --write` 同步；校验用 `php tools/version/version-sync.php`；禁止批量刷写文件头注释 |
 | 纯文档变更 | 不提升插件版本，只记入 `CHANGELOG.md` `[Unreleased]` |
 | 任务清单双文件 | `docs/tasks.md` 只保留未完成项与决策记录；已完成任务与历史进度日志迁入 `docs/tasks-done.md`，两处不得并存 |
 | 语言包 | POT/PO/MO 三方必须同步重建；当前 **319 条**，`zh_CN` 与 `en_US` 均 100% 已翻译、0 fuzzy |

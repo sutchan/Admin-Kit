@@ -62,7 +62,7 @@
 ### OPT-003（P1）设置字段回显读取错误 option 键
 
 - **问题背景**：`Settings_Fields::render_field()` 对每个字段执行 `get_option($args['id'])`（`modules/admin/settings/class-admin-kit-settings-fields.php:112-118`），但实际保存路径为 `register_setting('admin-kit','admin_kit_settings')` 与嵌套结构（`class-admin-kit-settings-registration-tasks.php:81-83`、`class-admin-kit-settings-validation.php:35-43`、`includes/ajax/settings-ajax.php:55`）。当前 4 个已注册字段回显均可能错误。
-- **实施方案**：技术选型——以 `admin_kit_get_settings()` 为唯一读源，按分组键路径取值；步骤：①`render_field()` 改为 `admin_kit_get_settings()['general'][$id] ?? get_option($id,$default)`；②按字段类型应用白名单消毒；③补“保存→刷新→回显”回归测试；④同步修正 `docs/FAQ与故障排除.md` 中该现象描述。
+- **实施方案**：技术选型——以 `admin_kit_get_settings()` 为唯一读源，按分组键路径取值；步骤：①`render_field()` 改为 `admin_kit_get_settings()['general'][$id] ?? get_option($id,$default)`；②按字段类型应用白名单消毒；③补“保存→刷新→回显”回归测试；④同步修正 `docs/faq-troubleshooting.md` 中该现象描述。
 - **预期效果**：字段回显正确率 **0%→100%**；用户“保存无效”工单预计显著下降。
 - **实施优先级**：**P1**。
 - **实施状态（1.9.18 已完成）**：`Settings_Fields::render_field()` 改为优先读取嵌套结构 `admin_kit_settings[group][id]`（嵌套优先，缺失时回退独立 option），并以 `array_key_exists` 判定以保证 `0` / `false` 等假值正确回显；字段 `name` 属性同步输出为 `admin_kit_settings[group][id]`；新增 `group` 字段标识与 `esc_textarea` / `checked` / `selected` 测试桩；补充「保存→刷新→回显」回归用例（`tests/SettingsFieldsEchoTest.php`）。
@@ -86,7 +86,7 @@
 ### OPT-005（P1）“禁用 REST API”在纯 REST 请求上不生效
 
 - **问题背景**：`rest_authentication_errors` 仅在 `optimize_frontend_resources()` 中添加（`modules/utilities/classes/class-admin-kit-resources-optimization-tasks.php:57-59`），而该方法挂 `wp_enqueue_scripts`（`class-admin-kit-resources.php:63`）；`/wp-json` 请求不触发脚本入队。回调仅拦截未登录用户并返回 401（`:112-119`），与规格“仅认证用户可访问”的状态码语义不一致。
-- **实施方案**：技术选型——在 `rest_api_init`（或 `plugins_loaded`）注册过滤，必要时辅以 `rest_pre_dispatch`；步骤：①迁移过滤注册点；②未登录返回 `WP_Error('rest_not_logged_in', ..., ['status'=>403])` 与规格对齐；③补真实 HTTP 集成测试（匿名/登录各一）；④在 `docs/API接口文档.md` 与用户指南更新行为说明。
+- **实施方案**：技术选型——在 `rest_api_init`（或 `plugins_loaded`）注册过滤，必要时辅以 `rest_pre_dispatch`；步骤：①迁移过滤注册点；②未登录返回 `WP_Error('rest_not_logged_in', ..., ['status'=>403])` 与规格对齐；③补真实 HTTP 集成测试（匿名/登录各一）；④在 `docs/api-interface.md` 与用户指南更新行为说明。
 - **预期效果**：匿名 REST 请求拦截率在当前路径下 **0%→100%**；状态码语义与规格一致；误配置导致的绕过风险消除。
 - **实施优先级**：**P1**（安全开关实效性）。
 - **实施状态（1.9.18 已完成）**：REST 限制过滤改由 `Resources::init()` 的 `rest_api_init`（priority 1）注册 `rest_authentication_errors`；匿名请求返回 `WP_Error('rest_not_logged_in', …, ['status' => 403])`，已登录用户与既有错误透传不拦截；纯 REST 请求路径的拦截率 **0%→100%**，状态码语义与规格对齐；新增 `tests/RestApiRestrictionTest.php` 覆盖匿名/已登录两条路径。
@@ -154,10 +154,10 @@
 ### OPT-012（P2）测试/质量门禁与对外契约缺口
 
 - **问题背景**：`composer test` 为裸 `phpunit`（`AdminKit/composer.json:33-38`），`phpunit.xml.dist` 仅配置 coverage include、无阈值（`phpunit.xml.dist:14-18`）；CI 中 PHPCS `continue-on-error: true`（`.github/workflows/ci.yml:34-39`）；运行时无 REST 端点，OpenAPI 此前缺失；`docs/api-reference.md:34` 的响应结构描述与实际漂移。
-- **实施方案**：技术选型——PCOV/Xdebug 覆盖率 + PHPCS 阻塞门禁 + OpenAPI 3.1（本批已补 `docs/openapi.yaml`）；步骤：①接入 `--coverage-text --min=70`；②规则集调优后移除 `continue-on-error`；③按需新增 `admin_kit/v1` REST 路由（含 `permission_callback`）并同步 `openapi.yaml`；④本批文档已补齐，后续每次公开接口变更须同步契约与 `API接口文档.md`；⑤`uninstall.php` 补 cron unschedule 与缓存目录清理说明。
+- **实施方案**：技术选型——PCOV/Xdebug 覆盖率 + PHPCS 阻塞门禁 + OpenAPI 3.1（本批已补 `docs/openapi.yaml`）；步骤：①接入 `--coverage-text --min=70`；②规则集调优后移除 `continue-on-error`；③按需新增 `admin_kit/v1` REST 路由（含 `permission_callback`）并同步 `openapi.yaml`；④本批文档已补齐，后续每次公开接口变更须同步契约与 `api-interface.md`；⑤`uninstall.php` 补 cron unschedule 与缓存目录清理说明。
 - **预期效果**：覆盖率门禁 **0→≥70%**；PHPCS 由非阻断→强制；对外 REST 端点 0→可用且有机器可读契约；卸载残留目录 **≥2→0**（若同时落地目录清理）。
 - **实施优先级**：**P2**（工程治理，可随版本渐进）。
-- **实施状态（部分闭环 → 2.0.0 更新）**：①覆盖率门禁工具 `tools/check-coverage.php`（解析 Clover 报告、默认阈值 70%）、composer `test:coverage` 脚本与 CI `coverage` 作业均已就绪，但 2.0.0 实测覆盖率 **29.78%（1201/4033）低于 70%**，门禁仍为**非阻塞**——覆盖率补测保留为优化建议（VERIFY-005 / TASK-DOC-012A）；②**PHPCS 已落地**：清理至 **151 文件 0 违规**，CI `continue-on-error` 已移除、门禁转阻塞（2.0.0 实证通过）；③`docs/openapi.yaml`（OpenAPI 3.1）已补齐并与 `docs/API接口文档.md` 同步，已注册 AJAX 接口由 4 个更正为 5 个（补 `admin_kit_dashboard_stats`）；④`uninstall.php` 补充清理 WP-Cron 事件与文件缓存目录，1.10.7 起 DELETE 语句均用 `$wpdb->prepare()` 绑定。**未新增 `admin_kit/v1` REST 路由**——本插件对外仍仅提供 AJAX（5 个 action），REST 端点保持「无」的设计取舍。
+- **实施状态（部分闭环 → 2.0.0 更新）**：①覆盖率门禁工具 `tools/check-coverage.php`（解析 Clover 报告、默认阈值 70%）、composer `test:coverage` 脚本与 CI `coverage` 作业均已就绪，但 2.0.0 实测覆盖率 **29.78%（1201/4033）低于 70%**，门禁仍为**非阻塞**——覆盖率补测保留为优化建议（VERIFY-005 / TASK-DOC-012A）；②**PHPCS 已落地**：清理至 **151 文件 0 违规**，CI `continue-on-error` 已移除、门禁转阻塞（2.0.0 实证通过）；③`docs/openapi.yaml`（OpenAPI 3.1）已补齐并与 `docs/api-interface.md` 同步，已注册 AJAX 接口由 4 个更正为 5 个（补 `admin_kit_dashboard_stats`）；④`uninstall.php` 补充清理 WP-Cron 事件与文件缓存目录，1.10.7 起 DELETE 语句均用 `$wpdb->prepare()` 绑定。**未新增 `admin_kit/v1` REST 路由**——本插件对外仍仅提供 AJAX（5 个 action），REST 端点保持「无」的设计取舍。
 
 ---
 

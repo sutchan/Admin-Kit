@@ -31,22 +31,22 @@
 | `README.en.md` | 本文的英文镜像（索引、格式约定与术语表） | 元规范（英，8 份之一） |
 | `tasks.md` | 进行中 / 待办任务清单（当前 2 项） | 仅保留未完成项 |
 | `tasks-done.md` | 已完成任务与历史进度日志归档 | 只增不改，保持主清单精简 |
-| [`STATE.md`](STATE.md) | 项目进度快照：已完成事项、进行中事项、下一步计划、已知坑与注意事项 | 现行快照（风险与进展速览） |
-| [`项目概述.md`](项目概述.md) / [`overview.en.md`](overview.en.md) | 背景、目标、技术栈选型、架构设计与目录速览 | 现行文档（中/英） |
-| [`安装部署指南.md`](安装部署指南.md) / [`installation-guide.en.md`](installation-guide.en.md) | 环境依赖、安装配置、多环境方案与验证方法 | 现行文档（中/英） |
-| [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md) | 按模块的核心功能、业务流程图与关键逻辑 | 现行文档（中/英） |
-| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP 接口：路径/方法/参数/响应/错误码/示例；OpenAPI 3.1 机器可读契约（含 5 个 AJAX action） | 现行文档 |
+| [`state.md`](state.md) | 项目进度快照：已完成事项、进行中事项、下一步计划、已知坑与注意事项 | 现行快照（风险与进展速览） |
+| [`overview.md`](overview.md) / [`overview.en.md`](overview.en.md) | 背景、目标、技术栈选型、架构设计与目录速览 | 现行文档（中/英） |
+| [`installation-guide.md`](installation-guide.md) / [`installation-guide.en.md`](installation-guide.en.md) | 环境依赖、安装配置、多环境方案与验证方法 | 现行文档（中/英） |
+| [`overview-modules.md`](overview-modules.md) / [`overview-modules.en.md`](overview-modules.en.md) | 按模块的核心功能、业务流程图与关键逻辑 | 现行文档（中/英） |
+| [`api-interface.md`](api-interface.md) / [`openapi.yaml`](openapi.yaml) | HTTP 接口：路径/方法/参数/响应/错误码/示例；OpenAPI 3.1 机器可读契约（含 5 个 AJAX action） | 现行文档 |
 | [`user-guide.md`](user-guide.md) / [`user-guide.en.md`](user-guide.en.md) | 角色权限、操作流程图与详细步骤（含 T013 内容） | 现行文档（中/英） |
 | [`video-tutorial.md`](video-tutorial.md) | 视频教程脚本与分镜：分集规划、逐字旁白、屏幕操作与素材清单（T015） | 现行文档（英文镜像未翻译） |
-| [`FAQ与故障排除.md`](FAQ与故障排除.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | 常见问题、排障矩阵、诊断方法与紧急恢复 | 现行文档（中/英） |
-| [`优化建议.md`](优化建议.md) / [`optimizations.en.md`](optimizations.en.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已实施；覆盖率、多站点等验证项未闭环） |
+| [`faq-troubleshooting.md`](faq-troubleshooting.md) / [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | 常见问题、排障矩阵、诊断方法与紧急恢复 | 现行文档（中/英） |
+| [`optimizations.md`](optimizations.md) / [`optimizations.en.md`](optimizations.en.md) | 代码/架构/性能/UX 评估结论与 12 项优化建议（背景/方案/效果/优先级/实施状态） | 评估结论（12 项已实施；覆盖率、多站点等验证项未闭环） |
 | [`specs/admin-ui-customization/spec.md`](specs/admin-ui-customization/spec.md) | 后台界面定制规范：角色作用域、后台外观、Metabox、管理工具栏、侧边菜单高级交互与分期验收 | 现行规范（P1 已实现，P2/P3 待办） |
 | [`api-reference.md`](api-reference.md) / [`api-reference.en.md`](api-reference.en.md) | 全局函数、过滤器、选项与核心类速查（T014） | 快速参考；HTTP 契约以上方 OpenAPI 文档为准 |
-| [`版本管理规范.md`](版本管理规范.md) | 根 `VERSION` 单一版本源、受管声明矩阵、更新流程、冻结范围与校验机制 | 权威 |
-| [`测试计划.md`](测试计划.md) | 完整测试策略：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 | 权威 |
-| [`插件提交规范.md`](插件提交规范.md) | WordPress.org 提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、命名政策、Plugin Check 基线与处置分级、提交清单 | 权威（英文镜像未翻译） |
-| [`临时文件管理规范.md`](临时文件管理规范.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
-| [`SEO-GEO.md`](SEO-GEO.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 现行文档 |
+| [`version-management.md`](version-management.md) | 根 `VERSION` 单一版本源、受管声明矩阵、更新流程、冻结范围与校验机制 | 权威 |
+| [`test-plan.md`](test-plan.md) | 完整测试策略：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 | 权威 |
+| [`plugin-submission-guide.md`](plugin-submission-guide.md) | WordPress.org 提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、命名政策、Plugin Check 基线与处置分级、提交清单 | 权威（英文镜像未翻译） |
+| [`temporary-files.md`](temporary-files.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
+| [`seo-geo.md`](seo-geo.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 现行文档 |
 | [`wiki/`](wiki/) | GitHub Wiki 页面内容源（首页、安装、配置、FAQ、故障排除） | Wiki 内容源 |
 
 ### 1.3 其它目录
@@ -64,9 +64,9 @@
 
 | 读者 | 路径 |
 |------|------|
-| 站点管理员 | [`用户操作指南`](user-guide.md) → [`安装部署指南`](安装部署指南.md) → [`FAQ与故障排除`](FAQ与故障排除.md) |
-| 开发者 / 扩展作者 | [`项目概述`](项目概述.md) → [`功能模块说明`](功能模块说明.md) → [`API接口文档`](API接口文档.md) + [`openapi.yaml`](openapi.yaml) |
-| 贡献者 / AI 助手 | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) → 本文 → [`tasks.md`](tasks.md) → [`优化建议.md`](优化建议.md) |
+| 站点管理员 | [`用户操作指南`](user-guide.md) → [`安装部署指南`](installation-guide.md) → [`FAQ与故障排除`](faq-troubleshooting.md) |
+| 开发者 / 扩展作者 | [`项目概述`](overview.md) → [`功能模块说明`](overview-modules.md) → [`API接口文档`](api-interface.md) + [`openapi.yaml`](openapi.yaml) |
+| 贡献者 / AI 助手 | [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) → 本文 → [`tasks.md`](tasks.md) → [`optimizations.md`](optimizations.md) |
 | 英文读者 | [`README.en.md`](README.en.md) → [`user-guide.en.md`](user-guide.en.md) → [`installation-guide.en.md`](installation-guide.en.md) → [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) → [`api-reference.en.md`](api-reference.en.md) → [`overview.en.md`](overview.en.md) |
 
 ---
@@ -116,13 +116,13 @@
 
 | 变更类型 | 必须更新的文档 |
 |----------|----------------|
-| 版本号变化 | 只改根 `VERSION`，运行 `php tools/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`版本管理规范.md`](版本管理规范.md) |
+| 版本号变化 | 只改根 `VERSION`，运行 `php tools/version/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`version-management.md`](version-management.md) |
 | 新增/变更英文镜像 | 对应中文原文的 `.en.md` 文件（含「适用基线」头与文末版本控制表）；新增中文文档时同步登记英文镜像状态（未翻译须在本文 §1.2 明确标注） |
 | 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`AdminKit/includes/modules/README.md` |
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `docs/specs/<功能>/spec.md` |
 | 治理拆分完成 | `docs/tasks.md`（移出）→ `docs/tasks-done.md`（归档）；完成项与历史进度日志按同一路径归档，并同步 `CHANGELOG.md` |
 | CI / 分支策略变化 | `.github/workflows/ci.yml`、`.github/CONTRIBUTING.md` §6/§7、`docs/tasks.md` |
-| 提交包内容 / Plugin Check 基线变化 | [`插件提交规范.md`](插件提交规范.md)（§2 打包口径、§5 基线与处置分级）、`.gitattributes`、`.github/CONTRIBUTING.md` §9.4 |
+| 提交包内容 / Plugin Check 基线变化 | [`plugin-submission-guide.md`](plugin-submission-guide.md)（§2 打包口径、§5 基线与处置分级）、`.gitattributes`、`.github/CONTRIBUTING.md` §9.4 |
 
 ---
 
@@ -180,15 +180,15 @@
 |----------|--------------|------|--------|----------|
 | 1.13 | 3.3.2 | 2026-12-23 | Tanox | 冗余清理：移除无引用资源、过时文档与只读历史归档，同步修正索引与归档约定（纯文档变更，不 bump 插件版本） |
 | 1.12 | 2.0.0 | 2026-12-11 | Tanox | 明确 `tasks-done.md` 同时归档已完成任务与历史进度日志，主清单不得保留历史进度段（纯文档变更，不 bump 插件版本） |
-| 1.11 | 2.0.0 | 2026-12-10 | Tanox | `插件提交规范.md` 升至 1.5：2.0.0 干净包补回迁移层 `rename()` 与 `wpca_update_settings` 兼容桥的就地忽略后回到 0 ERROR / 0 WARNING，`Tested up to` 实测升至 7.2；§8 补齐 2.0.0 的文档版本行 |
+| 1.11 | 2.0.0 | 2026-12-10 | Tanox | `plugin-submission-guide.md` 升至 1.5：2.0.0 干净包补回迁移层 `rename()` 与 `wpca_update_settings` 兼容桥的就地忽略后回到 0 ERROR / 0 WARNING，`Tested up to` 实测升至 7.2；§8 补齐 2.0.0 的文档版本行 |
 | 1.10 | 1.11.2 | 2026-12-10 | Tanox | 插件再次更名 `Admin Kit` / `admin-kit`；现行文档、版本声明与语言包全面同步，Plugin Check 干净包 0 发现 |
-| 1.9 | 1.11.1 | 2026-12-09 | Tanox | 插件更名 `Admin Clean Kit` / `admin-clean-kit`：`插件提交规范.md` 升至 1.3（命名政策改为已完成、Plugin Check 0 发现），现行文档同步新名称与基线（108/431、147/0、151/0） |
-| 1.8 | 1.11.0 | 2026-12-09 | Tanox | `插件提交规范.md` 升至 1.2：Plugin Check 基线 126 → 2 条（0 ERROR），`plugin-check` 转阻断门禁；同步 `CONTRIBUTING.md` §7.1 文本域字面量要求与 §9.4 门禁口径（纯文档变更，不 bump 版本） |
-| 1.7 | 1.11.0 | 2026-12-09 | Tanox | 登记 `插件提交规范.md`（§1.2 文档地图 + §5 同步清单新增「提交包内容 / Plugin Check 基线变化」行）（纯文档变更，不 bump 版本） |
+| 1.9 | 1.11.1 | 2026-12-09 | Tanox | 插件更名 `Admin Clean Kit` / `admin-clean-kit`：`plugin-submission-guide.md` 升至 1.3（命名政策改为已完成、Plugin Check 0 发现），现行文档同步新名称与基线（108/431、147/0、151/0） |
+| 1.8 | 1.11.0 | 2026-12-09 | Tanox | `plugin-submission-guide.md` 升至 1.2：Plugin Check 基线 126 → 2 条（0 ERROR），`plugin-check` 转阻断门禁；同步 `CONTRIBUTING.md` §7.1 文本域字面量要求与 §9.4 门禁口径（纯文档变更，不 bump 版本） |
+| 1.7 | 1.11.0 | 2026-12-09 | Tanox | 登记 `plugin-submission-guide.md`（§1.2 文档地图 + §5 同步清单新增「提交包内容 / Plugin Check 基线变化」行）（纯文档变更，不 bump 版本） |
 | 1.6 | 1.10.7 | 2026-12-09 | Tanox | 全部功能规范统一历史/设计层状态头、适用基线与现行实现边界；修正 specs 基线标注与测试计划权限键（纯文档变更，不 bump 版本） |
 | 1.5 | 1.10.7 | 2026-12-09 | Tanox | 规范唯一来源改为 `.github/CONTRIBUTING.md`（根副本删除）；去重文档地图、登记 8 份英文镜像与版本/临时文件规范行；同步 1.10.7 验证口径（纯文档变更，不 bump 版本） |
 | 1.4 | 1.10.6 | 2026-12-09 | Tanox | 合并原 `openspec/` 到 `docs/specs`、`docs/changes`、`docs/archive`，废止 OPENSPEC 标记；新增 §6 规范与提案流程 |
-| 1.3 | 1.9.19 | 2026-12-06 | Tanox | 登记 `版本管理规范.md`；版本标注与同步规则改为根 `VERSION` 单一来源 |
-| 1.2 | 1.9.19 | 2026-12-03 | Tanox | 登记 `测试计划.md` 到 §1.2 文档地图 |
-| 1.1 | 1.9.18 | 2026-11-25 | Tanox | 新增英文镜像章节与索引行（`README.en.md` 等 6 份）；移除已删除历史快照文档的索引与同步清单引用；登记 `临时文件管理规范.md`；`优化建议.md` 状态更新为已实施 |
+| 1.3 | 1.9.19 | 2026-12-06 | Tanox | 登记 `version-management.md`；版本标注与同步规则改为根 `VERSION` 单一来源 |
+| 1.2 | 1.9.19 | 2026-12-03 | Tanox | 登记 `test-plan.md` 到 §1.2 文档地图 |
+| 1.1 | 1.9.18 | 2026-11-25 | Tanox | 新增英文镜像章节与索引行（`README.en.md` 等 6 份）；移除已删除历史快照文档的索引与同步清单引用；登记 `temporary-files.md`；`optimizations.md` 状态更新为已实施 |
 | 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：文档地图、编写格式、版本与状态标注、术语表、同步清单与历史偏差 |

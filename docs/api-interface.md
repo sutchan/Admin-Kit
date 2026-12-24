@@ -1,7 +1,7 @@
 # 管理工具箱 API 接口文档
 
 > **适用基线**：3.3.2　|　**更新日期**：2026-12-10　|　**状态**：现行文档
-> 机器可读契约：[`openapi.yaml`](openapi.yaml)（OpenAPI 3.1）。本文只登记**当前代码真实存在**的接口；规范阶段能力见文末与 [`优化建议.md`](优化建议.md)。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
+> 机器可读契约：[`openapi.yaml`](openapi.yaml)（OpenAPI 3.1）。本文只登记**当前代码真实存在**的接口；规范阶段能力见文末与 [`optimizations.md`](optimizations.md)。开发规范以 [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源。
 
 ## 目录
 
@@ -189,7 +189,7 @@ AdminKit\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getInsta
 | 响应载荷不统一 | **已修复** | 5 个 handler 统一经 `AdminKit\AJAX\Response` 输出，错误响应携带 `error_code` |
 | 设置 AJAX 死 handler | **已移除** | 删除 3 个未注册处理器，`sanitize_settings()` 下沉至 `Helpers` 并保留静态代理 |
 | 菜单定制 option 键不一致 / AJAX 未注册 | **已修复** | 统一 `admin_kit_menu_customizer_settings` 单一数据源，菜单定制器 4 个 action 无条件注册，合计 5 个 AJAX action |
-| 无 REST 端点 | 设计取舍 | 本插件对外仅提供 AJAX；如需 REST 可按 [`优化建议.md`](优化建议.md) OPT-012 提案新增命名空间 |
+| 无 REST 端点 | 设计取舍 | 本插件对外仅提供 AJAX；如需 REST 可按 [`optimizations.md`](optimizations.md) OPT-012 提案新增命名空间 |
 | 无数据库备份/恢复接口 | 未实现 | 仪表盘仅异步读取数据库体积、transients、孤立 postmeta/termmeta 的只读统计；备份与恢复请使用站点运维工具 |
 | 无 CSP 输出 | 未实现 | 运行期不发送 Content-Security-Policy；不要将其当作已实现安全头 |
 

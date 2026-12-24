@@ -287,13 +287,13 @@ The entry is registered under Settings, with both the menu label and page title 
 
 - Development guide: [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - Contribution rules: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md)
-- Version management: [`docs/版本管理规范.md`](docs/版本管理规范.md)
-- Submission and release: [`docs/插件提交规范.md`](docs/插件提交规范.md)
+- Version management: [`docs/version-management.md`](docs/version-management.md)
+- Submission and release: [`docs/plugin-submission-guide.md`](docs/plugin-submission-guide.md)
 - Project instructions: [`AGENTS.md`](AGENTS.md)
 - Docs index: [`docs/README.md`](docs/README.md)
 - Specs and proposals: [`docs/specs/`](docs/specs/)
 - Extension example: [`examples/sample-extension.php`](examples/sample-extension.php)
-- SEO/GEO notes: [`docs/SEO-GEO.md`](docs/SEO-GEO.md)
+- SEO/GEO notes: [`docs/seo-geo.md`](docs/seo-geo.md)
 - AI-readable summary: [`llms.txt`](llms.txt)
 - Citation metadata: [`CITATION.cff`](CITATION.cff)
 
@@ -322,11 +322,11 @@ composer test     # PHPUnit
 composer phpcs    # WordPress Coding Standards
 
 cd ..
-php tools/version-sync.php          # read-only consistency check
-php tools/version-sync.php --write  # write derived declarations from VERSION
+php tools/version/version-sync.php          # read-only consistency check
+php tools/version/version-sync.php --write  # write derived declarations from VERSION
 ```
 
-**3.0.1 verification baseline**: PHPUnit **122 tests / 460 assertions**, PHPCS **155 files / 0 errors / 0 warnings**, PHP lint passing; coverage remains a non-blocking report. The root `VERSION` file is the single version source, and `php tools/version-sync.php` keeps derived declarations aligned.
+**3.0.1 verification baseline**: PHPUnit **122 tests / 460 assertions**, PHPCS **155 files / 0 errors / 0 warnings**, PHP lint passing; coverage remains a non-blocking report. The root `VERSION` file is the single version source, and `php tools/version/version-sync.php` keeps derived declarations aligned.
 
 ## Security and Privacy
 

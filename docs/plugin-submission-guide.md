@@ -22,11 +22,11 @@
 | 主题 | 权威文档 |
 |------|----------|
 | 发布流水线（tag、Release、SVN 部署 job） | [`.github/CONTRIBUTING.md` §9.4](../.github/CONTRIBUTING.md) |
-| 版本号同步与派生声明 | [`版本管理规范.md`](版本管理规范.md) |
-| 测试分层与验收 | [`测试计划.md`](测试计划.md) |
+| 版本号同步与派生声明 | [`version-management.md`](version-management.md) |
+| 测试分层与验收 | [`test-plan.md`](test-plan.md) |
 | **提交包内容、readme 元数据、Plugin Check 基线、审核应答** | 本文 |
 
-本文与上表冲突时：涉及版本号以 `版本管理规范.md` 为准，涉及流水线以 `CONTRIBUTING.md` 为准，其余以本文为准。
+本文与上表冲突时：涉及版本号以 `version-management.md` 为准，涉及流水线以 `CONTRIBUTING.md` 为准，其余以本文为准。
 
 ---
 
@@ -79,7 +79,7 @@ mv build/AdminKit build/admin-kit   # 目录名必须等于 slug
 | `Requires at least` | 最低 WP 版本 | `5.0` |
 | `Tested up to` | 已验证的最高 WP 版本（只写主.次） | `7.2`（2026-12-10 在 7.2 上完成安装/启用/设置读取/设置页渲染冒烟） |
 | `Requires PHP` | 最低 PHP 版本，必须与代码实际兼容 | `7.4` |
-| `Stable tag` | 等于根 `VERSION`，由 `tools/version-sync.php` 派生，禁止手改 | `3.1.1` |
+| `Stable tag` | 等于根 `VERSION`，由 `tools/version/version-sync.php` 派生，禁止手改 | `3.1.1` |
 | `License` / `License URI` | GPLv2 或更高 + 官方 URL | 已符合 |
 | `== Upgrade Notice ==` | 单条通知 **≤300 字节**（`strlen` 计），中文每字 3 字节 | 全部 ≤300 字节（`1.10.2` 段 188 字节） |
 
@@ -187,7 +187,7 @@ P0 已清偿 124 条（126 → 2）：
 - [x] banner / icon 素材就绪（`.wordpress-org/`，772×250 + 1544×500 横幅、128/256 图标）；`screenshot-*.png` 为可选项，当前未提供
 - [ ] Plugin Check ERROR = 0，WARNING 已逐条判定或登记忽略码
 - [ ] 命名政策（§4）已有结论；未定则不得提交
-- [ ] 版本一致性、PHPCS、PHPUnit、覆盖率按 [`测试计划.md`](测试计划.md) 与 CI 门禁通过
+- [ ] 版本一致性、PHPCS、PHPUnit、覆盖率按 [`test-plan.md`](test-plan.md) 与 CI 门禁通过
 - [ ] `CHANGELOG.md` 与 `readme.txt` 的当前版本小节一致
 
 ### 6.1 2026-12-13 官方校验实测

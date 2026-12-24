@@ -298,11 +298,11 @@ class Dashboard {
 
 版本号唯一来源是仓库根目录 `VERSION`：UTF-8 无 BOM、LF、单行 `MAJOR.MINOR.PATCH`（如 `1.11.2`），不带 `v` 前缀与说明文字。插件头 `Version:`、`ADMIN_KIT_VERSION`、`readme.txt`、语言文件、前端资产 `@version`、README 与治理文档中的当前版本均为**派生声明**，只能由同步工具写入，**禁止手工修改**。
 
-完整格式、受管矩阵、冻结范围与验收标准见 [`docs/版本管理规范.md`](../docs/版本管理规范.md)。
+完整格式、受管矩阵、冻结范围与验收标准见 [`docs/version-management.md`](../docs/version-management.md)。
 
 ### 9.2 派生声明清单
 
-人工只编辑 `VERSION`，然后运行 `php tools/version-sync.php --write`。工具负责下列派生声明：
+人工只编辑 `VERSION`，然后运行 `php tools/version/version-sync.php --write`。工具负责下列派生声明：
 
 | 文件 | 字段 |
 |------|------|
@@ -324,8 +324,8 @@ class Dashboard {
 - **MINOR**：向后兼容的新功能。
 - **PATCH**：向后兼容的 bug 修复、重构拆分、依赖与配置调整。
 - **纯文档/规范变更不提升插件版本**，仅在 `CHANGELOG.md` 的 `[Unreleased]` 段记录（避免运行时版本无意义跳动）。
-- 版本更新统一通过 `VERSION` + `php tools/version-sync.php --write` 完成；`php tools/version-sync.php` 为只读校验，任何漂移返回非零。
-- 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除；版本同步仅使用 `tools/version-sync.php`。
+- 版本更新统一通过 `VERSION` + `php tools/version/version-sync.php --write` 完成；`php tools/version/version-sync.php` 为只读校验，任何漂移返回非零。
+- 根目录旧版 `update_versions.php` / `update_versions.ps1` 已移除；版本同步仅使用 `tools/version/version-sync.php`。
 
 ### 9.4 发布流程（CI 全绿自动发布）
 
@@ -337,12 +337,12 @@ class Dashboard {
 4. 从 `CHANGELOG.md` 提取 `## [<版本>]` 段落，拼接安装说明、本版本变更与 Full Changelog，生成结构化 `release-body.md`；再用 `gh release create v<版本> --notes-file release-body.md` 创建 GitHub Release 并上传 zip。
 5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/admin-kit` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
-> 本节只描述流水线行为。提交包内容、`readme.txt` 元数据、WordPress.org 命名政策与 Plugin Check 处置口径见 [`docs/插件提交规范.md`](../docs/插件提交规范.md)。
+> 本节只描述流水线行为。提交包内容、`readme.txt` 元数据、WordPress.org 命名政策与 Plugin Check 处置口径见 [`docs/plugin-submission-guide.md`](../docs/plugin-submission-guide.md)。
 
 人工职责（发布前完成，无需手动打 tag / 传包）：
 
-1. 只修改根 `VERSION`，运行 `php tools/version-sync.php --write`，更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。
-2. 运行 `php tools/version-sync.php` 与 §7.1 全部自检项，确认零漂移。
+1. 只修改根 `VERSION`，运行 `php tools/version/version-sync.php --write`，更新 `CHANGELOG.md`（将 `[Unreleased]` 归入新版本小节）。
+2. 运行 `php tools/version/version-sync.php` 与 §7.1 全部自检项，确认零漂移。
 3. 推送 `main`，等待 CI 全绿——其中 `version-consistency`、`phpcs` 与 `plugin-check` job 为阻断门禁，**CI 失败则不会发布**；`coverage` 仍为非阻塞基线。
 4. 生成翻译模板（`wp i18n make-pot`）并补齐 `zh_CN` 翻译（在 bump 同一提交内完成）。
 5. 在 GitHub Release 页面核对结构化发布说明与资产，必要时编辑补充。

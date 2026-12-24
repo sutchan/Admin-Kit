@@ -1,8 +1,8 @@
 # Admin Kit Project Overview (English)
 
 > **Applies to**: 3.3.2  |  **Last updated**: 2026-12-11  |  **Status**: Current document
-> Authoritative standards: [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) (the former root `CONTRIBUTING.md` has been removed); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`优化建议.md`](优化建议.md). The version comes solely from the root `VERSION`; documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
-> The Simplified Chinese original is [`项目概述.md`](项目概述.md); when the two diverge, the Chinese original wins.
+> Authoritative standards: [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) (the former root `CONTRIBUTING.md` has been removed); version history: [`CHANGELOG.md`](../CHANGELOG.md); documentation index: [`docs/README.md`](README.md). This document describes only what the current code actually implements; forward-looking material lives in [`optimizations.md`](optimizations.md). The version comes solely from the root `VERSION`; documentation-only changes go to `CHANGELOG.md [Unreleased]` without a version bump.
+> The Simplified Chinese original is [`overview.md`](overview.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
 
@@ -37,7 +37,7 @@ The project introduced the modular `modules/` structure in 1.8.0; 1.9.12–1.9.1
 
 - It does not replace a dedicated object-cache or page-cache plugin; the `Cache` here is a lightweight TIER facade (memory/database/file).
 - It does not modify front-end post content and provides no SEO, form or e-commerce features.
-- It currently provides **no REST API endpoints** (no `register_rest_route` in the runtime code); the external interface consists of **5 AJAX actions** on WordPress `admin-ajax.php` (save/reset/export/import for the menu customizer plus `admin_kit_dashboard_stats`), using the nonce field `_wpnonce`, action `admin_kit_ajax_nonce` and capability `manage_options`; see [`API接口文档.md`](API接口文档.md).
+- It currently provides **no REST API endpoints** (no `register_rest_route` in the runtime code); the external interface consists of **5 AJAX actions** on WordPress `admin-ajax.php` (save/reset/export/import for the menu customizer plus `admin_kit_dashboard_stats`), using the nonce field `_wpnonce`, action `admin_kit_ajax_nonce` and capability `manage_options`; see [`api-interface.md`](api-interface.md).
 - **No database backup, restore or table optimization** is provided: the dashboard offers read-only statistics only (database size, transients, orphaned postmeta/termmeta); older descriptions of backup/restore/table optimization are obsolete.
 - The runtime **does not send Content-Security-Policy**; the CAPTCHA registers no hooks and is not enforced when GD is unavailable, so users are never locked out.
 - Historical archives were removed in 3.3.2; they do not participate in the runtime and must not be restored into the plugin.
@@ -131,18 +131,18 @@ AdminKit/
 └── tests/                          # PHPUnit cases and the autoload smoke test
 ```
 
-> Detailed directory rules and naming conventions live in `.github/CONTRIBUTING.md` §2–§3; per-module feature descriptions live in [`功能模块说明.md`](功能模块说明.md) / [`overview-modules.en.md`](overview-modules.en.md).
+> Detailed directory rules and naming conventions live in `.github/CONTRIBUTING.md` §2–§3; per-module feature descriptions live in [`overview-modules.md`](overview-modules.md) / [`overview-modules.en.md`](overview-modules.en.md).
 
 ## 6. Documentation Navigation and Version Control
 
 | Document | Purpose |
 |----------|---------|
 | [`installation-guide.en.md`](installation-guide.en.md) | Environment requirements, installation, multi-environment setups, verification |
-| [`功能模块说明.md`](功能模块说明.md) | Module responsibilities, business flow diagrams, key logic |
-| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP interface and the OpenAPI 3.1 contract |
+| [`overview-modules.md`](overview-modules.md) | Module responsibilities, business flow diagrams, key logic |
+| [`api-interface.md`](api-interface.md) / [`openapi.yaml`](openapi.yaml) | HTTP interface and the OpenAPI 3.1 contract |
 | [`user-guide.en.md`](user-guide.en.md) | Roles, capabilities and step-by-step procedures |
 | [`faq-troubleshooting.en.md`](faq-troubleshooting.en.md) | FAQ and troubleshooting matrix |
-| [`优化建议.md`](优化建议.md) | Evaluation conclusions, implementation plans and priorities |
+| [`optimizations.md`](optimizations.md) | Evaluation conclusions, implementation plans and priorities |
 | [`tasks.md`](tasks.md) | Unfinished items, pending verifications and planned work |
 | [`tasks-done.md`](tasks-done.md) | Archive of completed tasks and historical progress logs |
 
@@ -151,4 +151,4 @@ AdminKit/
 | 1.3 | 2.0.0 | 2026-12-11 | Tanox | Registered `tasks-done.md` as the archive for completed tasks and historical progress logs (documentation-only, no version bump) |
 | 1.2 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 1.11.2 baseline (Admin Kit / admin-kit, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | Point the standard to `.github/CONTRIBUTING.md`; sync Core::init direct assembly, 6 tabs / 32 fields / 5 AJAX / 6 diagnostics, no DB backup and no CSP, GD/2FA meta behavior and the 1.10.7 verification baseline (documentation-only, no bump) |
-| 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `项目概述.md`: background, goals, technology stack, architecture and directory tour |
+| 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `overview.md`: background, goals, technology stack, architecture and directory tour |

@@ -43,9 +43,9 @@
 
 1. **判定级别**：按 §5 选择 MAJOR / MINOR / PATCH。
 2. **只改一处**：编辑根 `VERSION`，写入新版本号。
-3. **派生全仓库**：运行 `php tools/version-sync.php --write`，提交工具输出的全部变更。
+3. **派生全仓库**：运行 `php tools/version/version-sync.php --write`，提交工具输出的全部变更。
 4. **补版本历史**：把 `CHANGELOG.md` 的 `[Unreleased]` 内容归入新版本小节；版本历史以该文件为准。
-5. **本地校验**：运行 `php tools/version-sync.php`（本机无全局 `php` 时可用临时 `.tmp/php/php.exe`，不保证常驻），必须返回 0；再按 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §7.1 完成自检。
+5. **本地校验**：运行 `php tools/version/version-sync.php`（本机无全局 `php` 时可用临时 `.tmp/php/php.exe`，不保证常驻），必须返回 0；再按 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §7.1 完成自检。
 6. **提交与推送**：同一提交包含 `VERSION`、全部派生文件与 `CHANGELOG.md`；推送 `main`。
 7. **CI 门禁**：`version-consistency` job 必须通过；CI 全绿后才允许自动发布。
 8. **发布**：`release.yml` 从 `VERSION` 读取版本，校验插件头/常量后创建 `v<版本>` 标签与 zip。
@@ -78,7 +78,7 @@
 
 | 层级 | 触发 | 行为 |
 |------|------|------|
-| 本地 | 开发者手动 | `php tools/version-sync.php` 默认只检查（路径固定为仓库根 `tools/version-sync.php`；本机可用临时 `.tmp/php/php.exe`）；退出码 0 一致、1 漂移、2 `VERSION` 格式非法 |
+| 本地 | 开发者手动 | `php tools/version/version-sync.php` 默认只检查（路径固定为仓库根 `tools/version/version-sync.php`；本机可用临时 `.tmp/php/php.exe`）；退出码 0 一致、1 漂移、2 `VERSION` 格式非法 |
 | CI | push / pull request | 阻断 job `version-consistency`：先校验 `VERSION` 格式，再校验全部受管声明；任一不一致即失败 |
 | 发布 | CI 成功后 | 从 `VERSION` 读取版本，校验插件头与 `ADMIN_KIT_VERSION` 同值后才允许打 tag、打包 |
 | 审计 | 发布前人工 | 检查 `git diff` 只包含 `VERSION`、派生声明与 `CHANGELOG`，无手工改写的版本数字 |
@@ -107,7 +107,7 @@
 一次版本机制处于合规状态，须同时满足：
 
 - 根 `VERSION` 存在且符合 §2 格式。
-- `php tools/version-sync.php` 返回 0，无任何 `[FAIL]`。
+- `php tools/version/version-sync.php` 返回 0，无任何 `[FAIL]`。
 - CI 的 `version-consistency` job 为 success。
 - 发布标签、zip 文件名、插件头 `Version:`、`ADMIN_KIT_VERSION` 均等于 `VERSION`。
 - 全仓库不存在未受管的“当前版本”硬编码；新增文件若含当前版本声明，已加入受管矩阵。

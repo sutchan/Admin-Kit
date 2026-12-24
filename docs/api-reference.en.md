@@ -1,7 +1,7 @@
 # Admin Kit API Quick Reference (English)
 
 > **Applies to**: 3.3.2  |  **Last updated**: 2026-12-10  |  **Status**: Quick reference
-> The **authoritative HTTP contract** is [`API接口文档.md`](API接口文档.md) and [`openapi.yaml`](openapi.yaml); this document is a quick reference for global functions, options and core classes, aligned with the authoritative document. The extension capability spec lives in [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md) — no forward-looking promises are made here. Development standards live solely in [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md).
+> The **authoritative HTTP contract** is [`api-interface.md`](api-interface.md) and [`openapi.yaml`](openapi.yaml); this document is a quick reference for global functions, options and core classes, aligned with the authoritative document. The former extension capability spec proposal was removed in the 3.3.2 cleanup; the interfaces remain at specification stage and no forward-looking promises are made here. Development standards live solely in [`../.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md).
 > The Simplified Chinese original is [`api-reference.md`](api-reference.md); when the two diverge, the Chinese original wins.
 
 ## Global Function Library (`admin_kit_*` prefix)
@@ -56,7 +56,7 @@ jQuery.post( ajaxurl, {
 
 Missing-nonce example: `{"success":false,"error_code":1007,"message":"Invalid nonce","data":{}}`.
 Insufficient-permissions example: `{"success":false,"error_code":1002,"message":"Insufficient permissions","data":{}}`.
-The runtime does not send CSP, and the dashboard returns read-only statistics only — no database backup/restore is provided. See [`API接口文档.md`](API接口文档.md) and [`openapi.yaml`](openapi.yaml) for the full contract.
+The runtime does not send CSP, and the dashboard returns read-only statistics only — no database backup/restore is provided. See [`api-interface.md`](api-interface.md) and [`openapi.yaml`](openapi.yaml) for the full contract.
 
 ## Core Classes (the `AdminKit\Modules\*` authoritative system)
 
@@ -73,7 +73,7 @@ The runtime does not send CSP, and the dashboard returns read-only statistics on
 
 ## Extension API (specification stage)
 
-The extension registration and lifecycle interfaces follow [`extension-api/spec.md`](changes/规范改进与功能增强计划/specs/extension-api/spec.md); a reference implementation is available in [`examples/sample-extension.php`](../examples/sample-extension.php). Until the interfaces land, this document labels them as "specification stage" and no backward compatibility is guaranteed.
+The former extension registration and lifecycle spec proposal was removed in the 3.3.2 cleanup; a reference implementation is available in [`examples/sample-extension.php`](../examples/sample-extension.php). Until the interfaces land, this document labels them as "specification stage" and no backward compatibility is guaranteed.
 
 ---
 

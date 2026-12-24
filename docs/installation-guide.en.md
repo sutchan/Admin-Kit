@@ -1,8 +1,8 @@
 # Admin Kit Installation and Deployment Guide (English)
 
 > **Applies to**: 3.3.2  |  **Last updated**: 2026-12-10  |  **Status**: Current document
-> The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`功能模块说明.md`](功能模块说明.md).
-> The Simplified Chinese original is [`安装部署指南.md`](安装部署指南.md); when the two diverge, the Chinese original wins.
+> The Chinese display name is 「Admin Kit」; the English brand is Admin Kit. Open the settings at **Settings > Admin Kit / Admin Kit**. Audience: site administrators, operations staff and developers. Read [§1 Environment Requirements](#1-environment-requirements) before installing; feature details live in [`overview-modules.md`](overview-modules.md).
+> The Simplified Chinese original is [`installation-guide.md`](installation-guide.md); when the two diverge, the Chinese original wins.
 
 ## Table of Contents
 
@@ -140,7 +140,7 @@ sequenceDiagram
 | Default configuration | Read the `admin_kit_settings` option | Contains the eight groups / 32 default fields from §4.2; existing values are not overwritten |
 | Settings page rendering | Open the settings page and inspect the semantic IDs in the browser | All eight tabs render; `admin-kit-settings-tabs` / `admin-kit-tab-*` exist; styles and scripts load from `assets/` |
 | AJAX write | Save the menu customizer settings in the browser | Returns `success:true`; `admin_kit_menu_customizer_settings` is updated |
-| Security check | Issue an AJAX request while logged out, and one without `_wpnonce` | Both are rejected; nonce action is `admin_kit_ajax_nonce`, capability is `manage_options`; see [`API接口文档.md`](API接口文档.md) |
+| Security check | Issue an AJAX request while logged out, and one without `_wpnonce` | Both are rejected; nonce action is `admin_kit_ajax_nonce`, capability is `manage_options`; see [`api-interface.md`](api-interface.md) |
 | Cache behaviour | Write and read once through each `Cache::set/get/clear` backend | Values match; expired entries are cleaned up; the file cache is JSON stored under `uploads/admin-kit-cache/` |
 | Diagnostics checks | Open the Diagnostics tab | Six checks (see user guide §6.5) and the 12-hour report cache are visible |
 | Uninstall cleanup | Delete the plugin on a test site, then inspect options/usermeta | `admin_kit_%` keys are removed; cron events, cache directory and log directory contents are cleaned up |
@@ -165,4 +165,4 @@ sequenceDiagram
 | 1.3 | 1.9.19 | 2026-12-02 | Tanox | Settings page corrected to five tabs (General/Cleanup/Performance/Security/Diagnostics); semantic ID list updated |
 | 1.2 | 1.9.18 | 2026-12-01 | Tanox | Corrected the settings page to four tabs (General/Cleanup/Performance/Security) |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | Aligned the CI row with the two non-blocking gates; confirmed the cache directory as `uploads/admin-kit-cache/` |
-| 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `安装部署指南.md`: environment requirements, installation, configuration, multi-environment deployment, verification and upgrade/rollback/uninstall |
+| 1.0 | 1.9.18 | 2026-11-25 | Tanox | English mirror of `installation-guide.md`: environment requirements, installation, configuration, multi-environment deployment, verification and upgrade/rollback/uninstall |

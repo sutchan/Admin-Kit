@@ -1,6 +1,6 @@
 # WordPress.org 目录素材（.wordpress-org/）
 
-本目录存放 WordPress.org 插件目录页使用的品牌素材，**不随插件 zip 发布**，上传走官方 SVN 的 `assets/` 目录（见 [`docs/插件提交规范.md`](../docs/插件提交规范.md) §7）。
+本目录存放 WordPress.org 插件目录页使用的品牌素材，**不随插件 zip 发布**，上传走官方 SVN 的 `assets/` 目录（见 [`docs/plugin-submission-guide.md`](../docs/plugin-submission-guide.md) §7）。
 
 | 文件 | 尺寸 | 用途 |
 |------|------|------|

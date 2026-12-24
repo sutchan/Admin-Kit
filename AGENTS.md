@@ -99,9 +99,9 @@ docs/
 
 - MAJOR：不兼容的公开 API 变更；MINOR：向后兼容的新功能；PATCH：向后兼容的修复、重构拆分
 - 版本号唯一来源：仓库根 `VERSION`（单行 `MAJOR.MINOR.PATCH`）；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明
-- 只改 `VERSION`，运行 `php tools/version-sync.php --write` 同步；`php tools/version-sync.php` 校验，CI `version-consistency` 阻断漂移
+- 只改 `VERSION`，运行 `php tools/version/version-sync.php --write` 同步；`php tools/version/version-sync.php` 校验，CI `version-consistency` 阻断漂移
 - **纯文档/规范变更不提升插件版本**，仅写入 `CHANGELOG.md` 的 `[Unreleased]` 段
-- 完整规范见 [`docs/版本管理规范.md`](docs/版本管理规范.md)；同步清单与发布步骤见 `.github/CONTRIBUTING.md` §9
+- 完整规范见 [`docs/version-management.md`](docs/version-management.md)；同步清单与发布步骤见 `.github/CONTRIBUTING.md` §9
 
 ### 6.3 术语一致性
 
@@ -151,7 +151,7 @@ docs/
 - 文档索引: [`docs/README.md`](docs/README.md)
 - 任务清单: [`docs/tasks.md`](docs/tasks.md)
 - 规范与提案: https://github.com/sutchan/Admin-Kit/tree/main/docs/specs
-- 提交规范: [`docs/插件提交规范.md`](docs/插件提交规范.md)（提交包、`readme.txt` 元数据、命名政策、Plugin Check 处置口径）
+- 提交规范: [`docs/plugin-submission-guide.md`](docs/plugin-submission-guide.md)（提交包、`readme.txt` 元数据、命名政策、Plugin Check 处置口径）
 - WordPress.org: 自动发布流水线已就绪（opt-in，待首次人工提交/审核与 SVN 凭据）
 
 ## 10. 许可证

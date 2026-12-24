@@ -2,7 +2,7 @@
 
 > **适用基线**：3.3.2　|　**本次更新时间**：2026-12-23 +08:00　|　**维护**：Tanox
 > 本文仅保留**进行中 / 待办 / 阻塞**任务；已完成任务归档至 [`tasks-done.md`](tasks-done.md)。
-> 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`版本管理规范.md`](版本管理规范.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
+> 代码治理拆分规则、文档格式与版本同步流程见 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) §4.5 / §9 与 [`version-management.md`](version-management.md)，术语见 §10，文档索引见 [`docs/README.md`](README.md)。
 
 ---
 
@@ -10,7 +10,7 @@
 
 | 维度 | 状态（2026-12-23，3.3.2 已推送发布并官方终检通过，待用户手动提交 WordPress.org） |
 |------|--------------------------------------|
-| 版本 | **3.3.2**（根 `VERSION` 为唯一来源；`php tools/version-sync.php` 只读校验通过；补齐 `AdminKit/readme.txt` 的 3.2.5/3.3.0/3.3.1 变更记录与中文入口。`6d2d868` 已推送并发布 `v3.3.2`（CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip` 290331 字节，含「管理工具箱」中文名与完整 readme），官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note；上一版 `e4a806d` 发布 `v3.3.1`（289635 字节，含中文名）；更早 `d65961f` 的 `v3.3.0`（289582 字节）不含中文名，`0eaab44` 的 CI `51086256622` / Release `51086667819` 受幂等闸门跳过、复用旧包） |
+| 版本 | **3.3.2**（根 `VERSION` 为唯一来源；`php tools/version/version-sync.php` 只读校验通过；补齐 `AdminKit/readme.txt` 的 3.2.5/3.3.0/3.3.1 变更记录与中文入口。`6d2d868` 已推送并发布 `v3.3.2`（CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip` 290331 字节，含「管理工具箱」中文名与完整 readme），官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note；上一版 `e4a806d` 发布 `v3.3.1`（289635 字节，含中文名）；更早 `d65961f` 的 `v3.3.0`（289582 字节）不含中文名，`0eaab44` 的 CI `51086256622` / Release `51086667819` 受幂等闸门跳过、复用旧包） |
 | 架构 | `AdminKit\Modules\*` 为运行期唯一权威体系；legacy 死代码归档只读；设置默认值收敛到 `includes/admin-kit-default-settings.php` 单一来源 |
 | 12 项优化（OPT-001~012） | **全部已实施**（OPT-012 部分闭环）；PHPCS 实测 **195 文件 0 error / 0 warning**（3.2.3 基线），覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，本轮未改统计口径），CI 覆盖率门禁为阻断 |
 | 代码治理（>200 行拆分） | **0 个**非 vendor PHP 文件超过 200 行；REFACTOR-020 / REFACTOR-021 已完成并归档 |
@@ -23,14 +23,14 @@
 
 ## 二、剩余任务清单
 
-来源：[`优化建议.md`](优化建议.md) 与 [`FAQ与故障排除.md`](FAQ与故障排除.md)。责任人默认 Tanox；验证类由 Tanox 与 CI 协同。优先级按 P0→P2 排序。
+来源：[`optimizations.md`](optimizations.md) 与 [`faq-troubleshooting.md`](faq-troubleshooting.md)。责任人默认 Tanox；验证类由 Tanox 与 CI 协同。优先级按 P0→P2 排序。
 
 | 编号 | 类型 | 任务 / 待验证细节 | 优先级 | 状态 | 责任人 | 计划完成时间 |
 |------|------|-------------------|--------|------|--------|--------------|
-| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`插件提交规范.md`](插件提交规范.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**2026-12-18 复核**：WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（尚未提交）；**2026-12-22 决策（D-12）**：用户选定等 3.3.0 推送并 CI 通过后提交 3.3.0（此前口径为 3.2.4，已作废）；`d65961f` 的 CI run `51063666717` 与 Release run `51064097270` 均成功、`admin-kit-v3.3.0.zip`（289582 字节）已发布。**2026-12-22 决策（D-13）**：该包不含随后新增的「管理工具箱」中文名，用户选定先推送 `192e7a0` + `0eaab44`、等新 CI/Release 生成含中文名的 zip 后再提交；`d65961f..0eaab44` 已推送，但 `release.yml` 幂等闸门使 `0eaab44` 的 CI `51086256622` / Release `51086667819` 复用旧包。按 D-14 升 patch 至 3.3.1 生成含中文名的新包（CI `51091188845` / Release `51091681027` 全绿，`admin-kit-v3.3.1.zip` 289635 字节含「管理工具箱」中文名）。**2026-12-23 终检与 D-15**：3.3.1 新包 Plugin Check `No errors found`、官方 Readme Validator 0 error / 0 warning / 1 note（仅 donate link），但 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口仍写「设置 > Admin Kit」，用户选定补齐说明并升 3.3.2 重发。**2026-12-23 新包终检**：`6d2d868` 的 CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip`（290331 字节）含「管理工具箱」中文名、`Stable tag: 3.3.2`、补齐至 3.3.2 的 `readme.txt`，官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note（仅 donate link）。**剩余前置**：由用户手动上传 `admin-kit-v3.3.2.zip` 并通过官方审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（3.3.2 官方终检已通过，待用户手动提交） | Tanox | 2026-12-31 |
+| WPORG-001 | 发布 | WordPress.org 首次提交与审核：Plugin Check 已在干净包复验 **0 ERROR / 0 WARNING**，插件已定名 `Admin Kit` / `admin-kit`（见 [`plugin-submission-guide.md`](plugin-submission-guide.md) §4 / §5.2）；`Contributors` 已按用户确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 **200**）；官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link，可选）；**素材已齐备**：banner/icon 四件 + `screenshot-1.png`（安全设置）/ `screenshot-2.png`（菜单管理），`readme.txt` 已含 `== Screenshots ==`；**2026-12-18 复核**：WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（尚未提交）；**2026-12-22 决策（D-12）**：用户选定等 3.3.0 推送并 CI 通过后提交 3.3.0（此前口径为 3.2.4，已作废）；`d65961f` 的 CI run `51063666717` 与 Release run `51064097270` 均成功、`admin-kit-v3.3.0.zip`（289582 字节）已发布。**2026-12-22 决策（D-13）**：该包不含随后新增的「管理工具箱」中文名，用户选定先推送 `192e7a0` + `0eaab44`、等新 CI/Release 生成含中文名的 zip 后再提交；`d65961f..0eaab44` 已推送，但 `release.yml` 幂等闸门使 `0eaab44` 的 CI `51086256622` / Release `51086667819` 复用旧包。按 D-14 升 patch 至 3.3.1 生成含中文名的新包（CI `51091188845` / Release `51091681027` 全绿，`admin-kit-v3.3.1.zip` 289635 字节含「管理工具箱」中文名）。**2026-12-23 终检与 D-15**：3.3.1 新包 Plugin Check `No errors found`、官方 Readme Validator 0 error / 0 warning / 1 note（仅 donate link），但 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口仍写「设置 > Admin Kit」，用户选定补齐说明并升 3.3.2 重发。**2026-12-23 新包终检**：`6d2d868` 的 CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip`（290331 字节）含「管理工具箱」中文名、`Stable tag: 3.3.2`、补齐至 3.3.2 的 `readme.txt`，官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note（仅 donate link）。**剩余前置**：由用户手动上传 `admin-kit-v3.3.2.zip` 并通过官方审核；审核通过后配置 secrets `SVN_USERNAME` / `SVN_PASSWORD` 与仓库变量 `WPORG_ENABLED=true` | P1 | 进行中（3.3.2 官方终检已通过，待用户手动提交） | Tanox | 2026-12-31 |
 | B-T015 | 文档 | 视频教程 EP1–EP5 录制与剪辑（脚本与分镜已交付，见 [`video-tutorial.md`](video-tutorial.md)；现有 `docs/assets/video-shots-3.2.4/` 为 3.2.4 对位参考图，录制时须刷新为 3.3.2 界面；录制资源未就位，维持 P2） | P2 | 阻塞（待录制资源；限期 2027 年 1 月上旬落实资源） | Tanox | 2027-01-31 |
 
-> 详细背景、实施方案、量化预期与优先级分析见 [`优化建议.md`](优化建议.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
+> 详细背景、实施方案、量化预期与优先级分析见 [`optimizations.md`](optimizations.md) §3–§8；完成后从本表移出并归档至 [`tasks-done.md`](tasks-done.md)。
 
 ### 2.1 当前口径说明（2026-12-23 3.3.2 已发布并终检通过，含中文名与完整 readme）
 

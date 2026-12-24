@@ -1,7 +1,7 @@
 # 管理工具箱（Admin Kit）项目概述
 
 > **适用基线**：3.3.2　|　**更新日期**：2026-12-13　|　**状态**：现行文档
-> 权威规范：[`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md)（原根 `CONTRIBUTING.md` 已删除）；版本历史：[`CHANGELOG.md`](../CHANGELOG.md)；文档索引：[`docs/README.md`](README.md)。本文只描述当前代码已实现的事实，前瞻内容见 [`优化建议.md`](优化建议.md)。版本以根 `VERSION` 为唯一来源，纯文档变更只记入 `CHANGELOG.md [Unreleased]`，不提升插件版本。
+> 权威规范：[`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md)（原根 `CONTRIBUTING.md` 已删除）；版本历史：[`CHANGELOG.md`](../CHANGELOG.md)；文档索引：[`docs/README.md`](README.md)。本文只描述当前代码已实现的事实，前瞻内容见 [`optimizations.md`](optimizations.md)。版本以根 `VERSION` 为唯一来源，纯文档变更只记入 `CHANGELOG.md [Unreleased]`，不提升插件版本。
 
 ## 目录
 
@@ -36,7 +36,7 @@ WordPress 后台默认包含大量适应性较弱的元素（仪表盘小部件�
 
 - 不替代专业对象缓存/页面缓存插件；本插件的 `Cache` 是轻量级 TIER 门面（memory/database/file）。
 - 不修改前台文章内容、不提供 SEO/表单/电商类功能。
-- 当前**不提供 REST API 端点**（运行时代码无 `register_rest_route`）；对外交互为 WordPress `admin-ajax.php` 上的 **5 个 AJAX action**（save/reset/export/import 菜单定制器 + `admin_kit_dashboard_stats`），nonce 字段 `_wpnonce`、action `admin_kit_ajax_nonce`、能力 `manage_options`，详见 [`API接口文档`](API接口文档.md)。
+- 当前**不提供 REST API 端点**（运行时代码无 `register_rest_route`）；对外交互为 WordPress `admin-ajax.php` 上的 **5 个 AJAX action**（save/reset/export/import 菜单定制器 + `admin_kit_dashboard_stats`），nonce 字段 `_wpnonce`、action `admin_kit_ajax_nonce`、能力 `manage_options`，详见 [`API接口文档`](api-interface.md)。
 - **不提供数据库备份 / 恢复 / 表优化**：仪表盘仅有只读统计（数据库体积、transients、孤立 postmeta/termmeta），旧文档中的备份/恢复/表优化描述已失效。
 - 运行期**不发送 Content-Security-Policy**；验证码在 GD 缺失时不注册钩子、不强制校验，避免锁死登录。
 - 历史归档已于 3.3.2 清理，不参与运行、不再移植回插件。
@@ -130,18 +130,18 @@ AdminKit/
 └── tests/                          # PHPUnit 用例与自动加载冒烟测试
 ```
 
-> 详细目录规则与命名约定见 `.github/CONTRIBUTING.md` §2–§3；模块级功能说明见 [`功能模块说明.md`](功能模块说明.md)。
+> 详细目录规则与命名约定见 `.github/CONTRIBUTING.md` §2–§3；模块级功能说明见 [`overview-modules.md`](overview-modules.md)。
 
 ## 6. 文档导航与版本控制
 
 | 文档 | 用途 |
 |------|------|
-| [`安装部署指南.md`](安装部署指南.md) | 环境依赖、安装配置、多环境与验证 |
-| [`功能模块说明.md`](功能模块说明.md) | 模块职责、业务流程图、关键逻辑 |
-| [`API接口文档.md`](API接口文档.md) / [`openapi.yaml`](openapi.yaml) | HTTP 接口与 OpenAPI 3.1 契约 |
+| [`installation-guide.md`](installation-guide.md) | 环境依赖、安装配置、多环境与验证 |
+| [`overview-modules.md`](overview-modules.md) | 模块职责、业务流程图、关键逻辑 |
+| [`api-interface.md`](api-interface.md) / [`openapi.yaml`](openapi.yaml) | HTTP 接口与 OpenAPI 3.1 契约 |
 | [`user-guide.md`](user-guide.md) | 角色权限与操作步骤 |
-| [`FAQ与故障排除.md`](FAQ与故障排除.md) | 常见问题与排障矩阵 |
-| [`优化建议.md`](优化建议.md) | 评估结论、实施方案与优先级 |
+| [`faq-troubleshooting.md`](faq-troubleshooting.md) | 常见问题与排障矩阵 |
+| [`optimizations.md`](optimizations.md) | 评估结论、实施方案与优先级 |
 | [`tasks.md`](tasks.md) | 未完成事项、待验证细节与计划项 |
 | [`tasks-done.md`](tasks-done.md) | 已完成任务与历史进度日志归档 |
 

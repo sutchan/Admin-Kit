@@ -6,7 +6,7 @@ info:
   description: |
     插件当前**不注册任何 REST 路由**；所有 HTTP 接口均为 WordPress 后台 `admin-ajax.php` 上的 AJAX action。
     请求须登录且具备 `manage_options`，并在表单字段中携带 `_wpnonce`（动作串 `admin_kit_ajax_nonce`）。
-    本文对应 `docs/API接口文档.md`；错误码取自 `ADMIN_KIT_Errors`，已注册 handler 的响应结构见下方 schema 与 x-resolved-issues。
+    本文对应 `docs/api-interface.md`；错误码取自 `ADMIN_KIT_Errors`，已注册 handler 的响应结构见下方 schema 与 x-resolved-issues。
   license:
     name: GPL-2.0-or-later
 servers:

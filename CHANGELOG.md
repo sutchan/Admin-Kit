@@ -1,11 +1,15 @@
 # Changelog
 
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
-> 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/版本管理规范.md`](docs/版本管理规范.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
+> 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/version-management.md`](docs/version-management.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
 ## [Unreleased]
 
 ### 变更（Changed）
+
+- refactor(structure): 目录结构深度优化——① 设置页 2 个 JS 从 `includes/modules/admin/settings/assets/js/` 统一移至 `AdminKit/assets/js/`，同步 enqueue 路径；② 将 250 行的 `admin-kit-menu-manager-ui.js` 拆出 `admin-kit-menu-manager-dragdrop.js`（140 / 128 行，行为与公开 API 不变）；③ `tools/` 分设 `version/` 与 `seo/` 子目录，入口脚本改 kebab-case（Python 库遵循 PEP 8 保留 `repo_seo_lib.py`），同步 CI 与 20 个文件的 55 处路径引用；④ `docs/` 根下 12 份文档统一英文 kebab-case 命名、完成 8 对中英镜像配对，同步 226 处引用并修复 4 处历史提案死链；⑤ 将新增 dragdrop 入队后达 202 行的 `class-admin-kit-settings-enqueue-tasks.php` 按组合 trait 范式拆出 `class-admin-kit-settings-enqueue-menu-tasks.php`（140 / 105 行，入队顺序与依赖不变），恢复 0 个 >200 行非测试源码。验收：version-sync 3.3.2、PHP lint 200 文件、PHPCS 199/199、PHPUnit 192 tests / 1529 assertions、JS 语法、全仓链接与 `git diff --check` 全通过；纯结构/文档变更不 bump 插件版本。
+
+- refactor(structure): 目录结构低风险规范对齐——将 208 行的 `class-admin-kit-cache-database-tasks.php` 按组合 trait 范式拆出 `class-admin-kit-cache-database-cleanup-tasks.php`（公开 API 不变，消除唯一超限 PHP 文件）；`.gitattributes` 为 `AdminKit/includes/modules/README.md` 与 `AdminKit/languages/README.md` 增加 `export-ignore`，避免随发布包分发；清理 `.tmp/` 历史临时产物（保留便携 PHP）与空 `dist/` 目录（纯结构/配置变更，不 bump 插件版本）。
 
 - docs: 校准 `docs/README.md` / `README.en.md` 中 `tasks.md` 的未完成任务数为 2 项；将 `docs/wiki/` 六份页面源文件从 2.0.0 基线更新至 3.3.2（中文显示名「管理工具箱」、设置入口、9 Tab / 48 字段与 3.3.2 包名）；清理 `.tmp/` 历史大体积临时运行时与压缩包（保留便携 PHP `.tmp/php/php.exe`）；登记 B-T015 参考截图须随录制刷新为 3.3.2 界面（纯文档变更，不 bump 插件版本）。
 

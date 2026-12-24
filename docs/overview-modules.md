@@ -1,7 +1,7 @@
 # 管理工具箱功能模块说明
 
 > **适用基线**：3.3.2　|　**更新日期**：2026-12-10　|　**状态**：现行文档
-> 权威实现：`AdminKit/includes/modules/**`（根 legacy 类已于 1.9.12 归档、3.3.2 清理，仅存于 Git 历史、不作为实现依据）。术语见 `.github/CONTRIBUTING.md` §10；优化项见 [`优化建议.md`](优化建议.md)。中文显示名为「管理工具箱」，英文品牌 Admin Kit；版本以根 `VERSION` 为唯一来源（当前 2.0.0），纯文档变更只记入 `CHANGELOG.md [Unreleased]`。
+> 权威实现：`AdminKit/includes/modules/**`（根 legacy 类已于 1.9.12 归档、3.3.2 清理，仅存于 Git 历史、不作为实现依据）。术语见 `.github/CONTRIBUTING.md` §10；优化项见 [`optimizations.md`](optimizations.md)。中文显示名为「管理工具箱」，英文品牌 Admin Kit；版本以根 `VERSION` 为唯一来源（当前 2.0.0），纯文档变更只记入 `CHANGELOG.md [Unreleased]`。
 
 ## 目录
 
@@ -108,7 +108,7 @@ flowchart TD
 ```
 
 - 默认能力表位于 `UserRolesDataCapabilitiesTasks::get_default_role_capabilities()`（管理员/编辑/作者/投稿者/订阅者）。
-- 角色数据写入 WordPress `wp_user_roles`；`user_roles` 键无默认设置，需显式配置（见 `安装部署指南.md` §4.2）。
+- 角色数据写入 WordPress `wp_user_roles`；`user_roles` 键无默认设置，需显式配置（见 `installation-guide.md` §4.2）。
 
 ## 5. 安全、登录与双因素
 
@@ -204,7 +204,7 @@ flowchart TD
 | PHPCS 门禁 | 已转阻塞 | 2.0.0 实测 151 文件 0 违规 |
 | 覆盖率基线 | 未达标（非阻塞） | 29.78%（1201/4033 statements）低于 70% 阈值，见 VERIFY-005 / TASK-DOC-012A |
 
-完整实施细节见 [`优化建议.md`](优化建议.md)；任务状态与计划时间见 [`tasks.md`](tasks.md)。
+完整实施细节见 [`optimizations.md`](optimizations.md)；任务状态与计划时间见 [`tasks.md`](tasks.md)。
 
 ## 9. 文档版本控制
 

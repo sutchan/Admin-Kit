@@ -1,7 +1,7 @@
 # 管理工具箱安装部署指南
 
 > **适用基线**：3.3.2　|　**更新日期**：2026-12-10　|　**状态**：现行文档
-> 中文显示名为「管理工具箱」，英文品牌为 Admin Kit；设置入口为 **设置 > 管理工具箱 / 管理工具箱**。面向站点管理员、运维与开发者。安装前请阅读 [§1 环境依赖清单](#1-环境依赖清单)；功能说明见 [`功能模块说明.md`](功能模块说明.md)。
+> 中文显示名为「管理工具箱」，英文品牌为 Admin Kit；设置入口为 **设置 > 管理工具箱 / 管理工具箱**。面向站点管理员、运维与开发者。安装前请阅读 [§1 环境依赖清单](#1-环境依赖清单)；功能说明见 [`overview-modules.md`](overview-modules.md)。
 
 ## 目录
 
@@ -139,7 +139,7 @@ sequenceDiagram
 | 默认配置 | 读取 `admin_kit_settings` 选项 | 含 §4.2 的 8 组、共 32 个默认字段；已有值未被覆盖 |
 | 设置页渲染 | 打开设置页并用浏览器检查语义 ID | 九个 Tab 可见；`admin-kit-settings-tabs` / `admin-kit-tab-*` 存在；样式脚本由 `assets/` 加载 |
 | AJAX 写操作 | 浏览器保存菜单定制设置 | 返回 `success:true`；`admin_kit_menu_customizer_settings` 更新 |
-| 安全检查 | 未登录请求 AJAX；无 `_wpnonce` 请求 | 均被拒绝；nonce 动作串为 `admin_kit_ajax_nonce`，能力为 `manage_options`；详见 [`API接口文档`](API接口文档.md) |
+| 安全检查 | 未登录请求 AJAX；无 `_wpnonce` 请求 | 均被拒绝；nonce 动作串为 `admin_kit_ajax_nonce`，能力为 `manage_options`；详见 [`API接口文档`](api-interface.md) |
 | 缓存行为 | `Cache::set/get/clear` 三种后端各写读一次 | 值一致；过期项被清理；文件缓存为 JSON 且位于 `uploads/admin-kit-cache/` |
 | 诊断检查 | 打开 Diagnostics Tab | 6 项检查（见用户指南 §6.5）与 12 小时报告缓存可见 |
 | 卸载清理 | 在测试站删除插件后查 options/usermeta | `admin_kit_%` 键被删除；cron 事件、缓存目录与日志目录内容被清理 |
@@ -151,7 +151,7 @@ sequenceDiagram
 1. **升级**：由运维流程备份 → 停用插件 → 覆盖 `wp-content/plugins/admin-kit/` → 重新激活 → 按 §6 验证。激活逻辑不会覆盖已存设置。
 2. **回滚**：由运维流程恢复升级前插件目录与站点数据库备份；设置结构若变更，以备份的 `admin_kit_settings` 为准。插件本身不提供数据库备份/恢复。
 3. **卸载**：后台删除插件（触发 `uninstall.php`，自动清理 `admin_kit_%` 选项、cron 事件、`uploads/admin-kit-cache` 与日志目录内容）；如需留存配置，请在卸载前自行导出。
-4. 常见问题见 [`FAQ与故障排除.md`](FAQ与故障排除.md)；未解决项按 [`tasks.md`](tasks.md) 登记。
+4. 常见问题见 [`faq-troubleshooting.md`](faq-troubleshooting.md)；未解决项按 [`tasks.md`](tasks.md) 登记。
 
 ## 8. 文档版本控制
 

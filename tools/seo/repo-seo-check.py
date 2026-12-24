@@ -2,7 +2,7 @@
 """Repository SEO/GEO check for sutchan/Admin-Kit.
 
 Usage:
-  python tools/repo_seo_check.py --owner sutchan --repo Admin-Kit \
+  python tools/seo/repo-seo-check.py --owner sutchan --repo Admin-Kit \
     --output .tmp/seo-check.json
 
 Exit code 0 means every check passed. GITHUB_TOKEN is optional but raises the

@@ -10,7 +10,7 @@ logs/
 *.log
 
 # Temporary files
-# 统一临时目录约定：仓库根 .tmp/（详见 docs/临时文件管理规范.md），可自动创建、随时可删、不入库
+# 统一临时目录约定：仓库根 .tmp/（详见 docs/temporary-files.md），可自动创建、随时可删、不入库
 /.tmp/
 /.tmp-*/
 /tmp/
@@ -40,9 +40,8 @@ wp-config.php
 wp-content/uploads/
 
 
-# 忽略临时生成的报告文档；docs/ 下的正式审计报告须纳入版本控制
+# 忽略临时生成的报告文档
 *报告*.md
-!docs/审计报告_20260808.md
 .qwen/
 .trae/
 .codebuddy/

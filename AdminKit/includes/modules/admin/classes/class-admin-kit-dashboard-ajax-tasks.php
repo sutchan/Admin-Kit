@@ -32,19 +32,7 @@ trait DashboardAjaxTasks {
      * @return bool True when the request is authorized.
      */
     private function verify_dashboard_ajax_request(): bool {
-        $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
-
-        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'admin_kit_ajax_nonce' ) ) {
-            Response::error( ADMIN_KIT_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit' ) );
-            return false;
-        }
-
-        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( 'manage_options' ) ) {
-            Response::error( ADMIN_KIT_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit' ) );
-            return false;
-        }
-
-        return true;
+        return Response::verify_request( false );
     }
 
     /**

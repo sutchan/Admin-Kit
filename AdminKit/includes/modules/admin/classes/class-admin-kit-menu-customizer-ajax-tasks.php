@@ -33,20 +33,7 @@ trait MenuCustomizerAjaxTasks {
      * @return bool
      */
     private function verify_ajax_request(): bool {
-        $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
-
-        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'admin_kit_ajax_nonce' ) ) {
-            Response::error( ADMIN_KIT_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit' ) );
-            return false;
-        }
-
-        $required_capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
-        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( $required_capability ) ) {
-            Response::error( ADMIN_KIT_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit' ) );
-            return false;
-        }
-
-        return true;
+        return Response::verify_request();
     }
 
     /**

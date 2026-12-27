@@ -29,15 +29,7 @@ trait AdminUIAdminBarAjaxTasks {
      * @return void
      */
     public function ajax_save_items(): void {
-        $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : '';
-        if ( ! \wp_verify_nonce( $nonce, 'admin_kit_ajax_nonce' ) ) {
-            Response::error( ADMIN_KIT_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit' ) );
-            return;
-        }
-
-        $required_capability = function_exists( '\admin_kit_get_settings_capability' ) ? \admin_kit_get_settings_capability() : 'manage_options';
-        if ( ! \current_user_can( $required_capability ) ) {
-            Response::error( ADMIN_KIT_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit' ) );
+        if ( ! Response::verify_request() ) {
             return;
         }
 

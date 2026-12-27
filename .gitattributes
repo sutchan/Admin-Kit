@@ -43,7 +43,6 @@ AdminKit/includes/modules/README.md export-ignore
 AdminKit/languages/README.md export-ignore
 # 函数桩仅在 CLI/PHPUnit（ABSPATH 未定义）时由 autoload.php 加载，不随包发布
 AdminKit/includes/admin-kit-wordpress-stubs*.php export-ignore
-CONTRIBUTING.md     export-ignore
 DEVELOPMENT.md      export-ignore
 AGENTS.md           export-ignore
 .gitattributes      export-ignore

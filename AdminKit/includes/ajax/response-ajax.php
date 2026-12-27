@@ -64,6 +64,32 @@ final class Response {
     }
 
     /**
+     * 校验 AJAX 请求的 nonce 与 capability，失败时输出统一错误响应
+     *
+     * @param bool $use_settings_capability 是否使用可配置设置页能力；false 时固定 manage_options.
+     * @return bool True when the request is authorized.
+     */
+    public static function verify_request( bool $use_settings_capability = true ): bool {
+        $nonce = isset( $_POST['_wpnonce'] ) ? \sanitize_text_field( \wp_unslash( $_POST['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 本方法即 nonce 校验入口
+
+        if ( ! function_exists( '\wp_verify_nonce' ) || '' === $nonce || ! \wp_verify_nonce( $nonce, 'admin_kit_ajax_nonce' ) ) {
+            self::error( ADMIN_KIT_Errors::ERROR_AUTH, \__( 'Invalid nonce', 'admin-kit' ) );
+            return false;
+        }
+
+        $capability = $use_settings_capability && function_exists( '\admin_kit_get_settings_capability' )
+            ? \admin_kit_get_settings_capability()
+            : 'manage_options';
+
+        if ( ! function_exists( '\current_user_can' ) || ! \current_user_can( $capability ) ) {
+            self::error( ADMIN_KIT_Errors::ERROR_PERMISSION, \__( 'Insufficient permissions', 'admin-kit' ) );
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * 发送 JSON 并终止请求
      *
      * 优先使用 WordPress 的 `wp_send_json()`；仅在 WordPress 运行时不可用时

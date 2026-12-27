@@ -19,7 +19,7 @@
 1. 读 `docs/tasks.md`，按 P0 → P1 → P2 取第一条「未完成且未被阻塞」的任务。若只剩阻塞项，停下报告并列出阻塞原因，不擅自降级或新增任务。
 2. 读 `docs/state.md` 与 [`docs/tasks.md`](docs/tasks.md) §六 决策记录，确认上轮停在哪里、已有决策（D-01~D-15）与已知坑。重点核对：**未完成 2 项**——WPORG-001（进行中，D-14 选定升 3.3.1 产出含中文名的新包、D-15 选定补齐 `readme.txt` 并升 3.3.2 重发后由用户手动提交）、B-T015（阻塞，限期 2027 年 1 月上旬补录屏资源）；VERIFY-006 / VERIFY-008 已于 2026-12-20 复核归档。
 3. 先查当前事实再动手：`git log --oneline -5`、`git status --short`、`cat VERSION`；会话间隙仓库可能已被改动或提交，不以旧快照判断。
-4. 运行下方「验收命令」确认基线为绿。当前基线（3.3.2）：PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint 全仓 **201 文件 0 失败**、版本一致（`VERSION`=3.3.2）、语言包 **319 条**三方一致、覆盖率 **71.80%**（≥70% 阻断门禁）；3.3.1 已推送且 CI/Release 全绿、终检通过（Plugin Check 0 error、Readme Validator 0 error / 0 warning / 1 note），但 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口未同步，故按 D-15 升 3.3.2；`6d2d868` 的 CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip`（290331 字节）含中文名与完整 readme、Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note，待手动提交 WordPress.org；3.3.0 的 CI/Release 全绿但幂等闸门复用不含中文名的旧包。基线红了先修基线，不接新任务。
+4. 运行下方「验收命令」确认基线为绿。当前基线（3.3.2）：PHPUnit **192 tests / 1529 assertions**、PHPCS **197 文件 0 error / 0 warning**、PHP lint **201 文件 0 失败**、版本一致（`VERSION`=3.3.2）、语言包 **319 条**三方一致、覆盖率 **71.80%**（≥70% 阻断）；`6d2d868` 的 CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip`（290331 字节）含中文名与完整 readme，终检通过（Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note），待手动提交 WordPress.org；3.3.1 因 `readme.txt` 停在 3.2.4 与中文入口未同步（终检 Plugin Check 0 error、Readme Validator 0 error / 0 warning / 1 note）按 D-15 升 3.3.2，3.3.0 因 `release.yml` 幂等闸门（D-14）复用不含中文名的旧包。基线红了先修基线，不接新任务。
 
 ## 执行中
 

@@ -142,7 +142,7 @@
 ### 6.5 归档说明
 
 - 本轮无版本切换、无 Release：按项目约定「CI 全绿 + 功能完整前不切版本」，改动记入 `CHANGELOG.md` `[Unreleased]`。
-- `docs/tasks.md` 剩余 **13 项**（P0×4 / P1×4 / P2×5），新增 `VERIFY-009`（登录防护真机链路）与 `VERIFY-004` 的真机回显验证。
+- `docs/tasks.md` 剩余 **13 项**（P0×4/P1×4/P2×5），新增 `VERIFY-009`（登录防护真机链路）与 `VERIFY-004` 的真机回显验证。
 - 本归档时间为 **2026-12-01 21:00 +08:00**，与 `docs/tasks.md` 更新时间戳一致。
 
 ---
@@ -179,7 +179,7 @@
 ### 7.6 验证与归档说明
 
 - [x] 本机实跑：`php -l` **119 文件 0 失败**；PHPUnit **58 tests / 259 assertions 全绿**；PHPCS **813 errors / 176 warnings / 104 files**（188 可自动修复），较本轮起点 1128/181 下降 315。
-- [x] `docs/tasks.md` 剩余 **15 项**（P0×4 / P1×4 / P2×7），新增 `TASK-FEAT-007`（菜单树 UI）、`TASK-FEAT-008`（`restrict_specific_pages` 死功能）；`CHANGELOG.md` 新建 `[1.9.19]` 段。
+- [x] `docs/tasks.md` 剩余 **15 项**（P0×4/P1×4/P2×7），新增 `TASK-FEAT-007`（菜单树 UI）、`TASK-FEAT-008`（`restrict_specific_pages` 死功能）；`CHANGELOG.md` 新建 `[1.9.19]` 段。
 - 本归档时间为 **2026-12-02 12:00 +08:00**，与 `docs/tasks.md` 更新时间戳一致。真机验证（VERIFY-004/009）仍待执行，故未发 Release。
 
 ---
@@ -223,7 +223,7 @@
 
 ### 8.5 归档说明
 
-- 本轮完成后 `docs/tasks.md` 剩余 **12 项**（P0×4 / P1×5 / P2×3），其中阻塞 8 项（VERIFY-001/002/003/004/006/008/009 缺 WordPress 运行时、B-T015 缺录制资源；TASK-DOC-012A 另有覆盖率驱动缺失）；新增 TASK-REL-001 跟踪发布前版本 bump。
+- 本轮完成后 `docs/tasks.md` 剩余 **12 项**（P0×4/P1×5/P2×3），其中阻塞 8 项（VERIFY-001/002/003/004/006/008/009 缺 WordPress 运行时、B-T015 缺录制资源；TASK-DOC-012A 另有覆盖率驱动缺失）；新增 TASK-REL-001 跟踪发布前版本 bump。
 - 阻塞项按用户要求保留真实状态，未做虚假「已完成」标记；本机实证基线：lint 122/0、PHPUnit 67/285、PHPCS 827/178。
 - 本归档时间为 **2026-12-03 12:00 +08:00**，与 `docs/tasks.md` 本次更新时间戳一致。
 
@@ -245,7 +245,7 @@
 
 ### 9.3 归档说明
 
-- 本批次完成后 `docs/tasks.md` 剩余 **11 项**（P0×4 / P1×4 / P2×3），阻塞 8 项。
+- 本批次完成后 `docs/tasks.md` 剩余 **11 项**（P0×4/P1×4/P2×3），阻塞 8 项。
 - 本归档时间为 **2026-12-07 18:00 +08:00**，与 `docs/tasks.md` 本次更新时间戳一致。
 
 ---
@@ -366,7 +366,7 @@
 ### 15.1 TASK-DOC-012B — PHPCS 阻塞化（P1，已完成）
 
 - **编号**：TASK-DOC-012B　|　**类型**：优化　|　**优先级**：P1　|　**责任人**：Tanox
-- **计划完成时间**：2026-12-28　|　**实际完成时间**：2026-12-08 22:45 +08:00
+- **计划完成时间**：2026-12-28　|　**实际**：2026-12-08 22:45 +08:00
 - **任务**：清理 PHPCS 违规并将 `.github/workflows/ci.yml` 的 `phpcs` job 从 `continue-on-error: true` 转为阻塞门禁。
 - **处理**：分批 `phpcbf` 自动修复 + 脚本补齐 PHPDoc / `@param` / `@return` / 属性注释；按 200 行规则拆分 stub 与测试填充文件；规则集对保留字参数名、WP 替代函数、日志函数与桩文件声明结构等冲突项添加中文注释后豁免；安全 sniff 保持开启。
 - **代码修复**：CAPTCHA 噪声线改用 `random_int()`；受限页跳转改用 `wp_safe_redirect()`；输出回退路径改用 `htmlspecialchars()`；notice 类型判断添加严格比较；登录样式输出补齐转义说明。
@@ -387,7 +387,7 @@
 ### 16.1 VERIFY-001 — AJAX nonce/权限四态与响应载荷实测（P0，已完成）
 
 - **编号**：VERIFY-001　|　**类型**：验证　|　**优先级**：P0　|　**责任人**：Tanox / CI
-- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **计划**：2026-12-14　|　**实际**：2026-12-09 00:00 +08:00
 - **验证环境**：真实 WordPress 7.1.5 + SQLite，`http://127.0.0.1:8090/wp-admin/admin-ajax.php`，管理员会话与匿名会话分离。
 - **覆盖动作**：`wpak_dashboard_stats`、`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`（共 5 个，超出原任务要求的 4 个）。
 - **四态结果**：无 nonce / 错 nonce 均返回 `{"success":false,"error_code":1007,"message":"Invalid nonce","data":[]}`；匿名无权限返回 `0`（WordPress `admin-ajax.php` 默认未登录响应）；有效管理员 nonce 下 dashboard/save/reset/export 全绿，export 载荷再导入返回 `success:true`。
@@ -397,7 +397,7 @@
 ### 16.2 VERIFY-002 — 菜单 Tab 全流程闭环（P0，已完成）
 
 - **编号**：VERIFY-002　|　**类型**：验证　|　**优先级**：P0　|　**责任人**：Tanox
-- **原计划完成时间**：2026-12-07　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **计划**：2026-12-07　|　**实际**：2026-12-09 00:00 +08:00
 - **真机操作**：在设置页 Menu Tab 用浏览器拖拽将 Media 移到 Dashboard 之前；取消 Comments 顶级菜单与「All Comments」子菜单勾选；点击保存后自动刷新。
 - **数据库回读**：`wpak_menu_customizer_settings` 中 `enabled=1`、`menu_order` 首项为 `upload.php`、`menu_items[edit-comments.php][hidden]=1`、`submenu_items[edit-comments.php][edit-comments.php][hidden]=1`。
 - **刷新回显**：重载后页面顺序、顶级隐藏状态与子菜单隐藏状态均与数据库一致；点击重置后独立 option 被删除，顺序恢复 `index.php` 起始且所有菜单显示。
@@ -407,7 +407,7 @@
 ### 16.3 VERIFY-003 — 匿名 REST 限制开关实效（P1，已完成）
 
 - **编号**：VERIFY-003　|　**类型**：验证　|　**优先级**：P1　|　**责任人**：Tanox / CI
-- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **计划**：2026-12-14　|　**实际**：2026-12-09 00:00 +08:00
 - **验证路径**：本机未配置固定链接，使用 WordPress 官方查询参数路由 `index.php?rest_route=/`。
 - **结果**：限制开启时匿名 GET 返回 **403**；关闭时返回 **200**；再次开启恢复 **403**，开关幂等。
 - **边界说明**：`/wp-json/` 在无固定链接环境返回前台 HTML 属 WordPress 路由形态，不作为限制失败证据。
@@ -416,7 +416,7 @@
 ### 16.4 VERIFY-004 — 六 Tab 保存/回显与数据库逐字段比对（P1，已完成）
 
 - **编号**：VERIFY-004　|　**类型**：验证　|　**优先级**：P1　|　**责任人**：Tanox
-- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 00:00 +08:00
+- **计划**：2026-12-14　|　**实际**：2026-12-09 00:00 +08:00
 - **提交字段**：`general.log_level=warning`、`general.clean_admin_bar=0`、`performance.cache_expiration=1200`、`security.hide_wp_version=0`、`login.login_header_title=WPAK Local`、`diagnostics.severity_filter=high`；Menu Tab 由 §16.2 的独立 option 验证。
 - **数据库比对**：上述 6 项从 `get_option('wpak_settings')` 回读，全部逐字段 PASS（类型一致）。
 - **页面回显**：保存后重载设置页，下拉、复选框、数字与文本值均与提交值一致；验证后已将临时值恢复为默认，避免污染运行时。
@@ -446,7 +446,7 @@
 ### 17.1 VERIFY-009 — 登录防护计时边界与资料页 2FA 启用/停用（P0，已完成）
 
 - **编号**：VERIFY-009　|　**类型**：验证　|　**优先级**：P0　|　**责任人**：Tanox
-- **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 14:51 +08:00
+- **计划**：2026-12-14　|　**实际**：2026-12-09 14:51 +08:00
 - **验证环境**：真实 WordPress 7.1.5 + SQLite，`http://127.0.0.1:8090`；`login.max_login_attempts=3`、`lockout_duration=60`、`security.two_factor_auth=1`（验证后已恢复默认）。
 - **锁定计时边界**：连续 3 次错误密码后 transient `wpak_login_attempts_<md5(ip|user)>` 计数为 `3`，`_transient_timeout_*` 落在 `now + 60` 的固定窗口内；第 4 次提交**正确密码**仍返回「登录尝试次数过多，请稍后再试。」，且该次拦截不刷新 TTL（实测剩余 31 秒时窗口未延长）。
 - **窗口到期恢复**：删除计数 transient 模拟窗口到期后，同一密码登录返回 **302** 并进入后台，锁定不会永久生效。
@@ -458,7 +458,7 @@
 ### 17.2 VERIFY-010 — 1.11.0 设置页八 Tab 逐项保存/回显与视口复验（P1，已完成）
 
 - **编号**：VERIFY-010　|　**类型**：验证　|　**优先级**：P1　|　**责任人**：Tanox / CI
-- **原计划完成时间**：2026-12-16　|　**实际完成时间**：2026-12-09 14:51 +08:00
+- **计划**：2026-12-16　|　**实际**：2026-12-09 14:51 +08:00
 - **验证环境**：真实 WordPress 7.1.5 + SQLite，管理员会话；浏览器视口由 CDP `Emulation.setDeviceMetricsOverride` 固定为 1440×900 与 390×844。
 - **结构复验**：8 个 Tab（general / menu / cleanup / performance / access / security / login / diagnostics，`wpak-tab-btn-*` 与 `wpak-tab-*` 成对且带 `role="tab"` / `aria-selected` / `aria-controls`）；7 个 settings section（`wp-settings-section-wpak_{general,cleanup,performance,access,security,login,diagnostics}_settings`）；Menu Tab 独立渲染；表单共 **32 个字段**。
 - **逐项保存/回显**：对 32 个控件（含复选框、数字、下拉、文本、URL、textarea）逐项翻转或改写后提交 `options.php`，返回 `302 …&settings-updated=true`；重载页面后 32/32 回显一致、**0 差异**，`log_level=debug` / `severity_filter=critical` 等下拉值经数据库回读一致。
@@ -532,7 +532,7 @@
 | 2026-12-10 09:20 +0800 | 1.11.2 | GitHub 仓库改名：`sutchan/WP-Clean-Admin` → `sutchan/Admin-Kit-Chan`（REST API `PATCH` 实测 200，旧地址 301 重定向）；About 描述前置品牌名、Homepage 由失效域名 `wpak.appti.cn` 改为仓库 README 锚点、Topics 以 `admin-kit-chan` 替换 `gpl-2`（保持 20 个上限）；本地 `origin`、README 徽章、`CITATION.cff`、`llms.txt`、`index.html`、`AGENTS.md`、`docs/wiki/*`、`docs/specs/*`、`.github/*`、插件头 `Plugin URI`、`readme.txt` 与语言包 `Report-Msgid-Bugs-To`（重编译 MO）同步新地址；`CHANGELOG.md` 历史段、`docs/archive/`、`docs/releases/` 保留原貌。版本一致性、`git diff --check`、PHP lint 通过；剩余 **6 项** |
 | 2026-12-10 08:45 +0800 | 1.11.2 | 插件再次更名 **Admin Kit Chan**：slug / 文本域 / 设置页 slug / 包目录 / 引导主文件 / 语言包由 `admin-clean-kit` 全面改为 `admin-kit-chan`（已核实 WordPress.org 目录未占用该 slug）；根 `VERSION` 升至 1.11.2，164 处受管声明同步，中英文 MO 重新编译。真实 WordPress 7.1.5 + SQLite 冒烟通过（插件名 / 版本 / 文本域 / 设置页 URL）；Plugin Check 干净包 **0 error / 0 warning**，PHPUnit 108/431、PHPCS 147/0、PHP lint 151/0、JS 7/0、版本一致；剩余 **6 项** |
 | 2026-12-09 15:58 +0800 | 1.11.1 | WordPress.org 合规整改：插件更名 **Admin Clean Kit**（slug / 文本域 / 设置页 slug / 包目录 / 主文件 / 语言包全部改为 `admin-clean-kit`，已核实 slug 未被占用）；删除 `chart.googleapis.com` 二维码外部 URL 与 TOTP 密钥拼接；健康检查通知改为仅设置页展示、可关闭并附诊断入口；readme 补 `== Privacy ==`、`1.11.1` Changelog / Upgrade Notice 并精简旧版本。Plugin Check **2 → 0 发现**（0 error / 0 warning），PHPUnit 108/431、PHPCS 147/0、PHP lint 151/0、版本一致性 1.11.1 通过；WPORG-001 剩余前置为 WP.org 账号、素材与人工审核；剩余 **6 项** |
-| 2026-12-09 14:51 +0800 | 1.11.0 | 任务清单按状态字段复核并推进：真实 WordPress 7.1.5 + SQLite 下完成 VERIFY-010（八 Tab / 7 section / 32 字段逐项保存回显 0 差异、1440px 与 390px 无横向溢出、语义 ID 与 ARIA 复验）与 VERIFY-009（锁定窗口 TTL 固定不续期、到期恢复登录、资料页启用/停用 2FA 均需验证码、错误码拒绝、正确码登录成功）；验证中发现并修复 FIX-I18N-001（`Access` / `Login` / `Access Settings` / `Login Settings` 缺 POT/PO 条目导致中文界面显示英文，补条目并重编译 MO）。三项归档至 `tasks-done.md §十七`；覆盖率实测 **29.53%（1166/3949）**；剩余 **6 项**（P0×0 / P1×3 / P2×3） |
+| 2026-12-09 14:51 +0800 | 1.11.0 | 任务清单按状态字段复核并推进：真实 WordPress 7.1.5 + SQLite 下完成 VERIFY-010（八 Tab / 7 section / 32 字段逐项保存回显 0 差异、1440px 与 390px 无横向溢出、语义 ID 与 ARIA 复验）与 VERIFY-009（锁定窗口 TTL 固定不续期、到期恢复登录、资料页启用/停用 2FA 均需验证码、错误码拒绝、正确码登录成功）；验证中发现并修复 FIX-I18N-001（`Access` / `Login` / `Access Settings` / `Login Settings` 缺 POT/PO 条目导致中文界面显示英文，补条目并重编译 MO）。三项归档至 `tasks-done.md §十七`；覆盖率实测 **29.53%（1166/3949）**；剩余 **6 项**（P0×0/P1×3/P2×3） |
 | 2026-12-09 14:50 +0800 | 1.11.0 | Plugin Check P0 清偿：文本域改为字面量 `'admin-kit-chan'`（21 文件 122 处，含 40 处 `$text_domain` 透传），删除冗余 `$translate` 闭包，`I18n` 透传方法就地 `phpcs:ignore`；错误日志改 `uploads/wpak-logs`、缓存 `uploads/wpak-cache` → 系统临时目录，写入不再落在插件目录或 `WP_CONTENT_DIR`，`uninstall.php` 清理新旧目录。Plugin Check **126 → 2 条**（0 ERROR / 2 WARNING，均为 `trademarked_term`），CI `plugin-check` job 移除 `continue-on-error` 转阻断；真实 WP 冒烟确认日志落在 `wp-content/uploads/wpak-logs`；PHPUnit 108/431、PHPCS 147/0、PHP lint 151/0；剩余 8 项 |
 | 2026-12-09 14:35 +0800 | 1.11.0 | Plugin Check P1+P2 清偿：`readme.txt` Tags 减至 5 个、`1.10.2` 升级通知压至 188 字节；`.gitattributes` 排除函数桩 / `tools/` / `phpstan.neon.dist` / `.gitignore`；缓存与卸载改用 `wp_delete_file()` / `wp_mkdir_p()` / `WP_Filesystem`；引导期 `error_log()` 收敛到 `wpak_log_error()`；i18n 补 `translators:` 注释、`strip_tags()` 改 `wp_strip_all_tags()`；`format_seconds()` 拆至 `HelpersFormatTimeTasks`。Plugin Check **318 → 126 条**（剩余均为 P0：文本域字面量 121 / 插件目录写入 3 / 受限词 2）；PHPUnit 106/428、PHPCS 146/0、PHP lint 150/0；剩余 8 项 |
 | 2026-12-09 14:00 +0800 | 1.11.0 | 插件提交规范文档：新增 [`插件提交规范.md`](插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据（Tags ≤5、升级通知 ≤300 字节）、受限词 `wp` 命名政策、Plugin Check 2.2.0 实测基线（318 条：170 ERROR / 148 WARNING，运行时代码 176 条）与处置分级；登记 `docs/README.md` §1.2/§5/§8、`CHANGELOG.md [Unreleased]`，`.github/CONTRIBUTING.md` §9.4 与 `AGENTS.md` §9 增加指向，WPORG-001 补充前置条件；纯文档变更不提升版本；剩余 8 项 |
@@ -692,7 +692,7 @@
 | 涉及守卫 | `AdminUIMetaboxDiscoveryTasks::capture_dashboard_registry()`（第 29 行）、`capture_post_registry()`（第 58 行）、`Diagnostics_Health::render_notice()`（第 117 行）此前硬编码 `current_user_can( 'manage_options' )` |
 | 改法 | 三处统一改为先解析 `admin_kit_get_settings_capability()`（缺失时回退 `manage_options`），再 `current_user_can( $required_capability )`；开关关闭时行为与旧版完全一致 |
 | 测试 | `SettingsCapabilityTest` 5 → **9 例**：新增「Metabox 发现守卫跟随设置能力」「诊断通知守卫跟随设置能力」；测试 polyfill 的 `current_user_can()` 记录最近判定能力到 `admin_kit_test_last_capability`，用于断言守卫传入的能力值（开关关闭 = `manage_options`，开启 = 配置值） |
-| 验证 | PHPUnit **181 tests / 901 assertions**、PHPCS **195 文件 0 error / 0 warning**、PHP lint **196 文件 0 失败**、`version-sync` 一致、干净发布包（`git archive`）Plugin Check **0 error** |
+| 验证 | PHPUnit **181/901**、PHPCS **195 文件 0/0**、lint **196/0**、`version-sync` 一致、干净发布包（`git archive`）Plugin Check **0 error** |
 | 文档 | `CHANGELOG.md` `[3.2.3]`、`AdminKit/readme.txt` `= 3.2.3 =`、`docs/tasks.md` D-09 与 AUI-013 状态同步 |
 | 发布 | 推送后由 Release 工作流在 CI 全绿时自动打 `v3.2.3` |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

@@ -21,6 +21,8 @@
 
 - refactor(comments): 清理插件代码中 93 个 PHP 文件的机械模板注释——共删除 882 行（442 行无信息量的复述摘要，如「执行 XXX。」、`(delegated)`、泛化中英文摘要，以及 440 行随之产生的多余空行），精简 447 行 `@param ... 参数说明.` 占位描述，保留有实质解释的注释、docblock 结构与 `@param` / `@return` 标签；同步在 `AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 等规则确保无空 docblock。验收：version-sync 3.3.2、PHP lint、PHPCS 197/197、PHPUnit 192 tests / 1529 assertions 全通过；注释与门禁调整不升版本。
 
+- docs: 全量精简文档冗余表述（含历史归档 `CHANGELOG.md` / `docs/tasks-done.md` 与活跃文档 `docs/tasks.md` / `docs/state.md` / `PROMPT.md` 等）——统一「全绿 / 版本一致 / 不升版本」等重复措辞、压缩超长状态行的连接词、修复 `docs/tasks.md` 中 2 处字面 `\n- ` 导致的断行，并去重归档中连续重复行；全部版本号、验证数字、决策编号 D-01~D-15、链接与文档结构保持不变（逐文件数字/链接/编号集合校验 0 丢失）。纯文档变更不升版本。
+
 ## [3.3.2] - 2026-12-23
 
 ### 文档（Docs）
@@ -332,7 +334,7 @@
 
 ### 验证（Verification）
 
-- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109 tests / 435 assertions**、PHPCS **151 文件 0 违规**、PHP lint **155 文件 0 失败**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 与 `git diff --check` 通过；按发布口径构建的干净包（125 文件、约 884 KB）安装在 WP 7.1.5 上运行 `wp plugin check` 输出 `Success: Checks complete. No errors found.`（0 ERROR / 0 WARNING）；另在 WordPress 7.2 + SQLite 新站点完成安装、启用、`wpak_get_settings()` 读取（8 组）与设置页无头渲染（10.9 KB，含表单与 Tabs，无插件自身 PHP 告警），据此把 `Tested up to` 定为 7.2；远端 CI 复验待下推
+- 本机实跑（便携 PHP 8.3.37 + Xdebug）：PHPUnit **109/435**、PHPCS **151 文件 0 违规**、lint **155/0**、JS `node --check` **6 文件 0 失败**、覆盖率 **29.78%（1201/4033 statements，阈值 70%，非阻塞）**、`php tools/version-sync.php` 与 `git diff --check` 通过；按发布口径构建的干净包（125 文件、约 884 KB）安装在 WP 7.1.5 上运行 `wp plugin check` 输出 `Success: Checks complete. No errors found.`（0 ERROR / 0 WARNING）；另在 WordPress 7.2 + SQLite 新站点完成安装、启用、`wpak_get_settings()` 读取（8 组）与设置页无头渲染（10.9 KB，含表单与 Tabs，无插件自身 PHP 告警），据此把 `Tested up to` 定为 7.2；远端 CI 复验待下推
 
 ### 重构（Refactor）
 
@@ -347,7 +349,7 @@
 
 ### 验证（Verification）
 
-- PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**、JS 语法 **7 文件 0 失败**、版本一致
+- PHPUnit **108/431**、PHPCS **147 文件 0 违规**、lint **151/0**、JS 语法 **7 文件 0 失败**、版本一致
 - 真实 WordPress 7.1.5 + SQLite 冒烟：插件名 `Admin Kit Chan` / 版本 `1.11.2` / 文本域 `admin-kit-chan`，设置页 URL 为 `...?page=admin-kit-chan&tab=diagnostics`
 - Plugin Check 2.2.0 干净包实测 **0 error / 0 warning**
 

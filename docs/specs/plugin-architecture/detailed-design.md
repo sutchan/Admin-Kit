@@ -1082,7 +1082,7 @@ admin_kit_restrict_specific_admin_pages();
 - **nonce 字段名**：请求体固定为 `_wpnonce`（前端经 `wp_nonce_field('admin_kit_ajax_nonce', '_wpnonce')` 注入）
 - **nonce action**：全局唯一 `admin_kit_ajax_nonce`
 - **权限**：默认 `current_user_can('manage_options')`，公开 handler 除外
-- **校验顺序**：`wp_verify_nonce` → `current_user_can` → 分发；失败返回 JSON `{success:false,data:{message:<code>}}` 与对应 HTTP 状态码（详见 api.md §2.4）
+- **校验顺序**：`wp_verify_nonce` → `current_user_can` → 分发；失败返回 JSON `{success:false,data:{message:<code>}}` 与对应 HTTP 状态码（见 api.md §2.4）
 
 > **历史设计说明**：下方映射出自 1.8.3 设计基线。`prototype/php/` 目录与 `Module_*` 骨架类均已不存在；
 > 当前实际 AJAX action 以 `AdminKit/includes/ajax/` 与 `Module_Loader` 注册清单为准，本表仅作设计参考。

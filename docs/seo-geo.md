@@ -61,7 +61,7 @@
 
 - 新名称 `Admin-Kit`：仓库页标题、Open Graph 标题、clone 地址与 Release 下载地址统一带品牌词；slug 层面（`admin-kit`）由插件、文本域与文档承担检索词。
 - 旧地址 `https://github.com/sutchan/WP-Clean-Admin` 由 GitHub 自动重定向，历史链接（`CHANGELOG.md`）不追溯改写；原 `docs/archive/` 与 `docs/releases/` 已随 3.3.2 冗余清理移除。
-- About 区同步更新：description 前置品牌名，Homepage 由已失效的 `admin_kit.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit#readme`。
+- About 区更新：description 前置品牌名，Homepage 由已失效的 `admin_kit.appti.cn` 改为仓库 README 锚点 `https://github.com/sutchan/Admin-Kit#readme`。
 - Topics 增加 `admin-kit`，受 GitHub 20 个上限限制移除低检索价值的 `gpl-2`（许可证已在 README、`composer.json` 与 `readme.txt` 中声明）。
 - 仓库可见性、协作设置与发布流程不变；本地 `origin` 已指向新地址。
 
@@ -190,7 +190,7 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 
 ## 9. 维护流程
 
-1. 任何影响项目定位、核心功能、安装方式或许可证的改动，必须同步更新 `README.md`、`README.en.md` 与 `llms.txt`。
+1. 任何影响项目定位、核心功能、安装方式或许可证的改动，必须更新 `README.md`、`README.en.md` 与 `llms.txt`。
 2. 发布前运行本地检查；发布后运行远端检查并保存退出码与报告摘要。
 3. 版本发布必须先写入 `CHANGELOG.md` 的对应小节；Release 工作流按 `## [版本]` 提取正文，缺失即失败。
 4. 新增或删除 Topics 时，保持与 README 能力矩阵一致，不添加无法验证的关键词。
@@ -211,4 +211,4 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `docs/seo-geo.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit`、About/Homepage/Topics 更新与仓库内链接同步 |
 | `README.md` / `README.en.md` | 2.0.0 | 2026-12-11 重构为「问题 → 能力 → 验证」结构：新增「为什么选择」、设置页签字段表、升级与迁移、可复制的本地校验命令与结构化 AI 事实块；修正登录能力入口归属 |
 | `README.md` / `README.en.md` / `llms.txt` | 3.0.0 | 2026-12-12 校正字段数、前缀统一版本、2.0.0 改名对象与破坏性版本指向；补充默认开启/关闭、不做什么、版本线迁移表与升级后数据保留说明 |
-| `docs/seo-geo.md` / `docs/wiki/*.en.md` | 3.3.2 | 2026-12-24 补齐 Wiki 六页英文镜像并同步内容源口径（双语页面，纯文档变更，不 bump 插件版本） |
+| `docs/seo-geo.md` / `docs/wiki/*.en.md` | 3.3.2 | 2026-12-24 补齐 Wiki 六页英文镜像并同步内容源口径（双语页面，纯文档，不 bump 版本） |

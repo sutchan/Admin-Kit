@@ -62,7 +62,7 @@
 ### OPT-003（P1）设置字段回显读取错误 option 键
 
 - **问题背景**：`Settings_Fields::render_field()` 对每个字段执行 `get_option($args['id'])`（`modules/admin/settings/class-admin-kit-settings-fields.php:112-118`），但实际保存路径为 `register_setting('admin-kit','admin_kit_settings')` 与嵌套结构（`class-admin-kit-settings-registration-tasks.php:81-83`、`class-admin-kit-settings-validation.php:35-43`、`includes/ajax/settings-ajax.php:55`）。当前 4 个已注册字段回显均可能错误。
-- **实施方案**：技术选型——以 `admin_kit_get_settings()` 为唯一读源，按分组键路径取值；步骤：①`render_field()` 改为 `admin_kit_get_settings()['general'][$id] ?? get_option($id,$default)`；②按字段类型应用白名单消毒；③补“保存→刷新→回显”回归测试；④同步修正 `docs/faq-troubleshooting.md` 中该现象描述。
+- **实施方案**：技术选型——以 `admin_kit_get_settings()` 为唯一读源，按分组键路径取值；步骤：①`render_field()` 改为 `admin_kit_get_settings()['general'][$id] ?? get_option($id,$default)`；②按字段类型应用白名单消毒；③补“保存→刷新→回显”回归测试；④修正 `docs/faq-troubleshooting.md` 中该现象描述。
 - **预期效果**：字段回显正确率 **0%→100%**；用户“保存无效”工单预计显著下降。
 - **实施优先级**：**P1**。
 - **实施状态（1.9.18 已完成）**：`Settings_Fields::render_field()` 改为优先读取嵌套结构 `admin_kit_settings[group][id]`（嵌套优先，缺失时回退独立 option），并以 `array_key_exists` 判定以保证 `0` / `false` 等假值正确回显；字段 `name` 属性同步输出为 `admin_kit_settings[group][id]`；新增 `group` 字段标识与 `esc_textarea` / `checked` / `selected` 测试桩；补充「保存→刷新→回显」回归用例（`tests/SettingsFieldsEchoTest.php`）。
@@ -185,7 +185,7 @@
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
 | 1.4 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `admin_kit_client_ip` 过滤器（纯文档变更） |
-| 1.3 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
+| 1.3 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档，不 bump 版本） |
 | 1.2 | 1.10.7 | 2026-12-09 | Tanox | 已落地项统一标注「已落地」；删除「PHPCS 仍未清零」「AJAX 仅骨架」等过时说法；补 1.11.0 验证基线、5 AJAX/6 诊断/无数据库备份/无 CSP 等事实；规范链接改 `.github/CONTRIBUTING.md`（纯文档变更，不 bump 版本） |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | 12 项建议全部标注 1.9.18 实施状态；更新摘要表、路线图与任务映射；补记残留项与验证依赖 |
 | 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：12 项优化建议（背景/方案/效果/优先级）+ 路线图 + 任务映射 |

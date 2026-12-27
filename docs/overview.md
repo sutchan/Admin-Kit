@@ -36,7 +36,7 @@ WordPress 后台默认包含大量适应性较弱的元素（仪表盘小部件�
 
 - 不替代专业对象缓存/页面缓存插件；本插件的 `Cache` 是轻量级 TIER 门面（memory/database/file）。
 - 不修改前台文章内容、不提供 SEO/表单/电商类功能。
-- 当前**不提供 REST API 端点**（运行时代码无 `register_rest_route`）；对外交互为 WordPress `admin-ajax.php` 上的 **5 个 AJAX action**（save/reset/export/import 菜单定制器 + `admin_kit_dashboard_stats`），nonce 字段 `_wpnonce`、action `admin_kit_ajax_nonce`、能力 `manage_options`，详见 [`API接口文档`](api-interface.md)。
+- 当前**不提供 REST API 端点**（运行时代码无 `register_rest_route`）；对外交互为 WordPress `admin-ajax.php` 上的 **5 个 AJAX action**（save/reset/export/import 菜单定制器 + `admin_kit_dashboard_stats`），nonce 字段 `_wpnonce`、action `admin_kit_ajax_nonce`、能力 `manage_options`，见 [`API接口文档`](api-interface.md)。
 - **不提供数据库备份 / 恢复 / 表优化**：仪表盘仅有只读统计（数据库体积、transients、孤立 postmeta/termmeta），旧文档中的备份/恢复/表优化描述已失效。
 - 运行期**不发送 Content-Security-Policy**；验证码在 GD 缺失时不注册钩子、不强制校验，避免锁死登录。
 - 历史归档已于 3.3.2 清理，不参与运行、不再移植回插件。
@@ -148,7 +148,7 @@ AdminKit/
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
 | 1.4 | 3.1.1 | 2026-12-13 | Tanox | 同步 3.1.1 基线：缺陷修复、4 个超限文件拆分、130/496、164/0、165/0、32.55% 覆盖率；全仓非 vendor PHP 0 个超 200 行 |
-| 1.3 | 2.0.0 | 2026-12-11 | Tanox | 登记 `tasks-done.md` 为已完成任务与历史进度日志归档（纯文档变更，不 bump 插件版本） |
-| 1.2 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
+| 1.3 | 2.0.0 | 2026-12-11 | Tanox | 登记 `tasks-done.md` 为已完成任务与历史进度日志归档（纯文档，不 bump 版本） |
+| 1.2 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档，不 bump 版本） |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | 修正规范链接至 `.github/CONTRIBUTING.md`，同步 Core::init 直接装配、6 Tab/32 字段/5 AJAX/6 诊断、无数据库备份与无 CSP、GD/2FA meta 行为及 1.10.7 验证基线（纯文档变更，不 bump 版本） |
 | 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：背景、目标、技术栈、架构与目录速览 |

@@ -27,4 +27,4 @@ git commit -m "docs(wiki): publish Admin Kit help pages"
 git push
 ```
 
-如果只想更新单页，可直接在 GitHub Wiki 页面编辑对应的 `Home`、`Installation`、`Configuration`、`FAQ`、`Troubleshooting` 页面（英文页为 `Home.en`、`Installation.en`、`Configuration.en`、`FAQ.en`、`Troubleshooting.en`）；`cp docs/wiki/*.md wiki/` 会同时同步中英文页面。发布前请同步更新本目录源文件。
+如果只想更新单页，可直接在 GitHub Wiki 页面编辑对应的 `Home`、`Installation`、`Configuration`、`FAQ`、`Troubleshooting` 页面（英文页为 `Home.en`、`Installation.en`、`Configuration.en`、`FAQ.en`、`Troubleshooting.en`）；`cp docs/wiki/*.md wiki/` 会同时同步中英文页面。发布前请更新本目录源文件。

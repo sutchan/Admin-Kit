@@ -199,6 +199,6 @@ AdminKit\AJAX\Settings::sanitize_settings( $value ); // 委托 Helpers::getInsta
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
-| 1.2 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
+| 1.2 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档，不 bump 版本） |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | 统一 5 个 action、nonce 字段名/动作串、capability 与请求响应示例；修正 GD 行为、2FA meta、CSP/数据库边界与 CONTRIBUTING 路径 |
 | 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：AJAX 接口、错误码、全局函数、过滤器/选项与非 AJAX 登录参数；附 OpenAPI 3.1 契约 |

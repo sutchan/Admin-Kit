@@ -1,25 +1,25 @@
 # Changelog
 
 > 版本号唯一来源：仓库根 `VERSION`；插件头 `Version:` 与 `ADMIN_KIT_VERSION` 为派生声明。
-> 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/version-management.md`](docs/version-management.md)。纯文档变更不提升插件版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
+> 变更格式见 `.github/CONTRIBUTING.md` §5；版本更新与同步流程见 `.github/CONTRIBUTING.md` §9 与 [`docs/version-management.md`](docs/version-management.md)。纯文档不升版本，记录于 `[Unreleased]`。历史段落中的旧引用保留原貌。
 
 ## [Unreleased]
 
 ### 变更（Changed）
 
-- ci(quality): 新增源码行数门禁——`tools/quality/check-source-lines.php` 检查 `.php` / `.js` / `.mjs` / `.cjs` / `.ts` / `.tsx` / `.jsx` / `.css` / `.py` / `.go` / `.java` / `.dart` 非测试源码（排除 `tests/`、`vendor/`、`node_modules/`、`.tmp/` 与构建产物），超过 200 行时以 `::error::` 输出并返回非零；`.github/workflows/ci.yml` 新增阻塞 job `source-lines`；同步修正 `.github/CONTRIBUTING.md` §4.5 统计口径（与 `php tools/quality/check-source-lines.php` 同源）及 §7.1/§7.2 门禁清单。本地实测 175 个非测试源码 0 超限。
+- ci(quality): 新增源码行数门禁——`tools/quality/check-source-lines.php` 检查 `.php` / `.js` / `.mjs` / `.cjs` / `.ts` / `.tsx` / `.jsx` / `.css` / `.py` / `.go` / `.java` / `.dart` 非测试源码（排除 `tests/`、`vendor/`、`node_modules/`、`.tmp/` 与构建产物），超过 200 行时以 `::error::` 输出并返回非零；`.github/workflows/ci.yml` 新增阻塞 job `source-lines`；修正 `.github/CONTRIBUTING.md` §4.5 统计口径（与 `php tools/quality/check-source-lines.php` 同源）及 §7.1/§7.2 门禁清单。本地实测 175 个非测试源码 0 超限。
 
-- docs(wiki): 补齐 `docs/wiki/` 六页英文镜像（`README.en.md`、`Home.en.md`、`Installation.en.md`、`Configuration.en.md`、`FAQ.en.md`、`Troubleshooting.en.md`），与中文页逐节对应并在首页导航与发布说明中加入英文页链接；同步 `docs/wiki/README.md`、`docs/README.md` / `docs/README.en.md` 与 `docs/seo-geo.md` 的双语内容源口径（纯文档变更，不 bump 插件版本）。
+- docs(wiki): 补齐 `docs/wiki/` 六页英文镜像（`README.en.md`、`Home.en.md`、`Installation.en.md`、`Configuration.en.md`、`FAQ.en.md`、`Troubleshooting.en.md`），与中文页逐节对应并在首页导航与发布说明中加入英文页链接；同步 `docs/wiki/README.md`、`docs/README.md` / `docs/README.en.md` 与 `docs/seo-geo.md` 的双语内容源口径（纯文档，不 bump 版本）。
 
-- refactor(structure): 目录结构深度优化——① 设置页 2 个 JS 从 `includes/modules/admin/settings/assets/js/` 统一移至 `AdminKit/assets/js/`，同步 enqueue 路径；② 将 250 行的 `admin-kit-menu-manager-ui.js` 拆出 `admin-kit-menu-manager-dragdrop.js`（140 / 128 行，行为与公开 API 不变）；③ `tools/` 分设 `version/` 与 `seo/` 子目录，入口脚本改 kebab-case（Python 库遵循 PEP 8 保留 `repo_seo_lib.py`），同步 CI 与 20 个文件的 55 处路径引用；④ `docs/` 根下 12 份文档统一英文 kebab-case 命名、完成 8 对中英镜像配对，同步 226 处引用并修复 4 处历史提案死链（并以 `git mv` 修正 `seo-geo.md` / `state.md` 在 Git 索引中的大小写名称）；⑤ 将新增 dragdrop 入队后达 202 行的 `class-admin-kit-settings-enqueue-tasks.php` 按组合 trait 范式拆出 `class-admin-kit-settings-enqueue-menu-tasks.php`（140 / 105 行，入队顺序与依赖不变），恢复 0 个 >200 行非测试源码。验收：version-sync 3.3.2、PHP lint 200 文件、PHPCS 199/199、PHPUnit 192 tests / 1529 assertions、JS 语法、全仓链接与 `git diff --check` 全通过；纯结构/文档变更不 bump 插件版本。
+- refactor(structure): 目录结构深度优化——① 设置页 2 个 JS 从 `includes/modules/admin/settings/assets/js/` 统一移至 `AdminKit/assets/js/`，同步 enqueue 路径；② 将 250 行的 `admin-kit-menu-manager-ui.js` 拆出 `admin-kit-menu-manager-dragdrop.js`（140 / 128 行，行为与公开 API 不变）；③ `tools/` 分设 `version/` 与 `seo/` 子目录，入口脚本改 kebab-case（Python 库遵循 PEP 8 保留 `repo_seo_lib.py`），同步 CI 与 20 个文件的 55 处路径引用；④ `docs/` 根下 12 份文档统一英文 kebab-case 命名、完成 8 对中英镜像配对，同步 226 处引用并修复 4 处历史提案死链（并以 `git mv` 修正 `seo-geo.md` / `state.md` 在 Git 索引中的大小写名称）；⑤ 将新增 dragdrop 入队后达 202 行的 `class-admin-kit-settings-enqueue-tasks.php` 按组合 trait 范式拆出 `class-admin-kit-settings-enqueue-menu-tasks.php`（140 / 105 行，入队顺序与依赖不变），恢复 0 个 >200 行非测试源码。验收：version-sync 3.3.2、PHP lint 200 文件、PHPCS 199/199、PHPUnit 192 tests / 1529 assertions、JS 语法、全仓链接与 `git diff --check` 全通过；结构/文档变更不 bump 版本。
 
 - refactor(structure): 目录结构低风险规范对齐——将 208 行的 `class-admin-kit-cache-database-tasks.php` 按组合 trait 范式拆出 `class-admin-kit-cache-database-cleanup-tasks.php`（公开 API 不变，消除唯一超限 PHP 文件）；`.gitattributes` 为 `AdminKit/includes/modules/README.md` 与 `AdminKit/languages/README.md` 增加 `export-ignore`，避免随发布包分发；清理 `.tmp/` 历史临时产物（保留便携 PHP）与空 `dist/` 目录（纯结构/配置变更，不 bump 插件版本）。
 
-- docs: 校准 `docs/README.md` / `README.en.md` 中 `tasks.md` 的未完成任务数为 2 项；将 `docs/wiki/` 六份页面源文件从 2.0.0 基线更新至 3.3.2（中文显示名「管理工具箱」、设置入口、9 Tab / 48 字段与 3.3.2 包名）；清理 `.tmp/` 历史大体积临时运行时与压缩包（保留便携 PHP `.tmp/php/php.exe`）；登记 B-T015 参考截图须随录制刷新为 3.3.2 界面（纯文档变更，不 bump 插件版本）。
+- docs: 校准 `docs/README.md` / `README.en.md` 中 `tasks.md` 的未完成任务数为 2 项；将 `docs/wiki/` 六份页面源文件从 2.0.0 基线更新至 3.3.2（中文显示名「管理工具箱」、设置入口、9 Tab / 48 字段与 3.3.2 包名）；清理 `.tmp/` 历史大体积临时运行时与压缩包（保留便携 PHP `.tmp/php/php.exe`）；登记 B-T015 参考截图须随录制刷新为 3.3.2 界面（纯文档，不 bump 版本）。
 
-- chore: 全仓冗余清理，移除 166 个受跟踪文件——无引用资源 `assets/hero-banner.svg`、跨仓库旧作业记录 `wp-worklog/2026-12-09.md`、过时文档与已结项提案（`docs/changes/`、`docs/releases/`、`docs/project.md`、`docs/spec-config.yaml`、`docs/spec-changelog.md`、`docs/seo-after-20261207.json`）及只读历史归档（`archive/legacy-includes-1.9.12/`、`docs/archive/`）；同步修正文档索引与归档约定。插件运行时代码与 CI 门禁不受影响，按项目规则纯文档/冗余清理不提升插件版本。
+- chore: 全仓冗余清理，移除 166 个受跟踪文件——无引用资源 `assets/hero-banner.svg`、跨仓库旧作业记录 `wp-worklog/2026-12-09.md`、过时文档与已结项提案（`docs/changes/`、`docs/releases/`、`docs/project.md`、`docs/spec-config.yaml`、`docs/spec-changelog.md`、`docs/seo-after-20261207.json`）及只读历史归档（`archive/legacy-includes-1.9.12/`、`docs/archive/`）；修正文档索引与归档约定。插件运行时代码与 CI 门禁不受影响，按项目规则纯文档/冗余清理不升版本。
 
-- refactor(comments): 清理插件代码中 93 个 PHP 文件的机械模板注释——共删除 882 行（442 行无信息量的复述摘要，如「执行 XXX。」、`(delegated)`、泛化中英文摘要，以及 440 行随之产生的多余空行），精简 447 行 `@param ... 参数说明.` 占位描述，保留有实质解释的注释、docblock 结构与 `@param` / `@return` 标签；同步在 `AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 等规则确保无空 docblock。验收：version-sync 3.3.2、PHP lint、PHPCS 197/197、PHPUnit 192 tests / 1529 assertions 全通过；纯注释与门禁配置调整不提升插件版本。
+- refactor(comments): 清理插件代码中 93 个 PHP 文件的机械模板注释——共删除 882 行（442 行无信息量的复述摘要，如「执行 XXX。」、`(delegated)`、泛化中英文摘要，以及 440 行随之产生的多余空行），精简 447 行 `@param ... 参数说明.` 占位描述，保留有实质解释的注释、docblock 结构与 `@param` / `@return` 标签；同步在 `AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 等规则确保无空 docblock。验收：version-sync 3.3.2、PHP lint、PHPCS 197/197、PHPUnit 192 tests / 1529 assertions 全通过；注释与门禁调整不升版本。
 
 ## [3.3.2] - 2026-12-23
 
@@ -29,14 +29,14 @@
 
 ### 说明（Notes）
 
-- 3.3.1 官方终检通过（Plugin Check `No errors found`；官方 Readme Validator 0 error / 0 warning / 1 note，仅 Donate link，按 D-11 留空）；终检发现 `readme.txt` 变更记录滞后于 3.2.4 且中文入口未同步。按用户决策（D-15）升 patch 至 3.3.2，以绕过 `release.yml` 幂等闸门、产出含完整说明的新 Release 包，不改写已发布的 `v3.3.1`。
+- 3.3.1 终检通过（Plugin Check `No errors found`；Readme Validator 0 error / 0 warning / 1 note，仅 Donate link，按 D-11 留空）；终检发现 `readme.txt` 变更记录滞后于 3.2.4 且中文入口未同步。按用户决策（D-15）升 patch 至 3.3.2，以绕过 `release.yml` 幂等闸门、产出含完整说明的新 Release 包，不改写已发布的 `v3.3.1`。
 
 ## [3.3.1] - 2026-12-22
 
 ### 变更（Changed）
 
 - i18n(zh_CN): 将应用中文显示名由「Admin Kit」改为「管理工具箱」（`zh_CN.po` 中 `msgid "Admin Kit"` 译文及重编译 MO）；复合词条、英文品牌 `Admin Kit`、插件头 `Plugin Name: Admin Kit` 与 slug `admin-kit` 保持不变。
-- docs: 18 份中文文档的应用称呼统一为「管理工具箱」，保留英文品牌、英文界面、历史更名记录与技术标识，同步修正 README 目录锚点。
+- docs: 18 份中文文档的应用称呼统一为「管理工具箱」，保留英文品牌、英文界面、历史更名记录与技术标识，修正 README 目录锚点。
 
 ### 说明（Notes）
 
@@ -159,13 +159,13 @@
 ### 验证（Verification）
 
 - test(admin-ui): 真机 WordPress 7.2 + SQLite 实测：设置页 **9 个 tabpanel / 48 字段**、`ui` 分组 15 个设置键；角色作用域 `editor` 对管理员不生效、对 editor 生效；后台页脚/标题/屏幕选项/固定链接过滤与登录 CSS 入队通过；`feed_links` / `feed_links_extra` / `wlwmanifest_link` / `rsd_link` 在 `wp_head` 前后确认移除；设置校验拒绝 `javascript:` CSS URL 并清洗 footer HTML。
-- test: 干净发布包 Plugin Check **0 error / 0 warning**；PHPUnit **166 tests / 844 assertions**、PHPCS **179 文件 0 error / 0 warning**、版本一致性通过；远端 CI [49124032622](https://github.com/sutchan/Admin-Kit/actions/runs/49124032622) **11/11 job 全绿**，含 PHP 7.4–8.3 单测、PHPCS、Plugin Check、版本一致性与覆盖率 ≥70% 门禁。
+- test: 干净发布包 Plugin Check **0 error / 0 warning**；PHPUnit **166 tests / 844 assertions**、PHPCS **179 文件 0 error / 0 warning**、版本一致；远端 CI [49124032622](https://github.com/sutchan/Admin-Kit/actions/runs/49124032622) **11/11 job 全绿**，含 PHP 7.4–8.3 单测、PHPCS、Plugin Check、版本一致性与覆盖率 ≥70% 门禁。
 
 ### 文档与元数据（Docs & Metadata）
 
-- docs(wporg): 按用户确认将 `readme.txt` 的 `Contributors` 由 `sutchan` 改为 `xepin`（WordPress.org 显示名 **Sut**）；`https://profiles.wordpress.org/xepin/` 实测 200，官方 Readme Validator 复跑账号 warning 清零。同步 `docs/tasks.md` 与 `docs/插件提交规范.md`，解除 WPORG-001 账号阻塞；纯元数据变更不提升插件版本。
-- docs(wporg): 补齐 WordPress.org 目录截图 `.wordpress-org/screenshot-1.png`（安全设置）与 `screenshot-2.png`（菜单管理）——从 3.1.1 真实后台设置页截取并裁剪掉侧边栏与测试环境信息；`readme.txt` 增补 `== Screenshots ==` 段。官方 Readme Validator 复跑 **0 error / 0 warning / 1 note**（仅 donate link，可选），原「No Screenshots」note 已消除；`docs/插件提交规范.md` §3/§6.1/版本表同步。纯文档与素材变更不提升插件版本。
-- docs(tasks): 校准 WPORG-001 口径——banner/icon/screenshot 素材与账号均齐备、Validator 0 error / 0 warning，剩余仅首次提交与官方审核；更新任务表状态为「素材齐备，待提交审核」及概览/优先级/归档说明，纯文档变更不提升插件版本。
+- docs(wporg): 按用户确认将 `readme.txt` 的 `Contributors` 由 `sutchan` 改为 `xepin`（WordPress.org 显示名 **Sut**）；`https://profiles.wordpress.org/xepin/` 实测 200，Readme Validator 复跑账号 warning 清零。同步 `docs/tasks.md` 与 `docs/插件提交规范.md`，解除 WPORG-001 账号阻塞；纯元数据变更不提升插件版本。
+- docs(wporg): 补齐 WordPress.org 目录截图 `.wordpress-org/screenshot-1.png`（安全设置）与 `screenshot-2.png`（菜单管理）——从 3.1.1 真实后台设置页截取并裁剪掉侧边栏与测试环境信息；`readme.txt` 增补 `== Screenshots ==` 段。Readme Validator 复跑 **0 error / 0 warning / 1 note**（仅 donate link，可选），原「No Screenshots」note 已消除；`docs/插件提交规范.md` §3/§6.1/版本表同步。纯文档与素材变更不提升插件版本。
+- docs(tasks): 校准 WPORG-001 口径——banner/icon/screenshot 素材与账号均齐备、Validator 0 error / 0 warning，剩余仅首次提交与官方审核；更新任务表状态为「素材齐备，待提交审核」及概览/优先级/归档说明，纯文档不升版本。
 
 ## [3.1.1] - 2026-12-13
 
@@ -185,7 +185,7 @@
 
 ### 验证（Verification）
 
-- test: PHPUnit **130 tests / 496 assertions** 全绿；PHPCS **164 文件 0 error / 0 warning**；PHP lint **165 文件 0 失败**；覆盖率 **32.55%**（1348/4141，非阻断）；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真实 WordPress 7.1.5 设置页与 2FA 冒烟通过；版本一致性通过。
+- test: PHPUnit **130 tests / 496 assertions** 全绿；PHPCS **164 文件 0 error / 0 warning**；PHP lint **165 文件 0 失败**；覆盖率 **32.55%**（1348/4141，非阻断）；干净发布包 **134 文件**、Plugin Check **0 error / 0 warning**；真实 WordPress 7.1.5 设置页与 2FA 冒烟通过；版本一致。
 
 ## [3.1.0] - 2026-12-12
 
@@ -201,7 +201,7 @@
 
 ### 验证（Verification）
 
-- test: PHPUnit **127 tests / 486 assertions** 全绿；PHPCS **160 文件 0 error / 0 warning**；PHP lint **161 文件 0 失败**；版本一致性通过；语言包 POT/PO/MO **221 条**一致且 100% 已翻译；真实 WordPress 7.1.5 冒烟与 2FA 恢复码链路通过。
+- test: PHPUnit **127 tests / 486 assertions** 全绿；PHPCS **160 文件 0 error / 0 warning**；PHP lint **161 文件 0 失败**；版本一致；语言包 POT/PO/MO **221 条**一致且 100% 已翻译；真实 WordPress 7.1.5 冒烟与 2FA 恢复码链路通过。
 
 ## [3.0.1] - 2026-12-12
 
@@ -252,7 +252,7 @@
 
 - test(migration): `LegacyMigrationTest` 覆盖 2.x 与 1.x 两条迁移路径及「新键已存在时删除旧键」场景
 - test(split): 拆分超 200 行源文件——`class-admin-kit-login-attempts.php`（209 → 166 行）+ 新增 `class-admin-kit-login-attempts-isolation-tasks.php`（71 行）；`class-admin-kit-settings-field-definitions.php`（201 → 84 行）+ 新增 `class-admin-kit-settings-field-definitions-fields-tasks.php`（145 行）；公开 API 与字段声明保持不变
-- 验证：PHPUnit **116 tests / 451 assertions** 全绿；PHPCS **154 文件 0 error**（14 warning 为既有基线项）；PHP lint **155 文件 0 失败**；JS 语法 **6 文件 0 失败**；`php tools/version-sync.php` 通过（160 文件同步至 3.0.0）；语言包 POT / PO / MO 三方 **213 条**一致、100% 已翻译、0 obsolete
+- 验证：PHPUnit **116 tests / 451 assertions** 全绿；PHPCS **154 文件 0 error**（14 warning 为既有基线项）；PHP lint **155 文件 0 失败**；JS 语法 **6 文件 0 失败**；`php tools/version-sync.php` 通过（160 文件同步 3.0.0）；语言包 POT / PO / MO 三方 **213 条**一致、100% 已翻译、0 obsolete
 - 验证：真实 WordPress 7.1.5 / 7.2 + SQLite 复验通过——插件目录 slug `admin-kit`、显示名 `Admin Kit`、文本域 `admin-kit`、版本 3.0.0；设置页 `options-general.php?page=admin-kit` 返回 HTTP 200、`<h1>Admin Kit</h1>`、8 个 Tab、33 个字段、`id="admin-kit-settings-form"`、页面内旧标识符 0 次；AJAX `admin_kit_dashboard_stats` 返回 `success:true`，旧 action `wpak_dashboard_stats` 返回 400（无处理器）；设置保存落库 `admin_kit_settings` 正确回读；注入 `wpak_settings` / `wpak_two_factor_secret` 后执行迁移，旧键无残留、2FA meta 迁至 `admin_kit_two_factor_secret`、迁移标记 `3.0.0`、迁移后设置页与 AJAX 仍正常
 
 ## [Unreleased]
@@ -266,21 +266,21 @@
 ### 文档（Docs）
 
 - i18n(zh_CN): 应用中文名由「Admin Kit」改为「管理工具箱」——`zh_CN.po` 中 `msgid "Admin Kit"` 的译文改为「管理工具箱」并重编译 MO；按用户选择的「仅改主名称」口径，复合词条（`Admin Kit 仪表盘/设置/健康检查` 等）保持原样，英文语言包与英文插件名 `Plugin Name: Admin Kit` / slug `admin-kit` 不动。
-- docs(rename): 中文文档应用称呼统一为「管理工具箱」，覆盖 README、AGENTS、PROMPT、DEVELOPMENT 与 14 份中文文档（标题、正文称呼、设置入口、中文显示名）；保留英文品牌、英文界面 `Settings > Admin Kit`、历史更名记录、URL/slug `admin-kit`、代码标识符与测试用例 ID；同步修正 README 目录锚点。纯文档与文案变更，不提升插件版本。
-- docs(state): 校准 3.3.0 进度口径——3.3.0（HEAD `d65961f`）已推送 `origin/main`、CI run `51063666717` 进行中，最新发布版本为 3.2.5；登记浏览器 CDP 对 6 类破坏性操作（菜单重置/隐藏全部/自定义菜单项删除/工具栏节点删除/2FA 重置/导入覆盖）取消与确认分支的实测结论；修正实测数字（PHPCS 197、PHP lint 201、语言包 319）；WPORG-001 提交目标由 3.2.4 改为 3.3.0 并登记 D-12；同步更新 `docs/tasks.md` 与 `PROMPT.md`；纯文档变更不提升插件版本
-- docs(verify): 登记 2026-12-18 WordPress 官方工具复核实证——WP-CLI `plugin check` **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（设置、字段钳制、能力开关、AJAX 钩子、UI 清洗、菜单、2FA、诊断、仪表盘、安全过滤），同步更新 `docs/tasks.md` WPORG-001/D-06 与 `docs/STATE.md`；纯文档变更不提升插件版本
-- docs(prompt): 新增根目录 `PROMPT.md` 项目接力执行指令（适配 Admin Kit 的任务清单、决策选项、版本纪律、临时文件规范与本机验收命令），并在 `docs/README.md` 文档索引登记；纯文档变更不提升插件版本
-- docs(state): 新增 `docs/STATE.md` 项目进度快照（已完成事项、进行中事项、下一步计划、已知坑与注意事项），并在 `docs/README.md` 文档索引登记；纯文档变更不提升插件版本
-- docs(tasks): 2026-12-18 审查后修正口径漂移——`docs/tasks.md` 概览版本 `3.2.0` → `3.2.1`、刷新 3.2.1 基线与 CI/Release 状态、覆盖率统一为 **71.80%**（3583/4990，3.2.0 基线，移除旧值 73.03%）、修复 AUI-011/AUI-012 表格断行；登记决策 D-04（三项阻塞维持并限期补资源）与 D-06（WPORG-001 立即提交）、D-07（本修正）；纯文档变更不提升插件版本
-- docs(readme): 校正 `README.md` / `README.en.md` 的事实错误——「常规」页签字段数 1 → 2（总数仍 33）、字段前缀统一时间 2.0.0 → 3.0.0、2.0.0 改名对象更正为 Admin Kit Chan（`admin-kit-chan`）、项目速览插件名去重、AI 摘要的破坏性版本指向 3.0.0；新增「默认开启 / 默认关闭」事实行、「不做什么」边界、1.x / 2.x / 3.x 前缀迁移表、从 1.x 直接升级、升级后设置保留说明与直接入口 URL；同步 `llms.txt` 默认状态与入口文案、`docs/SEO-GEO.md` 复核记录与版本表；`AdminKit/readme.txt` 的「opt-in toggles」改为「individual toggles」并提示先复核默认值。纯文档变更不提升插件版本
+- docs(rename): 中文文档应用称呼统一为「管理工具箱」，覆盖 README、AGENTS、PROMPT、DEVELOPMENT 与 14 份中文文档（标题、正文称呼、设置入口、中文显示名）；保留英文品牌、英文界面 `Settings > Admin Kit`、历史更名记录、URL/slug `admin-kit`、代码标识符与测试用例 ID；修正 README 目录锚点。纯文档与文案变更，不提升插件版本。
+- docs(state): 校准 3.3.0 进度口径——3.3.0（HEAD `d65961f`）已推送 `origin/main`、CI `51063666717` 进行中，最新发布版本为 3.2.5；登记浏览器 CDP 对 6 类破坏性操作（菜单重置/隐藏全部/自定义菜单项删除/工具栏节点删除/2FA 重置/导入覆盖）取消与确认分支的实测结论；修正实测数字（PHPCS 197、PHP lint 201、语言包 319）；WPORG-001 提交目标由 3.2.4 改为 3.3.0 并登记 D-12；更新 `docs/tasks.md` 与 `PROMPT.md`；纯文档不升版本
+- docs(verify): 登记 2026-12-18 WordPress 官方工具复核实证——WP-CLI `plugin check` **0 error / 0 warning**，WP-CLI + SQLite 运行时功能探针 **15/15 通过**（设置、字段钳制、能力开关、AJAX 钩子、UI 清洗、菜单、2FA、诊断、仪表盘、安全过滤），更新 `docs/tasks.md` WPORG-001/D-06 与 `docs/STATE.md`；纯文档不升版本
+- docs(prompt): 新增根目录 `PROMPT.md` 项目接力执行指令（适配 Admin Kit 的任务清单、决策选项、版本纪律、临时文件规范与本机验收命令），并在 `docs/README.md` 文档索引登记；纯文档不升版本
+- docs(state): 新增 `docs/STATE.md` 项目进度快照（已完成事项、进行中事项、下一步计划、已知坑与注意事项），并在 `docs/README.md` 文档索引登记；纯文档不升版本
+- docs(tasks): 2026-12-18 审查后修正口径漂移——`docs/tasks.md` 概览版本 `3.2.0` → `3.2.1`、刷新 3.2.1 基线与 CI/Release 状态、覆盖率统一为 **71.80%**（3583/4990，3.2.0 基线，移除旧值 73.03%）、修复 AUI-011/AUI-012 表格断行；登记决策 D-04（三项阻塞维持并限期补资源）与 D-06（WPORG-001 立即提交）、D-07（本修正）；纯文档不升版本
+- docs(readme): 校正 `README.md` / `README.en.md` 的事实错误——「常规」页签字段数 1 → 2（总数仍 33）、字段前缀统一时间 2.0.0 → 3.0.0、2.0.0 改名对象更正为 Admin Kit Chan（`admin-kit-chan`）、项目速览插件名去重、AI 摘要的破坏性版本指向 3.0.0；新增「默认开启 / 默认关闭」事实行、「不做什么」边界、1.x / 2.x / 3.x 前缀迁移表、从 1.x 直接升级、升级后设置保留说明与直接入口 URL；同步 `llms.txt` 默认状态与入口文案、`docs/SEO-GEO.md` 复核记录与版本表；`AdminKit/readme.txt` 的「opt-in toggles」改为「individual toggles」并提示先复核默认值。纯文档不升版本
 
-- docs(wporg): 用户提供 WordPress.org 账号 `https://profiles.wordpress.org/xepin/`，实测 `profiles.wordpress.org/xepin` 与 `wordpress.org/support/users/xepin` 均返回 200；`readme.txt` 的 `Contributors` 由 `sutchan`（404）改为 `xepin`，解除 WPORG-001 的账号阻塞；官方 Readme Validator 复跑 **0 error / 0 warning / 2 notes**（账号 warning 清零）；`插件提交规范.md` §3/§6/§6.1/版本表与 `docs/tasks.md` WPORG-001 同步更新。账号变更不影响版本号
-- docs(wporg): 按官方 Readme Validator 复核并修正 `readme.txt`——删除未提供界面的「用户角色管理」表述（改为按角色限制后台页面与特权能力）、拆分性能与安全描述、安装步骤改为实际入口 `Settings > Clean Admin`；补记实测结论（0 error / 1 warning：`Contributors: tanox` 无账号 / 2 notes：无截图与捐赠链接），干净包 Plugin Check 复跑 0 ERROR / 0 WARNING；纯文档变更不提升插件版本
-- docs(readme): 重构 `README.md` / `README.en.md` 为「问题 → 能力 → 验证」结构——新增「为什么选择」对照表、8 页签字段数速览、升级与迁移说明、可复制的本地校验命令，并把末尾 AI 摘要改为结构化事实块；修正登录能力入口（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），徽章补 WordPress 5.0–7.2 与 Stars；同步 `llms.txt` 的设置页签与 2.0.0 迁移事实、`docs/SEO-GEO.md` 的 README 章节清单与准确性说明；纯文档变更不提升插件版本
-- docs(tasks): 按状态字段复核任务清单——已完成 0 项、迁移 0 项；6 项未完成任务逐项重评并标注 2026-12-10 13:31 +0800 时间戳，覆盖率缺口实测 1623 statements；归档文档同步登记本次复核，纯文档变更不提升插件版本
-- docs(tasks): 将主清单「五、进度更新日志」37 条完整迁入 `docs/tasks-done.md §二十`，主清单不再保留历史进度日志；同步修正「第五节」交叉引用，纯文档变更不提升插件版本
-- docs: 同步 2.0.0 最新验证事实至 `docs/tasks.md`——本机 WordPress 7.1.5 / 7.2 + SQLite 运行时，WP 7.2 上完成安装、启用、设置读取与设置页渲染冒烟，Plugin Check 干净包 0 ERROR / 0 WARNING（125 文件 / 884 KB，WP 7.1.5 + Plugin Check 2.2.0）；`docs/SEO-GEO.md` 首部更新日期同步至 2026-12-11；纯文档变更不提升插件版本
-- docs: 统一 `AGENTS.md`、`docs/README.md` / `README.en.md`、`docs/project.md`、`docs/项目概述.md` / `overview.en.md` 的任务归档口径——`tasks-done.md` 同时收录已完成任务与历史进度日志，`tasks.md` 只保留未完成项；同步中英文文档版本控制表，纯文档变更不提升插件版本
+- docs(wporg): 用户提供 WordPress.org 账号 `https://profiles.wordpress.org/xepin/`，实测 `profiles.wordpress.org/xepin` 与 `wordpress.org/support/users/xepin` 均返回 200；`readme.txt` 的 `Contributors` 由 `sutchan`（404）改为 `xepin`，解除 WPORG-001 的账号阻塞；Readme Validator 复跑 **0 error / 0 warning / 2 notes**（账号 warning 清零）；`插件提交规范.md` §3/§6/§6.1/版本表与 `docs/tasks.md` WPORG-001 更新。账号变更不影响版本号
+- docs(wporg): 按Readme Validator 复核并修正 `readme.txt`——删除未提供界面的「用户角色管理」表述（改为按角色限制后台页面与特权能力）、拆分性能与安全描述、安装步骤改为实际入口 `Settings > Clean Admin`；补记实测结论（0 error / 1 warning：`Contributors: tanox` 无账号 / 2 notes：无截图与捐赠链接），干净包 Plugin Check 复跑 0 ERROR / 0 WARNING；纯文档不升版本
+- docs(readme): 重构 `README.md` / `README.en.md` 为「问题 → 能力 → 验证」结构——新增「为什么选择」对照表、8 页签字段数速览、升级与迁移说明、可复制的本地校验命令，并把末尾 AI 摘要改为结构化事实块；修正登录能力入口（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），徽章补 WordPress 5.0–7.2 与 Stars；同步 `llms.txt` 的设置页签与 2.0.0 迁移事实、`docs/SEO-GEO.md` 的 README 章节清单与准确性说明；纯文档不升版本
+- docs(tasks): 按状态字段复核任务清单——已完成 0 项、迁移 0 项；6 项未完成任务逐项重评并标注 2026-12-10 13:31 +0800 时间戳，覆盖率缺口实测 1623 statements；归档文档同步登记本次复核，纯文档不升版本
+- docs(tasks): 将主清单「五、进度更新日志」37 条完整迁入 `docs/tasks-done.md §二十`，主清单不再保留历史进度日志；修正「第五节」交叉引用，纯文档不升版本
+- docs: 同步 2.0.0 最新验证事实至 `docs/tasks.md`——本机 WordPress 7.1.5 / 7.2 + SQLite 运行时，WP 7.2 上完成安装、启用、设置读取与设置页渲染冒烟，Plugin Check 干净包 0 ERROR / 0 WARNING（125 文件 / 884 KB，WP 7.1.5 + Plugin Check 2.2.0）；`docs/SEO-GEO.md` 首部更新日期同步 2026-12-11；纯文档不升版本
+- docs: 统一 `AGENTS.md`、`docs/README.md` / `README.en.md`、`docs/project.md`、`docs/项目概述.md` / `overview.en.md` 的任务归档口径——`tasks-done.md` 同时收录已完成任务与历史进度日志，`tasks.md` 只保留未完成项；同步中英文文档版本控制表，纯文档不升版本
 
 ## [2.0.1] - 2026-12-11
 
@@ -316,12 +316,12 @@
 - docs: 修正文档索引与任务清单中的旧版本、旧任务数与覆盖率口径；合并重复的 `1.11.1` 变更段落
 - docs: 全量核对现行文档（91 份），把适用基线统一到 1.11.2，修正旧门禁数字（108/431、147/0、151/0、29.53%）、八 Tab / 7 section 口径、OpenAPI 版本、SEO/Wiki 与社区模板版本；历史归档与版本控制表旧行保留
 - docs: 修正 `docs/project.md` 的现行事实——品牌与入口改为 Admin Kit Chan / `admin-kit-chan.php`、覆盖率基线改为 2.0.0 实测 29.78%（1201/4033）、目录树标注当前版本；把「清理 / 资源管理 / 重置」模块改写为实际能力并显式标注未实现的数据库、媒体、评论、cron、短代码清理与 CSS/JS 合并；`docs/installation-guide.en.md` 的 six tabs 改为 eight tabs，`docs/README.md` 与 `docs/README.en.md` 补登 `video-tutorial.md`，`developer-guide` 规范移除已删除的 `prototype/` 引用
-- docs: 按本机实跑复核 2.0.0 门禁口径并统一全站表述——PHPUnit 109/435、PHPCS 151 文件 0 违规、PHP lint 155 文件 0 失败、JS 6 文件 0 失败、覆盖率 29.78%（1201/4033）；同步 `README`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md` 与 `docs/*`；2.0.0 引入的 `includes/wpak-migration.php` 与 `tests/LegacyMigrationTest.php` 已按 REFACTOR-001 拆分归档（新增 `includes/wpak-migration-data.php`、`tests/legacy-migration-fake-wpdb.php`），`>200` 行源文件回到 0，未完成项维持 6 项
+- docs: 按本机实跑复核 2.0.0 门禁口径并统一全站表述——PHPUnit 109/435、PHPCS 151 文件 0 违规、PHP lint 155 文件 0 失败、JS 6 文件 0 失败、覆盖率 29.78%（1201/4033）；同步 `README`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md` 与 `docs/*`；2.0.0 引入的 `includes/wpak-migration.php` 与 `tests/LegacyMigrationTest.php` 已按 REFACTOR-001 拆分归档（新增 `includes/wpak-migration-data.php`、`tests/legacy-migration-fake-wpdb.php`），`>200` 行源文件回到 0，未完成项 6 项
 - docs: 复核门禁口径的扫描范围——PHPCS 实测扫描 **151 文件**（`includes` 115 + `tests` 34 + 引导主文件与 `uninstall.php` 2，排除 `vendor/`），据此把全站「PHPCS 152 文件」更正为 151；PHP lint 的 155 文件口径（`AdminKitChan/` + `tools/`，排除 `vendor/`）不变；同时修正 `docs/overview-modules.en.md` 仍称 `VERSION` 为 1.11.2、`.github/CONTRIBUTING.md` §4.5「1.11.2 治理基线」两处过期表述
 
 ### 变更（Changed）
 
-- chore(repo): 仓库内插件目录 `wpcleanadmin/` 重命名为 `AdminKitChan/`；`.github/workflows/*` 的归档与工作目录、`.github/dependabot.yml`、`.gitattributes` 的 `export-ignore`、`tools/version-sync-declarations.php` 及现行文档中的路径同步更新。发布包内目录仍重命名为 `admin-kit-chan`，WordPress 安装目录、slug 与文本域不受影响；`archive/`、`docs/archive/`、`CHANGELOG` 历史段与 `wp-worklog/` 保留原貌
+- chore(repo): 仓库内插件目录 `wpcleanadmin/` 重命名为 `AdminKitChan/`；`.github/workflows/*` 的归档与工作目录、`.github/dependabot.yml`、`.gitattributes` 的 `export-ignore`、`tools/version-sync-declarations.php` 及现行文档中的路径更新。发布包内目录仍重命名为 `admin-kit-chan`，WordPress 安装目录、slug 与文本域不受影响；`archive/`、`docs/archive/`、`CHANGELOG` 历史段与 `wp-worklog/` 保留原貌
 - chore(repo): GitHub 仓库由 `sutchan/WP-Clean-Admin` 改名为 `sutchan/Admin-Kit-Chan`；About 描述前置品牌名，Homepage 由已失效域名 `wpca.appti.cn`（DNS 无解析）改为仓库 README 锚点，Topics 增补 `admin-kit-chan`（受 20 个上限移除 `gpl-2`）；旧地址由 GitHub 301 重定向，仓库可见性与发布流程不变
 - chore(links): 插件头 `Plugin URI`、`readme.txt`、语言包 `Report-Msgid-Bugs-To`（并重编译 MO）、README 徽章、`CITATION.cff`、`llms.txt`、`index.html`、`AGENTS.md`、`docs/wiki/*`、`docs/specs/*`、`.github/*` 与 `tools/repo_seo_*.py` 的默认仓库名同步为新地址；`CHANGELOG.md` 历史段、`docs/archive/`、`docs/releases/` 保留原貌
 - chore(readme): `Tested up to` 由 `7.1` 升至 `7.2`，依据 WP 7.2 上的安装、启用、设置读取与设置页渲染冒烟
@@ -347,7 +347,7 @@
 
 ### 验证（Verification）
 
-- PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**、JS 语法 **7 文件 0 失败**、版本一致性通过
+- PHPUnit **108 tests / 431 assertions**、PHPCS **147 文件 0 违规**、PHP lint **151 文件 0 失败**、JS 语法 **7 文件 0 失败**、版本一致
 - 真实 WordPress 7.1.5 + SQLite 冒烟：插件名 `Admin Kit Chan` / 版本 `1.11.2` / 文本域 `admin-kit-chan`，设置页 URL 为 `...?page=admin-kit-chan&tab=diagnostics`
 - Plugin Check 2.2.0 干净包实测 **0 error / 0 warning**
 
@@ -388,8 +388,8 @@
 ### 文档（Docs）
 
 - docs(root): 同步根文档与 1.10.7 代码事实：统一中文显示名「后台优化」、设置六 Tab / 32 字段、5 个 AJAX action、六项诊断规则、CSP / GD / 2FA / 登录隔离与数据库只读边界；中英文 README 与项目介绍页保持一致。
-- docs(governance): 全部开发规范引用改为 `.github/CONTRIBUTING.md`，版本同步声明校验路径同步修正；根 `CONTRIBUTING.md` 不恢复。
-- docs(changelog): 将误置于 1.10.7 的历史条目按事实回归 1.10.2 / 1.10.3 / 1.10.6 段落；纯文档变更不提升插件版本。
+- docs(governance): 全部开发规范引用改为 `.github/CONTRIBUTING.md`，版本同步声明校验路径修正；根 `CONTRIBUTING.md` 不恢复。
+- docs(changelog): 将误置于 1.10.7 的历史条目按事实回归 1.10.2 / 1.10.3 / 1.10.6 段落；纯文档不升版本。
 - docs(specs): 全部功能规范统一历史/设计层状态头与 1.10.7 适用基线，补充现行实现边界；修正文档索引中的 specs 基线标注与测试计划权限键 `permissions.restrict_features`。
 - docs(tasks): 任务清单按状态字段复核——VERIFY-009（登录锁定计时窗口、窗口到期恢复、资料页 2FA 启用/停用）与 VERIFY-010（八 Tab / 7 section / 32 字段逐项保存回显、1440px / 390px 视口、语义 ID）完成并归档至 `docs/tasks-done.md §十七`；VERIFY-005 由 P0 降为 P1（仅余覆盖率），剩余 6 项（P0×0 / P1×3 / P2×3）；覆盖率刷新为 **29.53%（1166/3949 statements）**，仍低于 70% 阈值
 - docs(submission): 新增 [`docs/插件提交规范.md`](docs/插件提交规范.md)——提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、WordPress.org 命名政策、Plugin Check 2.2.0 基线（修复前 318 条 / P1+P2 清偿后 126 条）与处置分级；`docs/README.md` §1.2/§5/§8 登记，`.github/CONTRIBUTING.md` §9.4 增加指向。
@@ -451,7 +451,7 @@
 - docs(api): 中英文 API 文档与 `docs/openapi.yaml` 的已注册 AJAX 接口由 4 个更正为 5 个（补 `wpca_dashboard_stats`），并补充该接口的请求 / 响应契约
 - docs(permissions): 中英文模块说明补录 `permissions.restrict_features` 设置键
 - docs(tasks): 清理任务清单当前状态，同步 `[Unreleased]` 验证口径并修正 P1 优先级表遗漏 `WPORG-001`；历史进度日志保持不变
-- docs(repo): 将原 `openspec/` 完全并入 `docs/`（`specs/`、`changes/`、`archive/`、`project.md`、`spec-config.yaml`、`spec-changelog.md`），删除独立目录并废止 OPENSPEC 标记；同步修正全仓路径引用与文档索引
+- docs(repo): 将原 `openspec/` 完全并入 `docs/`（`specs/`、`changes/`、`archive/`、`project.md`、`spec-config.yaml`、`spec-changelog.md`），删除独立目录并废止 OPENSPEC 标记；修正全仓路径引用与文档索引
 - docs(community): `docs/README.md` / `docs/README.en.md` 的 `.github/` 目录说明与 `CONTRIBUTING.md` §2 目录树同步补充 `CODEOWNERS`、`dependabot.yml`、`copilot-instructions.md`；`.github/CONTRIBUTING.md` 补 GitHub 自动化配置条目
 
 ### 验证（Verification）
@@ -568,7 +568,7 @@
 - docs(intro): 新增仓库根 `index.html` 项目介绍页与 `assets/intro-*.css` 响应式样式，集中呈现项目定位、功能边界、实现路径、界面预览占位、快速上手与贡献入口；功能描述以当前 README 为准。
 - docs(banner): 中英文 README 横幅改用 `assets/readme-banner.svg`，以浅色留白、细线卡片与薄荷绿点缀替换暗色复杂插画，风格更极简清新。
 - docs(repo): 项目仓库地址统一更新为 `https://github.com/sutchan/WP-Clean-Admin`，覆盖中英文 README、项目介绍页、文档、OpenSpec、插件元数据、语言包与 SEO 检查配置；本地 `origin` 同步指向新地址。作者署名、归档层与历史变更记录保持不变。
-- docs(tasks): 按状态字段复核任务清单，已完成 0 项、迁移 0 项；依据当前 HEAD CI 重评 11 项状态并同步 `tasks-done.md` 归档说明，纯文档变更不提升插件版本。
+- docs(tasks): 按状态字段复核任务清单，已完成 0 项、迁移 0 项；依据当前 HEAD CI 重评 11 项状态并同步 `tasks-done.md` 归档说明，纯文档不升版本。
 
 ### 变更（Changed）
 
@@ -677,7 +677,7 @@
 
 ## [1.9.19] - 2026-12-02
 
-> 第二轮全量审查批次：代码/安全/性能修复 + 原型对齐 + 文件拆分 + 版本 bump。`@version` 全仓同步至 1.9.19。
+> 第二轮全量审查批次：代码/安全/性能修复 + 原型对齐 + 文件拆分 + 版本 bump。`@version` 全仓同步 1.9.19。
 
 ### 新增（Added）
 
@@ -733,7 +733,7 @@
 
 #### 文档同步与缺口登记
 
-- docs: 设置页与登录防护口径同步至 6 份中英文文档（`user-guide` / `FAQ与故障排除` / `功能模块说明` / `安装部署指南` 及 3 份英文镜像）：Tab 数量由“五”更正为四（无 Diagnostics 面板）、后台访问限制键更正为 `permissions.restrict_admin_access`、验证码/尝试限制/2FA 明确为默认关闭且由设置开关控制、2FA 改为资料页录入验证码后启用；`video-tutorial.md` 脚本与版本控制表同步更新
+- docs: 设置页与登录防护口径同步 6 份中英文文档（`user-guide` / `FAQ与故障排除` / `功能模块说明` / `安装部署指南` 及 3 份英文镜像）：Tab 数量由“五”更正为四（无 Diagnostics 面板）、后台访问限制键更正为 `permissions.restrict_admin_access`、验证码/尝试限制/2FA 明确为默认关闭且由设置开关控制、2FA 改为资料页录入验证码后启用；`video-tutorial.md` 脚本与版本控制表更新
 - found: `diagnostics.*` 四个键（`enable_diagnostics` / `auto_run_diagnostics` / `show_warnings` / `severity_filter`）只写在激活默认值中，无任何读取方与面板，属死配置；已登记 `docs/tasks.md` **TASK-FEAT-006**（落地诊断面板或移除该分组）
 
 #### 验证状态（本机实跑，2026-12-01）
@@ -905,8 +905,8 @@
 - fix(security): 模块化 `Menu_Customizer::ajax_save_settings` 保存前递归消毒，修复管理栏节点 title 存储型 XSS
 - fix(perf): 缓存清理对旧格式（PHP 序列化）文件显式删除，避免无效文件堆积
 - refactor: 拆分超 200 行源文件——`Error_Handler` 抽离 `ErrorHandlerHandlersTasks`/`ErrorHandlerLoggingTasks` 两个 trait；`Reset` 抽离 `ResetOperationsTasks` trait，公开 API 保持不变
-- chore: 修正插件头 `Version: 1.9.0` 与常量 `WPCA_VERSION` 不一致（统一为 1.9.2）；本次改动文件头注释版本号同步至 1.9.2
-- docs: 原型页脚与 README 版本标注同步至 1.9.2
+- chore: 修正插件头 `Version: 1.9.0` 与常量 `WPCA_VERSION` 不一致（统一为 1.9.2）；本次改动文件头注释版本号同步 1.9.2
+- docs: 原型页脚与 README 版本标注同步 1.9.2
 
 ## [1.9.1] - 2026-10-09
 
@@ -920,7 +920,7 @@
 - fix(arch): Module_Loader::safe_init 异常捕获从 \Exception 改为 \Throwable，覆盖 PHP 7+ Error
 - refactor: 移除 6 个模块文件中的全局 function_exists 空桩函数（死代码，ABSPATH 已定义时 WP 函数必然存在）
 - refactor: 4 个文件（settings-fields/settings-scripts/dashboard/settings）的 require_once 移到 ABSPATH 守卫之后
-- chore: 85 个 PHP 文件头部版本号同步至 1.9.0
+- chore: 85 个 PHP 文件头部版本号同步 1.9.0
 - style: 原型 tab button 添加语义化 id（wpca-tab-btn-*），方便调试定位
 
 ## [1.9.0] - 2026-09-13
@@ -951,7 +951,7 @@
 
 - refactor: 拆分 Database 核心类为 4 个职责 trait
 - 主类 420→66 行，抽离 info/backup/restore/backup-list 职责
-- 备注：发现含下划线类名（Menu_Customizer 等）autoload 不可达，详见 TASKS.md
+- 备注：发现含下划线类名（Menu_Customizer 等）autoload 不可达，见 TASKS.md
 
 ## [1.8.17] - 2026-09-13
 
@@ -1022,7 +1022,7 @@
 ## [1.8.5] - 2026-09-12
 ### Chore
 - 作者署名统一: 全项目 PHP/JS 文件头 `@author Sut` 更正为 `Tanox`，与 composer.json 及仓库归属一致（排除 languages/ 翻译者历史署名）
-- 版本头修正: 主文件 `Version:` 头双空格修正，`WPCA_VERSION` 常量同步至 1.8.5
+- 版本头修正: 主文件 `Version:` 头双空格修正，`WPCA_VERSION` 常量同步 1.8.5
 
 ### Fixed
 - 数据库备份表名参数化: `class-wpca-database.php` 的 `SHOW CREATE TABLE %s` 与 `SELECT * FROM %s` 改用反引号安全拼接表名（SQL 标识符不可经 `prepare()` 参数化，原写法会使备份导出失败），并增加表名白名单校验

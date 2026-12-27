@@ -192,7 +192,7 @@ P0 已清偿 124 条（126 → 2）：
 
 ### 6.1 2026-12-13 官方校验实测
 
-对 `AdminKit/readme.txt` 运行 WordPress.org 官方 Readme Validator（URL 方式），结果：
+对 `AdminKit/readme.txt` 运行 WordPress.org Readme Validator（URL 方式），结果：
 
 - **Errors：0**。
 - **Warnings：0** — `Contributors` 已确认为 `xepin`（WordPress.org 显示名 **Sut**，`https://profiles.wordpress.org/xepin/` 实测 200）；此前的无账号 warning 已清零。
@@ -233,9 +233,9 @@ Success: Checks complete. No errors found.
 | 1.9 | 3.0.1 | 2026-12-12 | Tanox | 按用户要求 `Contributors` 设回 `sutchan`（profiles 当前 404，账号 warning 重新出现并登记为提交前置）；`Stable tag` 同步 3.0.1；干净包 127 文件 Plugin Check **0 ERROR / 0 WARNING**；语言包 217 条 100% 翻译 |
 | 1.8 | 3.0.0 | 2026-12-12 | Tanox | `Contributors` 改为已验证的 WordPress.org 账号 `xepin`（profiles / support 端点均 200），官方 Validator 复跑 **0 error / 0 warning / 2 notes**，账号 warning 清零；账号变更不影响版本号 |
 | 1.7 | 2.0.1 | 2026-12-11 | Tanox | `Contributors` 改为 `sutchan`（账号未注册，警告仍在）；2.0.1 补齐后台小部件可关闭与 `admin_kit_client_ip` 过滤；干净包 125 文件复跑 Plugin Check 0 ERROR / 0 WARNING |
-| 1.6 | 2.0.0 | 2026-12-11 | Tanox | 补 §6.1 官方 Readme Validator 与干净包 Plugin Check 实测（0 error / 1 warning：`tanox` 无账号；2 notes：无截图/捐赠链接）；修正 readme 的能力描述与安装入口；确认 `admin-kit` slug 未占用、`Tested up to: 7.2` 为当前版本 |
+| 1.6 | 2.0.0 | 2026-12-11 | Tanox | 补 §6.1 Readme Validator 与干净包 Plugin Check 实测（0 error / 1 warning：`tanox` 无账号；2 notes：无截图/捐赠链接）；修正 readme 的能力描述与安装入口；确认 `admin-kit` slug 未占用、`Tested up to: 7.2` 为当前版本 |
 | 1.5 | 2.0.0 | 2026-12-10 | Tanox | 复核 2.0.0 干净包：补回迁移层 `rename()` 与 `wpca_update_settings` 桥接的就地忽略后回到 0 ERROR / 0 WARNING；§5.1 门禁描述、§5.2 基线表（含 1/1 回归记录）、§5.3 忽略清单同步 |
-| 1.4 | 1.11.2 | 2026-12-10 | Tanox | 插件再次更名 `Admin Kit` / `admin-kit` 后 Plugin Check 干净包 0 发现；§5.2 基线同步至 1.11.2 |
+| 1.4 | 1.11.2 | 2026-12-10 | Tanox | 插件再次更名 `Admin Kit` / `admin-kit` 后 Plugin Check 干净包 0 发现；§5.2 基线同步 1.11.2 |
 | 1.3 | 1.11.1 | 2026-12-09 | Tanox | 更名 `Admin Clean Kit` / `admin-clean-kit` 后 Plugin Check 0 发现；§4 改为已完成的命名政策与后续约束、§5.2 增更名后基线、§2.3 同步包内容 |
 | 1.2 | 1.11.0 | 2026-12-09 | Tanox | P0 清偿后更新基线：126 → 2 条（0 ERROR / 2 WARNING），§2.3 补齐日志与缓存落盘、§5.1 门禁转阻塞、§5.2 增 P0 清偿明细 |
 | 1.1 | 1.11.0 | 2026-12-09 | Tanox | P1+P2 清偿后更新基线：318 → 126 条（170/148 → 124/2），§2.3 缺口表改为清偿记录、§3 改为符合态、§5.2 拆分已清偿/剩余、§5.3 明确就地 `phpcs:ignore` 口径（纯文档变更，不 bump 版本） |

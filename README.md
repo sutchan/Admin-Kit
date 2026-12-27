@@ -352,7 +352,7 @@ php tools/version/version-sync.php --write  # 从 VERSION 写入派生声明
 
 ## 许可证
 
-管理工具箱使用 GPL-2.0-or-later 许可证，详见 [`LICENSE`](LICENSE)。
+管理工具箱使用 GPL-2.0-or-later 许可证，见 [`LICENSE`](LICENSE)。
 
 ---
 

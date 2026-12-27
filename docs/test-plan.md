@@ -276,7 +276,7 @@ node --check AdminKit/assets/js/*.js
 | L2 | 已修复：数值字段无条件按 `min` / `max` 钳制 | `class-admin-kit-settings-validation.php` | 保留低于下限、非法输入回退默认值的回归断言（1.10.7） |
 | L11 | 日志无轮转、`glob`/`ADMIN_KIT_PLUGIN_DIR` 缺守卫 | `class-admin-kit-file-logger.php`、`class-admin-kit-cache-file-tasks.php` | 补守卫与日志轮转 |
 
-> 以上为首轮历史快照；当前未完成项以 `docs/tasks.md` 为准。
+> 以上为首轮历史快照；未完成项以 `docs/tasks.md` 为准。
 
 ---
 
@@ -357,6 +357,6 @@ node --check AdminKit/assets/js/*.js
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
 | 1.2 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `admin_kit_client_ip` 过滤器（纯文档变更） |
-| 1.1 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
+| 1.1 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档，不 bump 版本） |
 | 1.0 | 1.9.19 | 2026-12-03 | Tanox | 首版：范围、分层、环境与工具、功能/兼容/安全/性能、边界、验收标准、缺陷与回归、用例组织与报告 |
 | 1.1 | 1.10.7 | 2026-12-09 | Tanox | 修订权威链接、1.10.7 门禁基线、设置/安全/AJAX/2FA 事实、临时目录口径与便携 PHP 运行时说明 |

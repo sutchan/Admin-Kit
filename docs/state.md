@@ -14,7 +14,7 @@
 
 ## 1. 已完成事项
 
-当前版本 **3.3.2**（`VERSION` 单一来源，已推送 `origin/main` 并发布；补齐 `readme.txt` 变更记录与中文安装入口，中文显示名「管理工具箱」继续包含）：CI run [51209287541](https://github.com/sutchan/Admin-Kit/actions/runs/51209287541) 与 Release run [51209615152](https://github.com/sutchan/Admin-Kit/actions/runs/51209615152) 均成功，`v3.3.2` Release `admin-kit-v3.3.2.zip`（290331 字节）经官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note（仅 donate link），待用户手动提交 WordPress.org。上一版本 3.3.1（`e4a806d`，已推送 `origin/main`）：CI run [51091188845](https://github.com/sutchan/Admin-Kit/actions/runs/51091188845) 与 Release run [51091681027](https://github.com/sutchan/Admin-Kit/actions/runs/51091681027) 均成功，`v3.3.1` Release `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」中文名）已发布，官方 Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note；因 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口仍写「设置 > Admin Kit」，按 D-15 升 patch 至 3.3.2 重发并已通过官方终检。历史：`0eaab44` 的 CI run [51086256622](https://github.com/sutchan/Admin-Kit/actions/runs/51086256622) 与 Release run [51086667819](https://github.com/sutchan/Admin-Kit/actions/runs/51086667819) 均成功，但 `release.yml` 幂等闸门使 `v3.3.0` 复用 `d65961f` 的旧包（不含中文名）；更早发布：3.2.5（Release run [51036088611](https://github.com/sutchan/Admin-Kit/actions/runs/51036088611)，`admin-kit-v3.2.5.zip` 287590 字节）、3.2.4（Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854)，`admin-kit-v3.2.4.zip` 287372 字节）。
+当前版本 **3.3.2**（`VERSION` 单一来源，已推送 `origin/main` 并发布；补齐 `readme.txt` 变更记录与中文安装入口，中文显示名「管理工具箱」继续包含）：CI [51209287541](https://github.com/sutchan/Admin-Kit/actions/runs/51209287541) 与 Release [51209615152](https://github.com/sutchan/Admin-Kit/actions/runs/51209615152) 全绿，`v3.3.2` Release `admin-kit-v3.3.2.zip`（290331 字节）经Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note（仅 donate link），待手动提交 WordPress.org。上一版本 3.3.1（`e4a806d`，已推送 `origin/main`）：CI [51091188845](https://github.com/sutchan/Admin-Kit/actions/runs/51091188845) 与 Release [51091681027](https://github.com/sutchan/Admin-Kit/actions/runs/51091681027) 全绿，`v3.3.1` Release `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」中文名）已发布，Plugin Check `No errors found`、Readme Validator 0 error / 0 warning / 1 note；因 `readme.txt` 的 Changelog 停在 3.2.4 且中文入口仍写「设置 > Admin Kit」，按 D-15 升 patch 至 3.3.2 重发并已通过官方终检。历史：`0eaab44` 的 CI [51086256622](https://github.com/sutchan/Admin-Kit/actions/runs/51086256622) 与 Release [51086667819](https://github.com/sutchan/Admin-Kit/actions/runs/51086667819) 全绿，但 `release.yml` 幂等闸门使 `v3.3.0` 复用 `d65961f` 的旧包（不含中文名）；更早发布：3.2.5（Release [51036088611](https://github.com/sutchan/Admin-Kit/actions/runs/51036088611)，`admin-kit-v3.2.5.zip` 287590 字节）、3.2.4（Release [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854)，`admin-kit-v3.2.4.zip` 287372 字节）。
 
 | 阶段 | 版本 / 时间 | 关键成果 | 状态 |
 |------|-------------|----------|------|
@@ -26,27 +26,27 @@
 | 设置页访问能力与补发 | 3.2.1（2026-12-16） | AUI-013：`settings_capability_enabled` 可选开关 + 能力白名单，默认关闭回退 `manage_options`；补发 3.2.0 发布包缺失功能 | 已完成 |
 | WordPress.org 提交准备 | 2026-12-16 | 账号 `xepin` 确认、banner/icon/截图与 `== Screenshots ==` 齐备、Readme Validator 0 error / 0 warning、干净包 Plugin Check 0 error | 已完成 |
 | 进度审查与口径校正 | 2026-12-18 | 审查报告与决策登记（D-04 / D-06 / D-07）；`tasks.md` 版本、覆盖率与表格口径修正 | 已完成 |
-| WordPress 官方工具复核 | 2026-12-18 | WP-CLI 官方 Plugin Check 复跑 **0 error / 0 warning**；WP-CLI + SQLite 运行时功能探针 **15/15 通过**：设置页 9 tabpanel / 50 字段、保存与数值钳制、能力开关、7 个 AJAX 钩子、Metabox / 工具栏清洗、菜单保存、2FA 恢复码、诊断、仪表盘与安全过滤；测试写入的选项与 user meta 均已恢复 | 已完成 |
+| WordPress 官方工具复核 | 2026-12-18 | WP-CLI Plugin Check 复跑 **0 error / 0 warning**；WP-CLI + SQLite 运行时功能探针 **15/15 通过**：设置页 9 tabpanel / 50 字段、保存与数值钳制、能力开关、7 个 AJAX 钩子、Metabox / 工具栏清洗、菜单保存、2FA 恢复码、诊断、仪表盘与安全过滤；测试写入的选项与 user meta 均已恢复 | 已完成 |
 | 委派保存、能力守卫与缓存清理批量化 | 3.2.2–3.2.4（2026-12-20） | FIX-SAVE-001（挂载 `option_page_capability_admin-kit` 修复委派账号保存）、REFACTOR-021（capability 函数拆文件）、3.2.3 两处面板守卫改按委派能力判定、3.2.4 缓存清理改 `DELETE ... IN` 批量 + `option_id` 游标（10000 条过期清理 17049 ms → 934 ms） | 已完成 |
 | 多站点与大表实证 | 2026-12-20 | VERIFY-006 子目录多站点（`.tmp/ms-runtime` 两站点，历史实证环境已清理）逐站配置与卸载残留复核通过；VERIFY-008 万级数据（`.tmp/big-runtime`，历史实证环境已清理）压测基线通过并驱动 3.2.4 批量化 | 已完成 |
 | 全功能与 UI 实测、两处缺陷修复 | 3.2.5（2026-12-22） | WordPress 7.1.5 + SQLite 真机全功能探针 22 项（服务端）+ 浏览器 UI 实测：9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；实测发现并修复两处缺陷——缓存批量 `DELETE` 未失效 `alloptions`（修复后探针 22/22）、工具栏 `#` 占位 URL 的 `type="url"` 阻断整表提交 | 已完成 |
 | 破坏性操作二次确认机制 | 3.3.0（2026-12-22） | 为菜单重置、隐藏全部、自定义菜单项/工具栏节点删除、管理员重置他人 2FA 增加原生 confirm 警告；独立不可逆 action（重置/导入/2FA）服务端强制 `admin_kit_confirm` / `admin_kit_two_factor_confirm` 校验，取消或缺参不执行；浏览器 CDP 实测 6 类操作取消/确认分支全部符合预期 | 已完成 |
-| 冗余注释清理与 PHPCS 注释规则放宽 | 2026-12-24（不升版本，记 `CHANGELOG [Unreleased]`） | 93 个 PHP 文件删除 882 行（442 行模板摘要 + 440 行多余空行）、精简 447 行 `@param ... 参数说明.` 占位；`AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 防空 docblock；全量验收绿灯 | 已完成 |
+| 冗余注释清理与 PHPCS 注释规则放宽 | 2026-12-24（不升版本，记 `CHANGELOG [Unreleased]`） | 93 个 PHP 文件删除 882 行（442 行模板摘要 + 440 行多余空行）、精简 447 行 `@param ... 参数说明.` 占位；`AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 防空 docblock；验收通过 | 已完成 |
 
-**当前质量基线（3.3.2，2026-12-24 实测；沿用 3.3.1 门禁）**：PHPUnit **192 tests / 1529 assertions**（含破坏性确认 5 例）、PHPCS **197 文件 0 error / 0 warning**（已放宽两条注释占位规则）、PHP lint **201 文件 0 失败**、版本一致性通过（`VERSION`=3.3.2）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**、官方 Readme Validator **0 error / 0 warning / 1 note**（仅 donate link）。
+**质量基线（3.3.2，2026-12-24 实测；沿用 3.3.1 门禁）**：PHPUnit **192 tests / 1529 assertions**（含破坏性确认 5 例）、PHPCS **197 文件 0 error / 0 warning**（已放宽两条注释占位规则）、PHP lint **201 文件 0 失败**、版本一致（`VERSION`=3.3.2）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**、Readme Validator **0 error / 0 warning / 1 note**（仅 donate link）。
 
 ## 2. 进行中事项
 
 | 编号 | 事项 | 负责人 | 计划完成 | 当前进展 | 状态 |
 |------|------|--------|----------|----------|------|
-| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | **D-11 终检通过、D-12~D-15 已决策**：`d65961f` 的 `v3.3.0` 不含中文名；按 D-14 升 3.3.1 已推送 `e4a806d` 并发布 `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」），官方 Plugin Check / Readme Validator 终检通过；因 `readme.txt` 变更记录停在 3.2.4 且中文入口未同步，按 D-15 补齐并升 3.3.2，`6d2d868` 已推送且 CI/Release 全绿、`admin-kit-v3.3.2.zip`（290331 字节）官方 Plugin Check / Readme Validator 终检通过；剩余由用户手动上传 `admin-kit-v3.3.2.zip` 提交审核（提交页需 `xepin` 账号登录，Donate link 按 D-11 留空） | 进行中 |
+| WPORG-001 | WordPress.org 首次提交与审核 | Tanox | 2026-12-31 | **D-11 终检通过、D-12~D-15 已决策**：`d65961f` 的 `v3.3.0` 不含中文名；按 D-14 升 3.3.1 已推送 `e4a806d` 并发布 `admin-kit-v3.3.1.zip`（289635 字节，含「管理工具箱」），Plugin Check / Readme Validator 终检通过；因 `readme.txt` 变更记录停在 3.2.4 且中文入口未同步，按 D-15 补齐并升 3.3.2，`6d2d868` 已推送且 CI/Release 全绿、`admin-kit-v3.3.2.zip`（290331 字节）Plugin Check / Readme Validator 终检通过；剩余用户手动上传 `admin-kit-v3.3.2.zip` 提交审核（提交页需 `xepin` 账号登录，Donate link 按 D-11 留空） | 进行中 |
 | B-T015 | 视频教程 EP1–EP5 录制与剪辑 | Tanox | 2027-01-31 | 脚本与分镜已交付，录制资源未就位；**决策 D-04：维持阻塞，限期补资源** | 阻塞 |
 
-> 当前未完成 **2 项**（P0 × 0 / P1 × 1 / P2 × 1），**无逾期项**。VERIFY-006、VERIFY-008 已于 2026-12-20 复核归档（见 `tasks-done.md §二十九/§三十`）。外部审核与资源到位前不作虚假完成标记。
+> 未完成 **2 项**（P0 × 0 / P1 × 1 / P2 × 1），**无逾期项**。VERIFY-006、VERIFY-008 已于 2026-12-20 复核归档（见 `tasks-done.md §二十九/§三十`）。外部审核与资源到位前不作虚假完成标记。
 
 ## 3. 下一步计划
 
-1. **完成 WPORG-001 首发提交（3.3.2 已推送、CI/Release 全绿且官方终检通过；D-11 终检、D-15 版本口径）**
+1. **完成 WPORG-001 首发提交（3.3.2 已推送、CI/Release 全绿且终检通过；D-11 终检、D-15 版本口径）**
    - 已发布 `v3.3.2`（`6d2d868`，CI `51209287541` / Release `51209615152` 全绿，`admin-kit-v3.3.2.zip` 290331 字节，含「管理工具箱」中文名与补齐至 3.3.2 的 `readme.txt`；`v3.3.1` 与 `v3.3.0` 保留为历史版本）。
    - 打开 https://wordpress.org/plugins/developers/add/ 并用 `xepin` 账号登录。
    - 上传 `admin-kit-v3.3.2.zip`（来自 [v3.3.2 Release](https://github.com/sutchan/Admin-Kit/releases/tag/v3.3.2)）；文件名保持 `admin-kit-v3.3.2.zip`。
@@ -107,13 +107,13 @@
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
 | 1.0 | 3.2.1 | 2026-12-18 | Tanox | 创建项目进度快照：已完成事项、进行中事项、下一步计划、已知坑与注意事项 |
-| 1.1 | 3.2.1 | 2026-12-18 | Tanox | 登记 WP-CLI 官方 Plugin Check 与功能探针 15/15 实证结果；更新 WPORG-001 当前进展与 D-06 决策状态 |
+| 1.1 | 3.2.1 | 2026-12-18 | Tanox | 登记 WP-CLI Plugin Check 与功能探针 15/15 实证结果；更新 WPORG-001 当前进展与 D-06 决策状态 |
 | 1.2 | 3.2.4 | 2026-12-20 | Tanox | 旧口径校准至 3.2.4（完成阶段、质量基线、进行中事项）；补入 D-11 终检结论与 WPORG 手动提交清单；`PROMPT.md` 同步基线 |
 | 1.3 | 3.2.5 | 2026-12-22 | Tanox | 登记全功能 + UI 实测结论与两处缺陷修复（缓存 alloptions 失效、工具栏 `#` URL 阻断保存）；质量基线更新至 3.2.5 |
 | 1.4 | 3.3.0 | 2026-12-22 | Tanox | 登记破坏性操作二次确认机制（前端 confirm + 服务端显式确认参数）；质量基线更新至 3.3.0 |
-| 1.5 | 3.3.0 | 2026-12-22 | Tanox | 校准 3.3.0 已推送状态与最新发布版本 3.2.5；WPORG-001 提交目标改为 3.3.0（待 CI 通过）；登记浏览器 CDP 对 6 类破坏性操作的实测结论；修正实测数字（PHPCS 197 / lint 201 / 语言包 319）；纯文档变更不提升插件版本 |
+| 1.5 | 3.3.0 | 2026-12-22 | Tanox | 校准 3.3.0 已推送状态与最新发布版本 3.2.5；WPORG-001 提交目标改为 3.3.0（待 CI 通过）；登记浏览器 CDP 对 6 类破坏性操作的实测结论；修正实测数字（PHPCS 197 / lint 201 / 语言包 319）；纯文档不升版本 |
 | 1.6 | 3.3.0 | 2026-12-22 | Tanox | 登记 `d65961f` 与 `0eaab44`（中文名「管理工具箱」）的 CI/Release 全绿（run `51086256622` / `51086667819`）及 `release.yml` 幂等闸门复用旧包的发现 |
 | 1.7 | 3.3.1 | 2026-12-22 | Tanox | 按 D-14 升 patch 至 3.3.1 以产出含中文名的新 Release；WPORG-001 提交目标版本改为 3.3.1；质量基线沿用 3.3.0 门禁 |
-| 1.8 | 3.3.2 | 2026-12-23 | Tanox | 登记 3.3.1 已推送发布（CI `51091188845` / Release `51091681027`）与官方终检结果；按 D-15 补齐 `readme.txt` 变更记录与中文安装入口并升 3.3.2 重发；`6d2d868` CI/Release 全绿且官方终检通过，WPORG-001 提交目标改为 3.3.2 |
+| 1.8 | 3.3.2 | 2026-12-23 | Tanox | 登记 3.3.1 已推送发布（CI `51091188845` / Release `51091681027`）与官方终检结果；按 D-15 补齐 `readme.txt` 变更记录与中文安装入口并升 3.3.2 重发；`6d2d868` CI/Release 全绿且终检通过，WPORG-001 提交目标改为 3.3.2 |
 
 *本快照随迭代更新；任务状态以 `docs/tasks.md` 为准。*

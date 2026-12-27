@@ -320,7 +320,7 @@
 - **README**：中英文 README 重构为徽章、社交预览、目录、项目简介、项目速览、功能矩阵、安装、快速上手、使用示例、兼容边界、FAQ、开发者文档、安全隐私、相关链接、许可证与 AI 摘要；删除未实现的数据库备份/恢复/表优化、CSS/JS 合并/预加载描述。
 - **GEO 资产**：新增 `llms.txt`、`CITATION.cff`、`docs/SEO-GEO.md`、`tools/repo_seo_check.py`、`tools/repo_seo_lib.py` 与 `assets/social-preview.jpg`（1280×640，已上传并核验 `og:image`）。
 - **Release**：v1.10.1 Release 正文补全安装、变更、升级与验证信息（948 字符）；`.github/workflows/release.yml` 改为从 `CHANGELOG.md` 提取当前版本段落生成结构化说明。
-- **社区文件**：`.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 基线同步至 1.10.1，安全支持表更新为 1.10.x。
+- **社区文件**：`.github/CONTRIBUTING.md`、`.github/SECURITY.md`、`.github/SUPPORT.md` 基线同步 1.10.1，安全支持表更新为 1.10.x。
 - **Wiki 内容源**：新增 `docs/wiki/` 首页、安装、配置、FAQ、故障排除页面源文件。
 - **验证**：`tools/repo_seo_check.py` 检查仓库元数据、README 结构、社区文件、Release 说明与 GEO 文件；远端检查 17/17 通过（退出码 0），报告见 `docs/seo-after-20261207.json`。
 
@@ -339,7 +339,7 @@
 - **修复缺陷**：安全头作用域、XML-RPC 早期 403、CAPTCHA GD 缺失锁死登录、2FA 重复 `login_error`、2FA 密钥强度、设置部分更新清空、菜单排序覆盖 hookname、菜单 DOM ID 可读性、数据库大小空值、缓存保护文件/死循环、卸载缓存目录、受限页重定向循环、内置角色保护、异常 500/日志递归、停用定时任务、废弃菜单简化逻辑冲突。
 - **代码治理**：新增 `MenuCustomizerOptionsGroupsTasks` trait；全插件 >200 行 PHP 文件 0 个；删除未使用的 `simplify_admin_menu*` 方法。
 - **i18n**：新增“不可用”、验证码 GD 缺失、内置角色保护等 4 条文案，POT / zh_CN / en_US 同步并重编译 `.mo`。
-- **验证**：PHP lint 124 文件 0 失败；PHPUnit **78 tests / 344 assertions 全绿**；JS `node --check` 6 文件 0 失败；版本同步至 1.10.2。
+- **验证**：PHP lint 124 文件 0 失败；PHPUnit **78 tests / 344 assertions 全绿**；JS `node --check` 6 文件 0 失败；版本同步 1.10.2。
 - **兼容边界**：未实测 PHP 7.4 / WordPress 5.0 / MySQL 5.6 / 多站点 / Nginx。
 
 ### 13.2 归档说明
@@ -370,7 +370,7 @@
 - **任务**：清理 PHPCS 违规并将 `.github/workflows/ci.yml` 的 `phpcs` job 从 `continue-on-error: true` 转为阻塞门禁。
 - **处理**：分批 `phpcbf` 自动修复 + 脚本补齐 PHPDoc / `@param` / `@return` / 属性注释；按 200 行规则拆分 stub 与测试填充文件；规则集对保留字参数名、WP 替代函数、日志函数与桩文件声明结构等冲突项添加中文注释后豁免；安全 sniff 保持开启。
 - **代码修复**：CAPTCHA 噪声线改用 `random_int()`；受限页跳转改用 `wp_safe_redirect()`；输出回退路径改用 `htmlspecialchars()`；notice 类型判断添加严格比较；登录样式输出补齐转义说明。
-- **验证**：便携 PHP 8.3.37 + PHPCS 3.x 本地实测 **132 文件 0 违规**（退出码 0）；PHP lint 135 文件 0 失败、PHPUnit 78 tests / 344 assertions 全绿；`>200` 行 PHP 文件 0 个；版本一致性通过。远端 CI 复验待下推后确认。
+- **验证**：便携 PHP 8.3.37 + PHPCS 3.x 本地实测 **132 文件 0 违规**（退出码 0）；PHP lint 135 文件 0 失败、PHPUnit 78 tests / 344 assertions 全绿；`>200` 行 PHP 文件 0 个；版本一致。远端 CI 复验待下推后确认。
 - **状态变更**：从 `docs/tasks.md` 移出并归档；`docs/tasks.md` 剩余 10 项未完成（P0×4 / P1×3 / P2×3）。
 
 ### 15.2 归档说明
@@ -390,7 +390,7 @@
 - **原计划完成时间**：2026-12-14　|　**实际完成时间**：2026-12-09 00:00 +08:00
 - **验证环境**：真实 WordPress 7.1.5 + SQLite，`http://127.0.0.1:8090/wp-admin/admin-ajax.php`，管理员会话与匿名会话分离。
 - **覆盖动作**：`wpak_dashboard_stats`、`wpak_save_menu_customizer`、`wpak_reset_menu_customizer`、`wpak_export_menu_customizer`、`wpak_import_menu_customizer`（共 5 个，超出原任务要求的 4 个）。
-- **四态结果**：无 nonce / 错 nonce 均返回 `{"success":false,"error_code":1007,"message":"Invalid nonce","data":[]}`；匿名无权限返回 `0`（WordPress `admin-ajax.php` 默认未登录响应）；有效管理员 nonce 下 dashboard/save/reset/export 均成功，export 载荷再导入返回 `success:true`。
+- **四态结果**：无 nonce / 错 nonce 均返回 `{"success":false,"error_code":1007,"message":"Invalid nonce","data":[]}`；匿名无权限返回 `0`（WordPress `admin-ajax.php` 默认未登录响应）；有效管理员 nonce 下 dashboard/save/reset/export 全绿，export 载荷再导入返回 `success:true`。
 - **边界说明**：`import_data={}` 返回 `error_code:1005` 属空输入校验，真实导出载荷的成功路径已单独复验，不作为缺陷保留。
 - **状态变更**：从 `docs/tasks.md` 移出并归档。
 
@@ -433,7 +433,7 @@
 ### 16.6 归档说明
 
 - 本轮从 `docs/tasks.md` 移出 **4 项**验证任务（VERIFY-001/002/003/004），并登记 1 项真机发现的已修复缺陷；剩余 **6 项**未完成（P0×2 / P1×1 / P2×3）。
-- 本地门禁复跑：JS 语法 7 文件 0 失败、运行时 PHP lint 139 文件 0 失败（归档层不参与）、PHPUnit 78 tests / 344 assertions 全绿、PHPCS 132 文件 0 违规、版本一致性通过、`git diff --check` 通过。
+- 本地门禁复跑：JS 语法 7 文件 0 失败、运行时 PHP lint 139 文件 0 失败（归档层不参与）、PHPUnit 78 tests / 344 assertions 全绿、PHPCS 132 文件 0 违规、版本一致、`git diff --check` 通过。
 - 覆盖率仍为 22.79%（862/3783 statements），低于 70% 阈值，继续保留在 `docs/tasks.md`。
 - 变更记录见根 `CHANGELOG.md` 的 `1.10.3` 小节。
 
@@ -481,7 +481,7 @@
 - 本轮从 `docs/tasks.md` 移出 **2 项**验证任务（VERIFY-009、VERIFY-010）并归档 1 项修复（FIX-I18N-001）；剩余 **6 项**未完成（P0×0 / P1×3 / P2×3）。
 - 优先级重评：VERIFY-005 由 P0 降为 P1（工具链部分已闭环，仅余覆盖率，与 TASK-DOC-012A 同源）；WPORG-001 维持 P1（Plugin Check ERROR 已清零，剩余命名政策决策与官方审核）；VERIFY-006 / VERIFY-008 / B-T015 维持 P2（环境与录制资源仍缺）。
 - 覆盖率刷新：**29.53%（1166/3949 statements）**，较 1.10.7 基线 22.79% 提升 6.74 个百分点，仍低于 70% 阈值，保持非阻塞基线。
-- 本地门禁复跑：PHPUnit 108 tests / 431 assertions、PHPCS 147 文件 0 违规、PHP lint 151 文件 0 失败、JS 语法 7 文件 0 失败、版本一致性通过。
+- 本地门禁复跑：PHPUnit 108 tests / 431 assertions、PHPCS 147 文件 0 违规、PHP lint 151 文件 0 失败、JS 语法 7 文件 0 失败、版本一致。
 - 变更记录见根 `CHANGELOG.md` 的 `[Unreleased]` 小节。
 
 ## 十八、2.0.0 前缀迁移拆分（REFACTOR-001，已完成）
@@ -513,7 +513,7 @@
 - **行数治理**：拆分两个超限源文件——`class-admin-kit-login-attempts.php`（209 → 166 行）+ 新增 `class-admin-kit-login-attempts-isolation-tasks.php`（71 行）；`class-admin-kit-settings-field-definitions.php`（201 → 84 行）+ 新增 `class-admin-kit-settings-field-definitions-fields-tasks.php`（145 行）。拆分后仓库内 **0 个超 200 行源文件、0 个登记排除项**。
 - **验证**：PHPUnit **116 tests / 451 assertions** 全绿；PHPCS **154 文件 0 error**（14 warning 为既有基线项，与改前同量）；PHP lint **155 文件 0 失败**；JS 语法 **6 文件 0 失败**；`php tools/version-sync.php` 只读校验通过；composer validate 通过。
 - **真机复验**：WordPress 7.1.5 / 7.2 + SQLite 实测——插件目录 slug `admin-kit`、显示名 `Admin Kit`、文本域 `admin-kit`、版本 3.0.0；设置页 HTTP 200、`<h1>Admin Kit</h1>`、8 个 Tab（general/menu/cleanup/performance/access/security/login/diagnostics）、33 个字段、`id="admin-kit-settings-form"`、页面内旧标识符 0 次；AJAX `admin_kit_dashboard_stats` 返回 `success:true`、旧 action 返回 400；设置保存落库 `admin_kit_settings` 回读正确；注入 `wpak_settings` / `wpak_two_factor_secret` 后迁移，旧键无残留、2FA meta 迁至 `admin_kit_two_factor_secret`、迁移标记 `3.0.0`、迁移后设置页与 AJAX 仍正常。
-- **状态变更**：从 `docs/tasks.md` 移出并归档；`docs/tasks.md` 未完成项维持 **6 项**（VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015），Plugin Check 干净包复验待下推。
+- **状态变更**：从 `docs/tasks.md` 移出并归档；`docs/tasks.md` 未完成项 **6 项**（VERIFY-005、TASK-DOC-012A、WPORG-001、VERIFY-006、VERIFY-008、B-T015），Plugin Check 干净包复验待下推。
 
 ## 二十、进度更新日志（自 `docs/tasks.md` 移入）
 
@@ -521,16 +521,16 @@
 
 | 时间 | 版本 | 内容 |
 |------|------|------|
-| 2026-12-12 18:22 +0800 | 3.0.1 | 全功能复审与 WordPress.org 收尾：修复 legacy 过滤器桥在迁移标记写入后不再注册、登录页标题/URL 委托层仍保留 `string` 类型、2FA 验证码爆破限流、菜单隐藏工具栏节点复活、legacy 菜单迁移层级、用户 meta 跨用户删除、SQLite 仪表盘 `information_schema`、缓存/日志文件可猜测下载、缓存默认误开启、递归消毒丢标量类型、卸载库表参数告警；语言包重建 POT/PO/MO **217 条**且 100% 翻译；`VERSION` 升至 **3.0.1** 并同步 161 个受管声明；`git archive` 正式发布包 **127 文件**、Plugin Check **0 error / 0 warning**；PHPUnit **122/460**、PHPCS **155 文件 0 error / 0 warning**、PHP lint **155/0**、JS **6/0**；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板）；提交 `ec62346`；GitHub Actions run `48963689474` 11 个 job 全绿；未完成项维持 **6 项**（覆盖率 29.96% 非阻塞；`Contributors: sutchan` 账号 404） |
-| 2026-12-12 03:20 +0800 | 3.0.0 | 插件全量重命名（RENAME-001，见 §十九之二）：品牌定名 **Admin Kit**，目录 `AdminKit/`，命名空间 `AdminKit\`，内部前缀 `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`，slug 与文本域 `admin-kit`；全量重命名 265 个文件并替换 4187 处标识符，迁移层重写以支持 `wpak_*`（2.x）与 `wpca_*`（1.x）双层前缀迁移，语言包重建 213 条三方一致，根 `VERSION` 升至 3.0.0（160 个受管声明同步）；GitHub 仓库改名 `sutchan/Admin-Kit`（旧地址 301 重定向）。拆分 2 个超 200 行源文件后仓库 **0 个超限文件**。验证：PHPUnit **116/451**、PHPCS **154 文件 0 error**、PHP lint **155/0**、JS **6/0**、版本一致性通过；真机 WordPress 7.1.5 / 7.2 + SQLite 复验通过（设置页 200 / 8 Tab / 33 字段 / AJAX success:true / 旧 action 400 / 旧数据迁移成功）；未完成项维持 **6 项** |
-| 2026-12-11 17:40 +0800 | 2.0.1 | WordPress.org 审核口径收尾：后台小部件新增「显示仪表盘小部件」开关（`general.dashboard_widget`，默认开启，关闭后不再注册，字段总数 32 → **33**，general 2）；登录锁定 IP 改为只接受 `FILTER_VALIDATE_IP` 结果并新增 `wpak_client_ip` 过滤器供反代/CDN 取真实 IP；`Contributors` 由 `tanox` 改为 `sutchan`（profiles / support 仍 404，账号未注册前校验器警告不会消失）。新增 `DashboardWidgetAndClientIpTest`（6 项），PHPUnit **115 tests / 447 assertions**、PHPCS **153 文件 0 违规**、PHP lint 121 文件 0 失败、JS 4 文件 0 失败；WP 7.1.5 + SQLite 实测开关切换生效、zh_CN 文案命中；干净包（125 文件 / 592,329 字节）Plugin Check **0 ERROR / 0 WARNING**；中英文档与语言包、`CHANGELOG`、`readme.txt` 同步至 2.0.1 |
-| 2026-12-11 09:32 +0800 | 2.0.0 | README 重构：`README.md` / `README.en.md` 改为「问题 → 能力 → 验证」结构，新增「为什么选择」对照表、8 页签字段数速览、升级与迁移、本地校验命令与结构化 AI 事实块；修正登录能力入口归属（验证码/登录页定制 → 登录，失败锁定 → 访问控制，两步验证开关 → 安全），徽章补 WordPress 5.0–7.2 与 Stars；`llms.txt` 补设置页签与 2.0.0 迁移事实，`docs/SEO-GEO.md` 同步 README 章节清单与准确性说明；`php tools/version-sync.php` 只读校验通过，纯文档变更不提升插件版本，未完成项维持 **6 项** |
-| 2026-12-10 13:40 +0800 | 2.0.0 | WordPress.org 合规复检与修复：2.0.0 干净包实测 **1 ERROR / 1 WARNING**（迁移层 `rename()` 丢失就地忽略、`wpca_update_settings` 兼容桥缺忽略注释），补回带理由的 `phpcs:ignore` 后 `wp plugin check` 回到 **0 ERROR / 0 WARNING**（125 文件 / 884 KB 包，WP 7.1.5 + Plugin Check 2.2.0）；`Tested up to` 由 7.1 升至 **7.2**（新建 WP 7.2 + SQLite 站点实测安装、启用、设置读取 8 组与设置页渲染 10.9 KB，无插件自身告警）；同步 `docs/插件提交规范.md` §3/§5.1/§5.2/§5.3 与 `.github/workflows/ci.yml` 注释；`Contributors` 仍为无账号的 `tanox`，继续挂在 WPORG-001 前置；未完成项维持 **6 项** |
-| 2026-12-10 13:31 +0800 | 2.0.0 | 任务清单状态复核：按状态字段筛出已完成 0 项并迁移 0 项；对 6 项未完成任务逐项重评，优先级 P1×3 / P2×3 不变，VERIFY-005 / TASK-DOC-012A 覆盖率缺口实测 **1623 statements**（1201/4033 → 需 2824），WPORG-001 / VERIFY-006 / VERIFY-008 / B-T015 维持外部阻塞；本次更新时间同步至 13:31，纯文档复核不提升版本 |
-| 2026-12-10 11:52 +0800 | 2.0.0 | 门禁口径复核：PHPCS 实际扫描 **151 文件**（`includes` 115 + `tests` 34 + 引导主文件与 `uninstall.php` 2，排除 `vendor/`），本机 `phpcs --report=summary` 实测 151/151（100%）且退出码 0；据此把全站「PHPCS 152 文件 0 违规」更正为 151（`README`、`README.en`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md`、`CHANGELOG.md`、`docs/*` 共 15 份文档），PHP lint 的 155 文件口径（`AdminKitChan/` + `tools/`）不变；同时修正 `docs/overview-modules.en.md` 仍写 `VERSION` 为 1.11.2、`.github/CONTRIBUTING.md` §4.5「1.11.2 治理基线」两处过期表述。`php tools/version-sync.php` 与 `git diff --check` 通过；未完成项维持 **6 项** |
-| 2026-12-10 10:50 +0800 | 2.0.0 | 文档基线复核：按本机实跑统一全站门禁口径（PHPUnit 109/435、PHPCS 152 文件 0 违规、PHP lint 155 文件 0 失败、JS 6 文件 0 失败、覆盖率 29.78% / 1201–4033 statements），修正 `README`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md` 与 `docs/*` 中残留的 1.11.2 数字；REFACTOR-001（拆分 `includes/wpak-migration.php`、`tests/LegacyMigrationTest.php` 与测试桩）已完成并归档至 `tasks-done.md §十八`，`>200` 行源文件回到 0，未完成项维持 **6 项**（P1×3 / P2×3） |
+| 2026-12-12 18:22 +0800 | 3.0.1 | 全功能复审与 WordPress.org 收尾：修复 legacy 过滤器桥在迁移标记写入后不再注册、登录页标题/URL 委托层仍保留 `string` 类型、2FA 验证码爆破限流、菜单隐藏工具栏节点复活、legacy 菜单迁移层级、用户 meta 跨用户删除、SQLite 仪表盘 `information_schema`、缓存/日志文件可猜测下载、缓存默认误开启、递归消毒丢标量类型、卸载库表参数告警；语言包重建 POT/PO/MO **217 条**且 100% 翻译；`VERSION` 升至 **3.0.1** 并同步 161 个受管声明；`git archive` 正式发布包 **127 文件**、Plugin Check **0 error / 0 warning**；PHPUnit **122/460**、PHPCS **155 文件 0 error / 0 warning**、PHP lint **155/0**、JS **6/0**；真机 WordPress 7.1.5 冒烟通过（7 Tab / 8 面板）；提交 `ec62346`；GitHub Actions run `48963689474` 11 个 job 全绿；未完成项 **6 项**（覆盖率 29.96% 非阻塞；`Contributors: sutchan` 账号 404） |
+| 2026-12-12 03:20 +0800 | 3.0.0 | 插件全量重命名（RENAME-001，见 §十九之二）：品牌定名 **Admin Kit**，目录 `AdminKit/`，命名空间 `AdminKit\`，内部前缀 `admin_kit_` / `ADMIN_KIT_` / `admin-kit-`，slug 与文本域 `admin-kit`；全量重命名 265 个文件并替换 4187 处标识符，迁移层重写以支持 `wpak_*`（2.x）与 `wpca_*`（1.x）双层前缀迁移，语言包重建 213 条三方一致，根 `VERSION` 升至 3.0.0（160 个受管声明同步）；GitHub 仓库改名 `sutchan/Admin-Kit`（旧地址 301 重定向）。拆分 2 个超 200 行源文件后仓库 **0 个超限文件**。验证：PHPUnit **116/451**、PHPCS **154 文件 0 error**、PHP lint **155/0**、JS **6/0**、版本一致；真机 WordPress 7.1.5 / 7.2 + SQLite 复验通过（设置页 200 / 8 Tab / 33 字段 / AJAX success:true / 旧 action 400 / 旧数据迁移成功）；未完成项 **6 项** |
+| 2026-12-11 17:40 +0800 | 2.0.1 | WordPress.org 审核口径收尾：后台小部件新增「显示仪表盘小部件」开关（`general.dashboard_widget`，默认开启，关闭后不再注册，字段总数 32 → **33**，general 2）；登录锁定 IP 改为只接受 `FILTER_VALIDATE_IP` 结果并新增 `wpak_client_ip` 过滤器供反代/CDN 取真实 IP；`Contributors` 由 `tanox` 改为 `sutchan`（profiles / support 仍 404，账号未注册前校验器警告不会消失）。新增 `DashboardWidgetAndClientIpTest`（6 项），PHPUnit **115 tests / 447 assertions**、PHPCS **153 文件 0 违规**、PHP lint 121 文件 0 失败、JS 4 文件 0 失败；WP 7.1.5 + SQLite 实测开关切换生效、zh_CN 文案命中；干净包（125 文件 / 592,329 字节）Plugin Check **0 ERROR / 0 WARNING**；中英文档与语言包、`CHANGELOG`、`readme.txt` 同步 2.0.1 |
+| 2026-12-11 09:32 +0800 | 2.0.0 | README 重构：`README.md` / `README.en.md` 改为「问题 → 能力 → 验证」结构，新增「为什么选择」对照表、8 页签字段数速览、升级与迁移、本地校验命令与结构化 AI 事实块；修正登录能力入口归属（验证码/登录页定制 → 登录，失败锁定 → 访问控制，两步验证开关 → 安全），徽章补 WordPress 5.0–7.2 与 Stars；`llms.txt` 补设置页签与 2.0.0 迁移事实，`docs/SEO-GEO.md` 同步 README 章节清单与准确性说明；`php tools/version-sync.php` 只读校验通过，纯文档不升版本，未完成项 **6 项** |
+| 2026-12-10 13:40 +0800 | 2.0.0 | WordPress.org 合规复检与修复：2.0.0 干净包实测 **1 ERROR / 1 WARNING**（迁移层 `rename()` 丢失就地忽略、`wpca_update_settings` 兼容桥缺忽略注释），补回带理由的 `phpcs:ignore` 后 `wp plugin check` 回到 **0 ERROR / 0 WARNING**（125 文件 / 884 KB 包，WP 7.1.5 + Plugin Check 2.2.0）；`Tested up to` 由 7.1 升至 **7.2**（新建 WP 7.2 + SQLite 站点实测安装、启用、设置读取 8 组与设置页渲染 10.9 KB，无插件自身告警）；同步 `docs/插件提交规范.md` §3/§5.1/§5.2/§5.3 与 `.github/workflows/ci.yml` 注释；`Contributors` 仍为无账号的 `tanox`，继续挂在 WPORG-001 前置；未完成项 **6 项** |
+| 2026-12-10 13:31 +0800 | 2.0.0 | 任务清单状态复核：按状态字段筛出已完成 0 项并迁移 0 项；对 6 项未完成任务逐项重评，优先级 P1×3 / P2×3 不变，VERIFY-005 / TASK-DOC-012A 覆盖率缺口实测 **1623 statements**（1201/4033 → 需 2824），WPORG-001 / VERIFY-006 / VERIFY-008 / B-T015 维持外部阻塞；本次更新时间同步 13:31，纯文档复核不提升版本 |
+| 2026-12-10 11:52 +0800 | 2.0.0 | 门禁口径复核：PHPCS 实际扫描 **151 文件**（`includes` 115 + `tests` 34 + 引导主文件与 `uninstall.php` 2，排除 `vendor/`），本机 `phpcs --report=summary` 实测 151/151（100%）且退出码 0；据此把全站「PHPCS 152 文件 0 违规」更正为 151（`README`、`README.en`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md`、`CHANGELOG.md`、`docs/*` 共 15 份文档），PHP lint 的 155 文件口径（`AdminKitChan/` + `tools/`）不变；同时修正 `docs/overview-modules.en.md` 仍写 `VERSION` 为 1.11.2、`.github/CONTRIBUTING.md` §4.5「1.11.2 治理基线」两处过期表述。`php tools/version-sync.php` 与 `git diff --check` 通过；未完成项 **6 项** |
+| 2026-12-10 10:50 +0800 | 2.0.0 | 文档基线复核：按本机实跑统一全站门禁口径（PHPUnit 109/435、PHPCS 152 文件 0 违规、PHP lint 155 文件 0 失败、JS 6 文件 0 失败、覆盖率 29.78% / 1201–4033 statements），修正 `README`、`DEVELOPMENT.md`、`.github/CONTRIBUTING.md` 与 `docs/*` 中残留的 1.11.2 数字；REFACTOR-001（拆分 `includes/wpak-migration.php`、`tests/LegacyMigrationTest.php` 与测试桩）已完成并归档至 `tasks-done.md §十八`，`>200` 行源文件回到 0，未完成项 **6 项**（P1×3 / P2×3） |
 | 2026-12-10 09:20 +0800 | 1.11.2 | GitHub 仓库改名：`sutchan/WP-Clean-Admin` → `sutchan/Admin-Kit-Chan`（REST API `PATCH` 实测 200，旧地址 301 重定向）；About 描述前置品牌名、Homepage 由失效域名 `wpak.appti.cn` 改为仓库 README 锚点、Topics 以 `admin-kit-chan` 替换 `gpl-2`（保持 20 个上限）；本地 `origin`、README 徽章、`CITATION.cff`、`llms.txt`、`index.html`、`AGENTS.md`、`docs/wiki/*`、`docs/specs/*`、`.github/*`、插件头 `Plugin URI`、`readme.txt` 与语言包 `Report-Msgid-Bugs-To`（重编译 MO）同步新地址；`CHANGELOG.md` 历史段、`docs/archive/`、`docs/releases/` 保留原貌。版本一致性、`git diff --check`、PHP lint 通过；剩余 **6 项** |
-| 2026-12-10 08:45 +0800 | 1.11.2 | 插件再次更名 **Admin Kit Chan**：slug / 文本域 / 设置页 slug / 包目录 / 引导主文件 / 语言包由 `admin-clean-kit` 全面改为 `admin-kit-chan`（已核实 WordPress.org 目录未占用该 slug）；根 `VERSION` 升至 1.11.2，164 处受管声明同步，中英文 MO 重新编译。真实 WordPress 7.1.5 + SQLite 冒烟通过（插件名 / 版本 / 文本域 / 设置页 URL）；Plugin Check 干净包 **0 error / 0 warning**，PHPUnit 108/431、PHPCS 147/0、PHP lint 151/0、JS 7/0、版本一致性通过；剩余 **6 项** |
+| 2026-12-10 08:45 +0800 | 1.11.2 | 插件再次更名 **Admin Kit Chan**：slug / 文本域 / 设置页 slug / 包目录 / 引导主文件 / 语言包由 `admin-clean-kit` 全面改为 `admin-kit-chan`（已核实 WordPress.org 目录未占用该 slug）；根 `VERSION` 升至 1.11.2，164 处受管声明同步，中英文 MO 重新编译。真实 WordPress 7.1.5 + SQLite 冒烟通过（插件名 / 版本 / 文本域 / 设置页 URL）；Plugin Check 干净包 **0 error / 0 warning**，PHPUnit 108/431、PHPCS 147/0、PHP lint 151/0、JS 7/0、版本一致；剩余 **6 项** |
 | 2026-12-09 15:58 +0800 | 1.11.1 | WordPress.org 合规整改：插件更名 **Admin Clean Kit**（slug / 文本域 / 设置页 slug / 包目录 / 主文件 / 语言包全部改为 `admin-clean-kit`，已核实 slug 未被占用）；删除 `chart.googleapis.com` 二维码外部 URL 与 TOTP 密钥拼接；健康检查通知改为仅设置页展示、可关闭并附诊断入口；readme 补 `== Privacy ==`、`1.11.1` Changelog / Upgrade Notice 并精简旧版本。Plugin Check **2 → 0 发现**（0 error / 0 warning），PHPUnit 108/431、PHPCS 147/0、PHP lint 151/0、版本一致性 1.11.1 通过；WPORG-001 剩余前置为 WP.org 账号、素材与人工审核；剩余 **6 项** |
 | 2026-12-09 14:51 +0800 | 1.11.0 | 任务清单按状态字段复核并推进：真实 WordPress 7.1.5 + SQLite 下完成 VERIFY-010（八 Tab / 7 section / 32 字段逐项保存回显 0 差异、1440px 与 390px 无横向溢出、语义 ID 与 ARIA 复验）与 VERIFY-009（锁定窗口 TTL 固定不续期、到期恢复登录、资料页启用/停用 2FA 均需验证码、错误码拒绝、正确码登录成功）；验证中发现并修复 FIX-I18N-001（`Access` / `Login` / `Access Settings` / `Login Settings` 缺 POT/PO 条目导致中文界面显示英文，补条目并重编译 MO）。三项归档至 `tasks-done.md §十七`；覆盖率实测 **29.53%（1166/3949）**；剩余 **6 项**（P0×0 / P1×3 / P2×3） |
 | 2026-12-09 14:50 +0800 | 1.11.0 | Plugin Check P0 清偿：文本域改为字面量 `'admin-kit-chan'`（21 文件 122 处，含 40 处 `$text_domain` 透传），删除冗余 `$translate` 闭包，`I18n` 透传方法就地 `phpcs:ignore`；错误日志改 `uploads/wpak-logs`、缓存 `uploads/wpak-cache` → 系统临时目录，写入不再落在插件目录或 `WP_CONTENT_DIR`，`uninstall.php` 清理新旧目录。Plugin Check **126 → 2 条**（0 ERROR / 2 WARNING，均为 `trademarked_term`），CI `plugin-check` job 移除 `continue-on-error` 转阻断；真实 WP 冒烟确认日志落在 `wp-content/uploads/wpak-logs`；PHPUnit 108/431、PHPCS 147/0、PHP lint 151/0；剩余 8 项 |
@@ -552,8 +552,8 @@
 | 2026-12-07 21:30 +08:00 | 1.10.0 | 新增设置页 Menu 菜单管理 Tab：顶级菜单拖拽/上移下移排序、顶级与子菜单显示隐藏、子菜单展开、受保护菜单、AJAX 保存/重置；后端增加定制前结构快照、按能力过滤、排序分隔符跟随与分组项补回；菜单前端/样式拆分；PHPUnit 72/329 全绿 |
 | 2026-12-07 20:45 +08:00 | 1.9.21 | 补齐登录页定制（Logo/背景/头部链接/标题/页脚/body class 六字段并接入登录钩子）；`wpak_get_settings()` 递归合并默认值；资源状态改读 `security.restrict_rest_api`；删除 `ResourcesManagementTasks` 假成功空实现与未使用的登录页 JS；分页 AJAX/Cron/REST 重定向防护 |
 | 2026-12-07 20:10 +08:00 | 1.9.21 | 补修：设置页 JS 嵌套字段选择器、密码字段 `value` 回显、首次保存时 `option_page` 未注册回退、`Secret_Key` 类常量、设置保存未知分组递归清洗；后台资源改用 `filemtime()` 版本；前台工具栏过滤仅在非后台注册；全仓 PHP lint 与 PHPUnit 67/285 再次全绿；生成标准上传包 `dist/admin-kit-chan-v1.9.21.zip`（120 个文件、175,406 字节、顶层 `admin-kit-chan/`） |
-| 2026-12-07 19:20 +08:00 | 1.9.21 | 修复插件列表名称空白（移除 `.mo` 空品牌名翻译并重编译）；修复 CSP、日志目录、CAPTCHA/REST 门控、管理员能力判断、仪表盘死按钮、工具栏钩子、数据库空值、字段 name、资源统计键、i18n 路径等缺陷；拆分 2 个超 200 行 CSS 并移除 BOM；`composer.lock` 入库、`archive/**` 标 `linguist-vendored`；版本同步至 1.9.21，PHP lint 通过、PHPUnit 67/285 全绿 |
-| 2026-12-07 18:00 +08:00 | 1.9.20 | 冗余清理：删除废弃版本脚本、未实现菜单树 JS、`Core_Settings`、legacy 加载器与无调用方法；`wpak-main.js` 精简为全局 AJAX 错误提示；清理 `tmp/`、PHPUnit 缓存与空目录；版本同步至 1.9.20，PHP lint 与 JS 语法检查通过 |
+| 2026-12-07 19:20 +08:00 | 1.9.21 | 修复插件列表名称空白（移除 `.mo` 空品牌名翻译并重编译）；修复 CSP、日志目录、CAPTCHA/REST 门控、管理员能力判断、仪表盘死按钮、工具栏钩子、数据库空值、字段 name、资源统计键、i18n 路径等缺陷；拆分 2 个超 200 行 CSS 并移除 BOM；`composer.lock` 入库、`archive/**` 标 `linguist-vendored`；版本同步 1.9.21，PHP lint 通过、PHPUnit 67/285 全绿 |
+| 2026-12-07 18:00 +08:00 | 1.9.20 | 冗余清理：删除废弃版本脚本、未实现菜单树 JS、`Core_Settings`、legacy 加载器与无调用方法；`wpak-main.js` 精简为全局 AJAX 错误提示；清理 `tmp/`、PHPUnit 缓存与空目录；版本同步 1.9.20，PHP lint 与 JS 语法检查通过 |
 | 2026-12-03 12:00 +08:00 | 1.9.19 | 归档本轮 4 项完成项（TASK-FEAT-008 / TASK-FEAT-007 / TASK-DOC-010A / TASK-DOC-014）：补齐 `permissions.restrict_specific_pages/restricted_pages` 字段、默认值、`admin_init` 钩子与页面 slug 归一化（支持 `tools.php` 等核心页）；移除原型未实现菜单树草图；仪表盘统计改骨架 + `wp_ajax_wpak_dashboard_stats`（nonce + 能力校验）异步填充；新增两份英文镜像。实测 lint 122/0、PHPUnit 67/285；PHPCS 基线 827/178；剩余 8 项因缺 WP 运行时/录制资源如实标注阻塞 |
 | 2026-12-02 12:00 +08:00 | 1.9.19 | 第二轮全量审查：诊断能力落地（第五 Tab + `Diagnostics_Health` 5 项自检 + 12h 报告缓存 + 严重程度过滤）；默认设置收敛单一来源并递归合并；修设置页 URL 404、JS `TypeError`、提交按钮禁用丢提交；6 处输入读取加固；原型对齐五 Tab/23 字段并补语义化 ID；函数桩/测试桩/设置 JS 拆分使 >200 行文件清零；全仓 `@version` 与插件版本 bump 至 1.9.19；本机 lint 119 文件 0 失败、PHPUnit 58/259 全绿、PHPCS 813 errors/176 warnings |
 | 2026-11-25 17:37:37 +08:00 | 1.9.18 | 补强使用说明、CHANGELOG 分组重排、项目记忆补齐；CI 基线落表，VERIFY-005 转进行中 |
@@ -587,7 +587,7 @@
 | 版本 | 3.1.1 |
 | 缺陷修复 | 文件缓存读取失败/空串回退默认值；缓存目录与盐值请求内静态缓存并可自动重建；登录用户名非标量守卫；菜单导入仅接受 6 个已知键；设置字段数组/对象值收敛为空串；日志清理全部控制字符；CAPTCHA 改用 `wp_login_url()`；递归消毒拒绝非标量；单选字段补齐 `fieldset` / `radio` / `label for` 语义 ID |
 | 拆分 | 4 个 >200 行文件拆为主类/主 trait + 任务 trait：缓存文件任务、设置菜单 Tab、登录尝试、迁移测试桩；非 vendor PHP 文件 **0 个**超过 200 行 |
-| 验证 | PHPUnit **130 tests / 496 assertions** 全绿；PHPCS **164 文件 0 error / 0 warning**；PHP lint **165 文件 0 失败**；覆盖率 **32.55%**（1348/4141，非阻断）；干净发布包 **134 文件**、Plugin Check **0/0**；真实 WordPress 7.1.5 设置页与 2FA 冒烟通过；CI run `48997420804` 11 job 全绿，Release `v3.1.1` 成功 |
+| 验证 | PHPUnit **130 tests / 496 assertions** 全绿；PHPCS **164 文件 0 error / 0 warning**；PHP lint **165 文件 0 失败**；覆盖率 **32.55%**（1348/4141，非阻断）；干净发布包 **134 文件**、Plugin Check **0/0**；真实 WordPress 7.1.5 设置页与 2FA 冒烟通过；CI `48997420804` 11 job 全绿，Release `v3.1.1` 成功 |
 | 文档 | `CHANGELOG.md`、`readme.txt`、`docs/tasks.md`、`docs/tasks-done.md` 同步；根 `VERSION` 提升至 3.1.1 并同步 174 个声明 |
 
 ---
@@ -602,7 +602,7 @@
 | 新增测试 | `CoverageSettingsTest`、`CoverageUserRolesTest`、`CoverageTwoFactorTest`、`CoverageAdminModulesTest`、`CoverageCacheTest`、`CoverageHelpersTest`、`CoverageErrorLoggerTest`；测试总数 **130 → 157**，断言 **496 → 714** |
 | 测试填充 | 新增 `bootstrap-polyfill-coverage*.php` 三件（设置页渲染、URL/文件系统、角色/计划任务/仪表盘小部件、`WP_Admin_Bar`），并让既有 polyfill 的 nonce / 权限 / 入队资源读取全局夹具 |
 | 门禁 | `.github/workflows/ci.yml` 覆盖率 job 移除 `continue-on-error`，阈值步骤改为 `exit $s` 并输出 `::error::` |
-| 验证 | 本地 Xdebug 实测 157 tests / 714 assertions 全绿；PHPCS 174 文件 0 error / 0 warning；PHP lint 179 文件 0 失败；CI run `49057319812` 11 job 全绿（含阻断后的 Coverage Gate） |
+| 验证 | 本地 Xdebug 实测 157 tests / 714 assertions 全绿；PHPCS 174 文件 0 error / 0 warning；PHP lint 179 文件 0 失败；CI `49057319812` 11 job 全绿（含阻断后的 Coverage Gate） |
 | 文档 | `docs/tasks.md` 移除 VERIFY-005 / TASK-DOC-012A 并更新基线数字，本段归档 |
 
 ---
@@ -623,7 +623,7 @@
 | 其它模块 | 诊断规则（关闭 REST 限制可检出 `rest_api_open`，恢复后消失）；角色创建/更新/复制/删除；TOTP 6 位码校验；i18n `zh_CN`；File_Logger 写入 uploads；前台首页/搜索/post/page/分类 200、不存在页面 404 |
 | 修复 1 | `ResourcesOptimizationTasks::remove_head_action()`：循环探测 `has_action()` 的真实优先级并逐个 `remove_action()`；解决 WP 7.x 在优先级 4 与 10 重复注册 `wp_oembed_add_discovery_links`、默认 priority 10 移除无效的问题 |
 | 修复 2 | `MenuCustomizerTreeOrderTasks::register_core_menu_order()` / `filter_core_menu_order()`：注册 `custom_menu_order` 与 `menu_order` 过滤器，解决 `wp-admin/includes/menu.php` 的 `sort_menu()` 覆盖已保存顺序的问题 |
-| 验证 | PHPUnit **160 tests / 720 assertions** 全绿；覆盖率 **73.03%**（3046/4171 statements）；PHPCS **174 文件 0 error / 0 warning**；修改文件 PHP lint 通过；CI run `49080014411` **11 个 job 全绿** |
+| 验证 | PHPUnit **160 tests / 720 assertions** 全绿；覆盖率 **73.03%**（3046/4171 statements）；PHPCS **174 文件 0 error / 0 warning**；修改文件 PHP lint 通过；CI `49080014411` **11 个 job 全绿** |
 | 文档 | `CHANGELOG.md` `[Unreleased]` 记录两处修复与真机验证；`docs/tasks.md` 更新基线数字并归档本项 |
 
 ---
@@ -747,5 +747,5 @@
 | 门禁 | PHPUnit **185 tests / 1509 assertions**（+4 例）、PHPCS **196 文件 0 error / 0 warning**、PHP lint **197 文件 0 失败**、版本一致性 `VERSION=3.2.4`（`version-sync --write` 同步 197 文件）、干净发布包 Plugin Check **0 error** |
 | 真机压测（`.tmp/big-runtime`，SQLite） | 10000 条过期缓存清理 **17049 ms → 934 ms**（0.09 ms/条，约 18 倍）；`clear('database')` 清空 10000 条 **798 ms**（0.08 ms/条，旧实现按 1.53 ms/条折算约 15 s）；两次清理后残留均为 **0 条**，10 万条上限问题随批次上限上调解决 |
 | 任务流转 | `docs/tasks.md` 保留未完成项 **2 项**（WPORG-001、B-T015）不变；OPT-P2 从 VERIFY-008 的后续建议转为已实施 |
-| 发布 | 提交 `d72f0f2`（perf）+ `e918921`（chore release）→ CI run [50629642080](https://github.com/sutchan/Admin-Kit/actions/runs/50629642080) 全绿 → Release run [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854) 成功，`v3.2.4` 资产 `admin-kit-v3.2.4.zip`（287372 字节），反查含 `delete_cache_option_names()`、`option_id > %d` 游标、`CACHE_CLEANUP_BATCH_LIMIT` 与 `Stable tag: 3.2.4` |
+| 发布 | 提交 `d72f0f2`（perf）+ `e918921`（chore release）→ CI [50629642080](https://github.com/sutchan/Admin-Kit/actions/runs/50629642080) 全绿 → Release [50629802854](https://github.com/sutchan/Admin-Kit/actions/runs/50629802854) 成功，`v3.2.4` 资产 `admin-kit-v3.2.4.zip`（287372 字节），反查含 `delete_cache_option_names()`、`option_id > %d` 游标、`CACHE_CLEANUP_BATCH_LIMIT` 与 `Stable tag: 3.2.4` |
 *归档文件，只读；如需恢复某项请移回 `docs/tasks.md`。*

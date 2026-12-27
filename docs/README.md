@@ -112,11 +112,11 @@
 
 ## 5. 文档更新同步清单
 
-修改代码后，按下表检查文档是否需同步（详见 `.github/CONTRIBUTING.md` §9.2）：
+修改代码后，按下表检查文档是否需同步（见 `.github/CONTRIBUTING.md` §9.2）：
 
 | 变更类型 | 必须更新的文档 |
 |----------|----------------|
-| 版本号变化 | 只改根 `VERSION`，运行 `php tools/version/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；详见 [`version-management.md`](version-management.md) |
+| 版本号变化 | 只改根 `VERSION`，运行 `php tools/version/version-sync.php --write`；派生插件头/常量、`readme.txt`、`README.md`/`README.en.md`、语言文件头、`@version`、治理文档适用基线；`CHANGELOG.md` 人工补版本小节；见 [`version-management.md`](version-management.md) |
 | 新增/变更英文镜像 | 对应中文原文的 `.en.md` 文件（含「适用基线」头与文末版本控制表）；新增中文文档时同步登记英文镜像状态（未翻译须在本文 §1.2 明确标注） |
 | 目录结构变化 | `.github/CONTRIBUTING.md` §2、`DEVELOPMENT.md`、`AGENTS.md` §2、本文 §1、`AdminKit/includes/modules/README.md` |
 | 新增/修改公开 API | `CHANGELOG.md`、对应 `docs/specs/<功能>/spec.md` |
@@ -148,7 +148,7 @@
 
 1. 新增功能或破坏性变更：在 `docs/changes/<变更名>/` 创建 `proposal.md`、`tasks.md`，必要时补 `design.md` 与 `specs/` 增量。
 2. 提案确认后，将稳定内容写入或更新 `docs/specs/<功能>/`；实施代码变更并执行 [`.github/CONTRIBUTING.md §7`](../.github/CONTRIBUTING.md) 自检清单。
-3. 功能变化写入根 `CHANGELOG.md`；纯文档变更不提升插件版本，仅记入 `[Unreleased]`。
+3. 功能变化写入根 `CHANGELOG.md`；纯文档不升版本，仅记入 `[Unreleased]`。
 4. 提案完成后移出 `docs/changes/`（历史归档已清理），不留在提案目录。
 
 ### 6.3 提交前检查
@@ -179,8 +179,8 @@
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
 | 1.14 | 3.3.2 | 2026-12-24 | Tanox | 登记 `docs/wiki/` 六页英文镜像（`*.en.md`）与 `tools/quality/check-source-lines.php` 源码行数门禁（纯文档/工具变更，不 bump 插件版本） |
-| 1.13 | 3.3.2 | 2026-12-23 | Tanox | 冗余清理：移除无引用资源、过时文档与只读历史归档，同步修正索引与归档约定（纯文档变更，不 bump 插件版本） |
-| 1.12 | 2.0.0 | 2026-12-11 | Tanox | 明确 `tasks-done.md` 同时归档已完成任务与历史进度日志，主清单不得保留历史进度段（纯文档变更，不 bump 插件版本） |
+| 1.13 | 3.3.2 | 2026-12-23 | Tanox | 冗余清理：移除无引用资源、过时文档与只读历史归档，修正索引与归档约定（纯文档，不 bump 版本） |
+| 1.12 | 2.0.0 | 2026-12-11 | Tanox | 明确 `tasks-done.md` 同时归档已完成任务与历史进度日志，主清单不得保留历史进度段（纯文档，不 bump 版本） |
 | 1.11 | 2.0.0 | 2026-12-10 | Tanox | `plugin-submission-guide.md` 升至 1.5：2.0.0 干净包补回迁移层 `rename()` 与 `wpca_update_settings` 兼容桥的就地忽略后回到 0 ERROR / 0 WARNING，`Tested up to` 实测升至 7.2；§8 补齐 2.0.0 的文档版本行 |
 | 1.10 | 1.11.2 | 2026-12-10 | Tanox | 插件再次更名 `Admin Kit` / `admin-kit`；现行文档、版本声明与语言包全面同步，Plugin Check 干净包 0 发现 |
 | 1.9 | 1.11.1 | 2026-12-09 | Tanox | 插件更名 `Admin Clean Kit` / `admin-clean-kit`：`plugin-submission-guide.md` 升至 1.3（命名政策改为已完成、Plugin Check 0 发现），现行文档同步新名称与基线（108/431、147/0、151/0） |

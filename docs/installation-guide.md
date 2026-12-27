@@ -139,7 +139,7 @@ sequenceDiagram
 | 默认配置 | 读取 `admin_kit_settings` 选项 | 含 §4.2 的 8 组、共 32 个默认字段；已有值未被覆盖 |
 | 设置页渲染 | 打开设置页并用浏览器检查语义 ID | 九个 Tab 可见；`admin-kit-settings-tabs` / `admin-kit-tab-*` 存在；样式脚本由 `assets/` 加载 |
 | AJAX 写操作 | 浏览器保存菜单定制设置 | 返回 `success:true`；`admin_kit_menu_customizer_settings` 更新 |
-| 安全检查 | 未登录请求 AJAX；无 `_wpnonce` 请求 | 均被拒绝；nonce 动作串为 `admin_kit_ajax_nonce`，能力为 `manage_options`；详见 [`API接口文档`](api-interface.md) |
+| 安全检查 | 未登录请求 AJAX；无 `_wpnonce` 请求 | 均被拒绝；nonce 动作串为 `admin_kit_ajax_nonce`，能力为 `manage_options`；见 [`API接口文档`](api-interface.md) |
 | 缓存行为 | `Cache::set/get/clear` 三种后端各写读一次 | 值一致；过期项被清理；文件缓存为 JSON 且位于 `uploads/admin-kit-cache/` |
 | 诊断检查 | 打开 Diagnostics Tab | 6 项检查（见用户指南 §6.5）与 12 小时报告缓存可见 |
 | 卸载清理 | 在测试站删除插件后查 options/usermeta | `admin_kit_%` 键被删除；cron 事件、缓存目录与日志目录内容被清理 |
@@ -158,7 +158,7 @@ sequenceDiagram
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
 | 1.4 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `admin_kit_client_ip` 过滤器（纯文档变更） |
-| 1.3 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
+| 1.3 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档，不 bump 版本） |
 | 1.2 | 1.10.7 | 2026-12-09 | Tanox | 版本示例改 1.10.7；补齐 WP-CLI 安装与 32 字段默认设置；修正 GD、权限键、缓存 TTL、卸载清理与验证基线；删除数据库备份承诺 |
 | 1.1 | 1.9.18 | 2026-11-25 | Tanox | 修正文件缓存目录为 `uploads/admin-kit-cache`（与 OPT-007 一致）；标注两个非阻塞 CI 门禁 |
 | 1.0 | 1.9.17 | 2026-11-25 | Tanox | 首版：依赖清单、安装配置、多环境、验证与升级/卸载 |

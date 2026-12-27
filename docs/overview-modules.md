@@ -93,7 +93,7 @@ flowchart LR
 
 - `Permissions::init()`（`modules/admin/classes/class-admin-kit-permissions.php`）按设置开关注册钩子：`permissions.restrict_features` 开启时挂 `user_has_cap`，`filter_user_capabilities()` 对不具备 `manage_options` 的用户移除插件、主题与导入导出能力（默认关闭，不产生钩子开销）。
 - `Permissions_Checker::has_feature_permission()` 计算某功能点是否允许；`Permissions_Restrict::restrict_admin_access()` / `restrict_specific_admin_pages()` 限制后台访问（同目录）。
-- 用户侧能力要求：所有设置写操作均要求 `manage_options`；详见 [`user-guide.md`](user-guide.md) 角色表。
+- 用户侧能力要求：所有设置写操作均要求 `manage_options`；见 [`user-guide.md`](user-guide.md) 角色表。
 
 ### 4.2 自定义角色
 
@@ -211,7 +211,7 @@ flowchart TD
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
 | 1.6 | 2.0.1 | 2026-12-11 | Tanox | 同步 2.0.1：设置字段 33 个（常规新增「显示仪表盘小部件」开关），登录锁定 IP 支持 `admin_kit_client_ip` 过滤器（纯文档变更） |
-| 1.5 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档变更，不 bump 插件版本） |
+| 1.5 | 1.11.2 | 2026-12-10 | Tanox | 同步 1.11.2 现行基线（Admin Kit / admin-kit、108/431、147/0、151/0、Plugin Check 0 发现），修正过期事实（纯文档，不 bump 版本） |
 | 1.4 | 1.10.7 | 2026-12-09 | Tanox | 修正规范链接至 `.github/CONTRIBUTING.md`；同步 6 Tab/32 字段/5 section、5 AJAX/6 诊断与 12h 报告、无数据库备份/无 CSP、GD 缺失行为与 2FA meta、Core::init 直接装配、1.11.0 验证基线（纯文档变更，不 bump 版本） |
 | 1.3 | 1.10.0 | 2026-12-07 | Tanox | 新增设置页 Menu Tab、菜单结构快照/受保护项，更新菜单定制器数据流与能力说明 |
 | 1.2 | 1.9.19 | 2026-12-02 | Tanox | 设置中心改为五 Tab / 23 字段；新增 `Diagnostics_Health` 自检与告警链路说明；登记菜单树 UI（TASK-FEAT-007）与页面级权限（TASK-FEAT-008）缺口 |

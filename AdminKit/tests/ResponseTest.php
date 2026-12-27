@@ -59,4 +59,41 @@ class ResponseTest extends TestCase {
         $this->assertSame( 'Denied', $GLOBALS['admin_kit_test_json']['message'] );
         $this->assertSame( array(), $GLOBALS['admin_kit_test_json']['data'] );
     }
+
+    /**
+     * @return void
+     */
+    public function test_verify_request_rejects_invalid_nonce(): void {
+        $GLOBALS['admin_kit_test_nonce_valid'] = false;
+        $GLOBALS['admin_kit_test_can']         = true;
+        $_POST['_wpnonce']                     = 'bad';
+
+        $this->assertFalse( Response::verify_request() );
+        $this->assertSame( 1007, $GLOBALS['admin_kit_test_json']['error_code'] );
+    }
+
+    /**
+     * @return void
+     */
+    public function test_verify_request_rejects_missing_capability(): void {
+        $GLOBALS['admin_kit_test_nonce_valid'] = true;
+        $GLOBALS['admin_kit_test_can']         = false;
+        $_POST['_wpnonce']                     = 'good';
+
+        $this->assertFalse( Response::verify_request() );
+        $this->assertSame( 1002, $GLOBALS['admin_kit_test_json']['error_code'] );
+    }
+
+    /**
+     * @return void
+     */
+    public function test_verify_request_accepts_authorized_request(): void {
+        $GLOBALS['admin_kit_test_nonce_valid']     = true;
+        $GLOBALS['admin_kit_test_can']             = true;
+        $GLOBALS['admin_kit_test_last_capability'] = null;
+        $_POST['_wpnonce']                         = 'good';
+
+        $this->assertTrue( Response::verify_request( false ) );
+        $this->assertSame( 'manage_options', $GLOBALS['admin_kit_test_last_capability'] );
+    }
 }

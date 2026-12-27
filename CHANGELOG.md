@@ -25,6 +25,10 @@
 
 - docs(api): 合并重叠的 API / 规范文档，收敛为单一权威源——`docs/api-interface.md` + `docs/openapi.yaml` 为现行 HTTP 契约；`docs/specs/api/spec.md` 由 799 行压缩为 147 行设计层合并摘要（22 个全局函数与 15 个模块类方法改为签名表，9 个设计阶段 action、Schema、Settings.config、R4、示例与版本历史全部保留）；`docs/api-reference.md` / `api-reference.en.md` 移除与 `api-interface.md` 重复的 AJAX 请求/响应示例段，改为速查摘要并指向权威契约；同步 `docs/README.md` / `docs/README.en.md` 索引说明。五份文档合计 1370 → 260 行，API 标识符与相对链接校验 0 丢失、0 断链。纯文档变更不升版本。
 
+- refactor(ajax): 抽取公共 AJAX 守卫 `AdminKit\AJAX\Response::verify_request()`，消除菜单定制器、仪表盘统计、Admin UI 工具栏与 Metabox 四处重复的 nonce/capability 校验；`use_settings_capability` 参数区分可配置设置页能力与固定 `manage_options`，错误码 1007 / 1002 与响应文案不变；新增 `ResponseTest` 3 例。验收：version-sync 3.3.2、源码行数 175 文件 0 超限、PHP lint、PHPCS 199/199、PHPUnit 195 tests / 1535 assertions 全通过。纯内部重构不升版本。
+
+- chore(config): 移除过期配置条目——`.gitignore` 中已删除文件 `docs/审计报告_20260808.md` 的否定规则及失效注释路径（改为 `docs/temporary-files.md`）、`.gitattributes` 中根目录不存在的 `CONTRIBUTING.md export-ignore`；清理 `.tmp/` 会话审计脚本。依赖与发布包内容不变，不升版本。
+
 ## [3.3.2] - 2026-12-23
 
 ### 文档（Docs）

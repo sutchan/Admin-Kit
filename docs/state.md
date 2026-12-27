@@ -32,8 +32,9 @@
 | 全功能与 UI 实测、两处缺陷修复 | 3.2.5（2026-12-22） | WordPress 7.1.5 + SQLite 真机全功能探针 22 项（服务端）+ 浏览器 UI 实测：9 Tab / 字段 / AJAX 保存 / 登录页 / head 精简均正常；实测发现并修复两处缺陷——缓存批量 `DELETE` 未失效 `alloptions`（修复后探针 22/22）、工具栏 `#` 占位 URL 的 `type="url"` 阻断整表提交 | 已完成 |
 | 破坏性操作二次确认机制 | 3.3.0（2026-12-22） | 为菜单重置、隐藏全部、自定义菜单项/工具栏节点删除、管理员重置他人 2FA 增加原生 confirm 警告；独立不可逆 action（重置/导入/2FA）服务端强制 `admin_kit_confirm` / `admin_kit_two_factor_confirm` 校验，取消或缺参不执行；浏览器 CDP 实测 6 类操作取消/确认分支全部符合预期 | 已完成 |
 | 冗余注释清理与 PHPCS 注释规则放宽 | 2026-12-24（不升版本，记 `CHANGELOG [Unreleased]`） | 93 个 PHP 文件删除 882 行（442 行模板摘要 + 440 行多余空行）、精简 447 行 `@param ... 参数说明.` 占位；`AdminKit/phpcs.xml.dist` 排除 `Generic.Commenting.DocComment.MissingShort` 与 `Squiz.Commenting.FunctionComment.MissingParamComment`，保留 `Generic.Commenting.DocComment.Empty` 防空 docblock；验收通过 | 已完成 |
+| 文档精简、API 规范合并与冗余代码/配置清理 | 2026-12-28（不升版本，记 `CHANGELOG [Unreleased]`） | 全量措辞精简（事实零丢失）；API 文档 1370 → 260 行收敛为单一权威源；抽取 `Response::verify_request()` 消除 4 处重复 AJAX 守卫；移除 `.gitignore` / `.gitattributes` 过期条目；全仓审计确认 186 个全局函数 0 未调用、资产与存根均有引用 | 已完成 |
 
-**质量基线（3.3.2，2026-12-24 实测；沿用 3.3.1 门禁）**：PHPUnit **192 tests / 1529 assertions**（含破坏性确认 5 例）、PHPCS **197 文件 0 error / 0 warning**（已放宽两条注释占位规则）、PHP lint **201 文件 0 失败**、版本一致（`VERSION`=3.3.2）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**、Readme Validator **0 error / 0 warning / 1 note**（仅 donate link）。
+**质量基线（3.3.2，2026-12-28 实测；沿用 3.3.1 门禁）**：PHPUnit **195 tests / 1535 assertions**（含破坏性确认 5 例与 AJAX 守卫 3 例）、PHPCS **199 文件 0 error / 0 warning**（已放宽两条注释占位规则）、PHP lint **201 文件 0 失败**、源码行数 **175 文件 0 超限**、版本一致（`VERSION`=3.3.2）、语言包 POT/PO/MO **319 条**一致且 100% 已翻译、覆盖率 **71.80%**（3583/4990 statements，3.2.0 基线，CI 阻断门禁 70%）、干净发布包 Plugin Check **0 error**、Readme Validator **0 error / 0 warning / 1 note**（仅 donate link）。
 
 ## 2. 进行中事项
 

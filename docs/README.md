@@ -1,6 +1,6 @@
 # 文档索引与编写约定
 
-> **适用基线**：3.3.2　|　**更新日期**：2026-12-18
+> **适用基线**：3.3.2　|　**更新日期**：2026-12-24
 > 本文是 `docs/` 目录的索引与文档元规范。开发规范（编码、命名、提交、分支、审查）以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为唯一权威来源，本文不重复其条文；原根目录 `CONTRIBUTING.md` 已删除，不再恢复或引用。
 > 每份现行文档均含目录、适用基线、状态与文末版本控制表；历史快照除外。版本以根 `VERSION` 为唯一来源，纯文档变更只记入根 `CHANGELOG.md [Unreleased]`，不提升插件版本。
 
@@ -47,7 +47,7 @@
 | [`plugin-submission-guide.md`](plugin-submission-guide.md) | WordPress.org 提交包口径与 `export-ignore` 缺口、`readme.txt` 元数据规则、命名政策、Plugin Check 基线与处置分级、提交清单 | 权威（英文镜像未翻译） |
 | [`temporary-files.md`](temporary-files.md) | 仓库临时文件目录、命名与清理约定 | 快速参考 |
 | [`seo-geo.md`](seo-geo.md) | GitHub 仓库 SEO/GEO 基线、关键词策略、结构化内容、检查方法与效果评估 | 现行文档 |
-| [`wiki/`](wiki/) | GitHub Wiki 页面内容源（首页、安装、配置、FAQ、故障排除） | Wiki 内容源 |
+| [`wiki/`](wiki/) | GitHub Wiki 页面内容源（首页、安装、配置、FAQ、故障排除，含 `.en.md` 英文镜像） | Wiki 内容源（中/英） |
 
 ### 1.3 其它目录
 
@@ -178,6 +178,7 @@
 
 | 文档版本 | 适用插件版本 | 日期 | 维护人 | 变更摘要 |
 |----------|--------------|------|--------|----------|
+| 1.14 | 3.3.2 | 2026-12-24 | Tanox | 登记 `docs/wiki/` 六页英文镜像（`*.en.md`）与 `tools/quality/check-source-lines.php` 源码行数门禁（纯文档/工具变更，不 bump 插件版本） |
 | 1.13 | 3.3.2 | 2026-12-23 | Tanox | 冗余清理：移除无引用资源、过时文档与只读历史归档，同步修正索引与归档约定（纯文档变更，不 bump 插件版本） |
 | 1.12 | 2.0.0 | 2026-12-11 | Tanox | 明确 `tasks-done.md` 同时归档已完成任务与历史进度日志，主清单不得保留历史进度段（纯文档变更，不 bump 插件版本） |
 | 1.11 | 2.0.0 | 2026-12-10 | Tanox | `plugin-submission-guide.md` 升至 1.5：2.0.0 干净包补回迁移层 `rename()` 与 `wpca_update_settings` 兼容桥的就地忽略后回到 0 ERROR / 0 WARNING，`Tested up to` 实测升至 7.2；§8 补齐 2.0.0 的文档版本行 |

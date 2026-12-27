@@ -188,9 +188,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ### 4.5 单文件行数与拆分范式
 
-- **单个 PHP 源文件不得超过 200 行**（含注释与空行）。超出必须拆分；2.0.0 治理基线为 **0 个超限文件、0 个登记排除项**。
+- **单个源文件不得超过 200 行**（含注释与空行）。超出必须拆分；2.0.0 治理基线为 **0 个超限文件、0 个登记排除项**，CI `source-lines` job 为阻塞门禁。
 - 历史排除项（函数桩、引导主文件、测试桩）已通过拆分或压缩达标，不再作为例外；新增排除项须在 `docs/tasks.md` 显式登记，但当前不得新增。
-- 统计口径：按文件**实际行数**（换行符计数，含注释与空行）统计，覆盖 `AdminKit/` 与 `tools/` 下全部 `.php`（含 `tests/`），排除 `vendor/`。
+- 统计口径：按文件**实际行数**（换行符计数，含注释与空行）统计，覆盖仓库全部非测试源码（`.php` / `.js` / `.mjs` / `.cjs` / `.ts` / `.tsx` / `.jsx` / `.css` / `.py` / `.go` / `.java` / `.dart`），排除 `tests/`、`vendor/`、`node_modules/`、`.tmp/` 与构建产物（`dist/` / `build/` / `coverage/` / `reports/`）。本地校验：`php tools/quality/check-source-lines.php`（与 CI 同源）。
 - 标准拆分：主类 `require_once` 引入 trait 文件 + `use XxxTasks;`，公开 API（单例与方法签名）保持不变。
 
 ```php
@@ -256,7 +256,7 @@ class Dashboard {
 - [ ] `composer phpcs` 无新增错误（2.0.0 基线 151 文件 0 违规）
 - [ ] 全量 PHP 语法检查：`find AdminKit tools -name '*.php' -print0 | xargs -0 -n1 php -l`（2.0.0 基线 155 文件 0 失败，排除 `vendor/`）
 - [ ] JS 语法检查：`node --check`（2.0.0 基线 6 文件 0 失败）
-- [ ] 新增/修改的 PHP 文件 ≤ 200 行（当前登记排除项为 0）
+- [ ] 新增/修改的源码文件 ≤ 200 行：`php tools/quality/check-source-lines.php`（当前登记排除项为 0）
 - [ ] 所有新公开方法、类、trait 有 PHPDoc；文件头 `@version` 已更新
 - [ ] 写操作具备 nonce + capability 双校验；输出已转义；SQL 已 `prepare`
 - [ ] 文本域使用字面量 `'admin-kit'`（Plugin Check 不接受变量/常量透传；确需包装时在调用处 `phpcs:ignore` 并注明理由）
@@ -268,8 +268,8 @@ class Dashboard {
 
 1. 从 `main` 创建短分支，按 §5 提交。
 2. 推送分支并创建 PR，**标题遵循 `<type>: <描述>`**，填写 `.github/PULL_REQUEST_TEMPLATE.md`（变更总结、动机、类型、测试说明）。
-3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 8.1）、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
-   > `phpcs` 与 `plugin-check` 均为阻塞门禁（2.0.0 本地 PHPCS 151 文件 0 违规、Plugin Check 0 ERROR）；`coverage` 仍为非阻塞基线（29.78%），达标后再转阻塞。
+3. CI 自动运行 `.github/workflows/ci.yml`：`php-lint`（PHP 7.4/8.1）、`source-lines`、`version-consistency`、`phpcs`、`phpunit`（PHP 7.4/8.0/8.1/8.2/8.3 矩阵）、`coverage`、`plugin-check`；`main` 上全部 job 成功后由 `.github/workflows/release.yml` 自动发布 Release（见 §9.4）。
+   > `source-lines`、`version-consistency`、`phpcs` 与 `plugin-check` 均为阻塞门禁（当前本地 175 个非测试源码 0 超限、PHPCS 199/199、Plugin Check 0 ERROR）；`coverage` 仍为非阻塞基线（29.78%），达标后再转阻塞。
 4. 审查者核对 §7.1 清单，重点关注：公开 API 兼容性、安全基线、与 `docs/specs/` 对应功能规范的一致性、文档同步。
 5. 至少一名维护者批准后合并到 `main`；合并后删除来源分支并 `git push origin main`（若为直推则跳过 PR 步骤）。
 6. 功能变更需在 `CHANGELOG.md` 追加条目；破坏性变更须同步 `docs/` 规范并提升 MAJOR。

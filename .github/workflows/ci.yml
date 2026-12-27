@@ -31,6 +31,20 @@ jobs:
           done < <( find AdminKit -type f -name '*.php' -print0 )
           exit $status
 
+  source-lines:
+    name: Source File Line Limit (<= 200)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+      - name: Verify source line counts
+        # Blocking gate: CONTRIBUTING §4.5 requires <= 200 lines per source file.
+        run: php tools/quality/check-source-lines.php
+
   version-consistency:
     name: Version Consistency
     runs-on: ubuntu-latest

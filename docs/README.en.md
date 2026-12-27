@@ -1,6 +1,6 @@
 # Documentation Index and Writing Conventions (English)
 
-> **Applies to**: 3.3.2  |  **Last updated**: 2026-12-11  |  **Status**: Meta standard
+> **Applies to**: 3.3.2  |  **Last updated**: 2026-12-24  |  **Status**: Meta standard
 > This is the English mirror of [`README.md`](README.md), the index and metadata standard for the `docs/` directory. Development standards (coding, naming, commits, branching, review) live **solely** in [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md); this document does not duplicate them. The former root `CONTRIBUTING.md` has been removed and must not be restored or referenced.
 > Every current document carries a table of contents, an applicable baseline, a status label and a version-control table at the end; historical snapshots are the only exception. The version comes solely from the root `VERSION`; documentation-only changes go to the root `CHANGELOG.md [Unreleased]` and never bump the plugin version.
 > The Simplified Chinese originals remain the **authoritative** source. When the two diverge, the Chinese version wins; English mirrors must be updated in the same change that touches the Chinese original.
@@ -44,7 +44,7 @@
 | [`test-plan.md`](test-plan.md) | Full test strategy: scope, layers, environment and tooling, functional/compatibility/security/performance, boundaries, acceptance, defects and regression, case organization and reporting | Authoritative |
 | [`temporary-files.md`](temporary-files.md) | Temporary-file directory, naming and cleanup conventions | Quick reference — ZH only |
 | [`seo-geo.md`](seo-geo.md) | GitHub repository SEO/GEO baseline, keywords, structured content, checks and impact evaluation | Current |
-| [`wiki/`](wiki/) | GitHub Wiki content source (Home / Installation / Configuration / FAQ / Troubleshooting) | Wiki content source |
+| [`wiki/`](wiki/) | GitHub Wiki content source (Home / Installation / Configuration / FAQ / Troubleshooting, with `.en.md` English mirrors) | Wiki content source (ZH / EN) |
 
 ### 1.3 Other Directories
 
@@ -174,6 +174,7 @@ After changing code, check whether documentation needs syncing using the table b
 
 | Document version | Applies to plugin version | Date | Maintainer | Summary |
 |------------------|---------------------------|------|------------|---------|
+| 1.7 | 3.3.2 | 2026-12-24 | Tanox | Registered the six `.en.md` English Wiki mirrors under `docs/wiki/` and the `tools/quality/check-source-lines.php` source line-limit gate (documentation/tooling only, no version bump); corresponds to Chinese original 1.14 |
 | 1.6 | 2.0.0 | 2026-12-11 | Tanox | Clarified that `tasks-done.md` archives both completed tasks and historical progress logs, and that the main list must not retain a historical progress-log section (documentation-only, no version bump) |
 | 1.5 | 2.0.0 | 2026-12-10 | Tanox | `plugin-submission-guide.md`（Plugin Submission Guidelines）raised to 1.5: restored the inline ignores for the migration-layer `rename()` and the `wpca_update_settings` compatibility bridge, bringing the packaged plugin back to 0 ERROR / 0 WARNING; `Tested up to` raised to 7.2 after testing; documentation-only, no version bump |
 | 1.4 | 1.11.2 | 2026-12-10 | Tanox | Synced to the 2.0.0 baseline (Admin Kit / admin-kit, 108/431, 147/0, 151/0, Plugin Check 0 findings); documentation-only, no version bump |

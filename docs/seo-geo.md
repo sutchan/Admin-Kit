@@ -1,6 +1,6 @@
 # GitHub 仓库 SEO/GEO 优化说明
 
-> **适用基线**：3.3.2　|　**更新日期**：2026-12-12　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
+> **适用基线**：3.3.2　|　**更新日期**：2026-12-24　|　**状态**：进行中（Wiki 首页初始化待 GitHub 网页端）
 
 本文记录 `sutchan/Admin-Kit` 仓库页面的搜索引擎优化（SEO）与生成式引擎优化（GEO）基线、实际改动、验收口径和可重复执行的检查方法。
 > §2–§5、§8 中标注 2026-12-07 的观测值是当时的历史快照，不追溯改写；当前版本以根 `VERSION` 与 `CHANGELOG.md` 为准，开发规范以 [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) 为准。
@@ -48,7 +48,7 @@
 | 最新 Release | body 更新为约 948 字符的结构化说明：安装、版本变更、升级注意、验证与完整变更链接 | GitHub API releases |
 | Release 工作流 | 从 `CHANGELOG.md` 提取当前版本段落，生成结构化 notes；不再只靠 `--generate-notes` | `.github/workflows/release.yml` |
 | GEO 文件 | 新增 `llms.txt`、`CITATION.cff`、`docs/seo-geo.md`、`tools/seo/repo-seo-check.py` 与 `tools/seo/repo_seo_lib.py` | 本地文件 + 检查脚本 |
-| Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明 | 本地文件 |
+| Wiki 内容源 | `docs/wiki/` 提供 Home、Installation、Configuration、FAQ、Troubleshooting 与发布说明（中英双语，英文为 `.en.md` 镜像） | 本地文件 |
 | 社区健康文件 | 历史快照：2026-12-07 同步到 1.10.1；当前已同步到 2.0.0，`.github/SECURITY.md` 支持表为 1.11.x | `git diff` / `.github/` 文件头 |
 
 > **2026-12-11 复核**：README 重构后仍为 16 个二级章节（目录、项目简介、为什么选择 Admin Kit、项目速览、核心功能、安装、快速上手、使用示例、升级与迁移、兼容性与边界、FAQ、开发者文档、安全与隐私、链接、许可证、AI 摘要）。本次修正登录能力入口归属（验证码与登录页定制在「登录」，失败锁定在「访问控制」，两步验证开关在「安全」），补充设置页签字段表、2.0.0 升级迁移说明与本地校验命令，并把单段 AI 摘要改为结构化事实块；`README_SECTIONS` 与 `README_KEYWORDS` 检查项全部保留。
@@ -184,7 +184,7 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | Release 说明 | 25 字符 | 约 948 字符 | ≥ 200 字符且包含安装/升级信息 |
 | GEO 文件 | 0 | `llms.txt`、`CITATION.cff`、SEO 文档、检查脚本 | 均可被检查脚本验证 |
 | 社交预览 | 默认图 | 已上传并验证：`og:image` 1280×640，SHA256 `FB88E4CC260B…` | `og:image` 指向自定义图 |
-| Wiki 内容 | 空 | 本地 6 个源页面 | 推送到 GitHub Wiki |
+| Wiki 内容 | 空 | 本地 6 页中英双语源文件（12 个文件） | 推送到 GitHub Wiki |
 
 说明：GitHub 不提供搜索展示量或关键词排名 API；搜索排名受账号、地区、时间与平台排序策略影响。上述方法用于验证“是否被索引与能否被正确理解”，不能替代第三方 SEO 排名工具。
 
@@ -211,3 +211,4 @@ GitHub 没有公开 social preview 上传 API。需打开 `https://github.com/su
 | `docs/seo-geo.md` | 1.11.2 | 记录 GitHub 仓库改名 `Admin-Kit`、About/Homepage/Topics 更新与仓库内链接同步 |
 | `README.md` / `README.en.md` | 2.0.0 | 2026-12-11 重构为「问题 → 能力 → 验证」结构：新增「为什么选择」、设置页签字段表、升级与迁移、可复制的本地校验命令与结构化 AI 事实块；修正登录能力入口归属 |
 | `README.md` / `README.en.md` / `llms.txt` | 3.0.0 | 2026-12-12 校正字段数、前缀统一版本、2.0.0 改名对象与破坏性版本指向；补充默认开启/关闭、不做什么、版本线迁移表与升级后数据保留说明 |
+| `docs/seo-geo.md` / `docs/wiki/*.en.md` | 3.3.2 | 2026-12-24 补齐 Wiki 六页英文镜像并同步内容源口径（双语页面，纯文档变更，不 bump 插件版本） |

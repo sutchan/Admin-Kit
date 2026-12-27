@@ -1,50 +1,28 @@
-# Admin Kit API 文档
+# Admin Kit API 文档（设计层合并版）
 
 > **状态**：历史/设计层规范（1.8.5 基线）　|　**适用基线**：2.0.0　|　**更新日期**：2026-12-10
-> **历史/设计层规格提示**：本文记录当时需求，不代表当前运行期；当前实现以 `AdminKit/includes/modules/` 为准，机器可读接口契约以 [`docs/openapi.yaml`](../../openapi.yaml) 为准。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前对外接口仅为 5 个 AJAX action。
+> **历史/设计层规格提示**：本文记录当时需求，不代表当前运行期；当前实现以 `AdminKit/includes/modules/` 为准，现行 HTTP 权威契约见 [`docs/api-interface.md`](../../api-interface.md) 与 [`docs/openapi.yaml`](../../openapi.yaml)，速查见 [`docs/api-reference.md`](../../api-reference.md)。数据库备份、恢复、表优化与自定义 REST 路由均未实现；当前对外接口仅为 5 个 AJAX action。
 > 本文描述 API 设计约定，**运行期实际端点以 `AdminKit/includes/ajax/` 与 `Module_Loader` 注册清单为准**（部分设计中的 `Gateway_Base`/`Module_*` 骨架类未落地）。
 > 版本历史以根 `CHANGELOG.md` 为准；开发规范以 [`../../../.github/CONTRIBUTING.md`](../../../.github/CONTRIBUTING.md) 为准。
 
-## 1. 概述
+## 1. 概述与基本信息
 
-Admin Kit API 提供了一系列用于管理和配置 Admin Kit 插件的编程接口，允许开发者通过代码与插件进行交互，实现自动化配置和扩展功能。
+Admin Kit API 提供编程接口用于自动化配置与扩展插件。
 
-## 2. 基本信息
+| 维度 | 约定 |
+|------|------|
+| API 版本 | 与插件版本同源，唯一来源为根 `VERSION`（派生到插件头 `Version:` 与 `ADMIN_KIT_VERSION`）；变更记录见根 `CHANGELOG.md`，本文不写死版本号以避免漂移 |
+| 全局函数 | `admin_kit_` 前缀，直接可用（§3） |
+| 模块化类（设计） | `AdminKit\Modules\<Domain>\Classes\Module_<Name>`；旧式 `AdminKit\Core` / `Menu_Manager` / `Permissions` / `Login` 已迁移至模块化架构，下版删除 |
+| AJAX 网关（设计） | `AdminKit\AJAX\Gateway_Base`（统一 nonce + capability 校验）；**禁止裸 `add_action('wp_ajax_*')`** |
 
-### 2.1 API 版本
-插件版本与 API 版本同源，唯一来源为仓库根 `VERSION`（派生到插件头 `Version:` 与 `ADMIN_KIT_VERSION`）；变更记录见根 `CHANGELOG.md`。本文不写死当前版本号，避免文档漂移。
+## 2. AJAX 接口标准（历史设计契约）
 
-### 2.2 命名空间
-- 全局函数：`admin_kit_` 前缀，直接可用（见第 3 节）
-- 模块化类：`AdminKit\Modules\<Domain>\Classes\Module_<Name>`
-- AJAX 网关：`AdminKit\AJAX\Gateway_Base`（统一 nonce + capability 校验）
-- 旧式 `AdminKit\Core` / `Menu_Manager` / `Permissions` / `Login` 已迁移至模块化架构，下版删除
+> 以运行期 AJAX 注册与 [`docs/api-interface.md`](../../api-interface.md) §3 为准；早期原型目录已移除。
 
-### 2.3 前缀
-全局函数使用 `admin_kit_` 前缀，例如 `admin_kit_get_settings()`。
+- 请求：`add_action('wp_ajax_<action>', ...)`，请求体 `action=<action>`；nonce 字段名 **`_wpnonce`**（前端经 `wp_nonce_field('admin_kit_ajax_nonce', '_wpnonce')` 注入），nonce action **`admin_kit_ajax_nonce`**（全局唯一）；权限 `current_user_can('manage_options')`（公开 handler 除外）。
+- 成功响应：`{ "success": true, "data": { /* 业务负载 */ } }`；失败响应：`{ "success": false, "data": { "message": "<code>" } }`。
 
-## 2.4 AJAX 接口标准（权威契约）
-
-所有后台交互 AJAX 必须经由 `AdminKit\AJAX\Gateway_Base::register()`，**禁止裸 `add_action('wp_ajax_*')`**。本契约以运行期 AJAX 注册与 `docs/api-reference.md` 为准；早期原型目录已移除。
-
-### 2.4.1 请求
-| 字段 | 值 |
-|------|-----|
-| 后端注册 | `add_action('wp_ajax_<action>', ...)` |
-| 请求体 `action` | `<action>` |
-| nonce 字段名 | **`_wpnonce`**（固定，前端经 `wp_nonce_field('admin_kit_ajax_nonce', '_wpnonce')` 注入） |
-| nonce action | **`admin_kit_ajax_nonce`**（全局唯一，所有 handler 共用） |
-| 权限 | `current_user_can('manage_options')`（公开 handler 除外） |
-
-### 2.4.2 成功响应
-```json
-{ "success": true, "data": { /* 业务负载 */ } }
-```
-
-### 2.4.3 失败响应
-```json
-{ "success": false, "data": { "message": "<code>" } }
-```
 | code | HTTP | 含义 |
 |------|------|------|
 | `invalid_nonce` | 403 | nonce 校验失败 |
@@ -52,7 +30,8 @@ Admin Kit API 提供了一系列用于管理和配置 Admin Kit 插件的编程�
 | `unknown_action` | 404 | action 未注册 |
 | `unknown_task` / `invalid_option` | 400 | 业务参数非法 |
 
-### 2.4.4 已注册 AJAX action 一览
+### 2.1 设计阶段 action 一览（未落地，仅历史需求）
+
 | action | 模块 | 说明 |
 |--------|------|------|
 | `admin_kit_dashboard_scan` | Dashboard | 一键体检，返回 metrics |
@@ -65,7 +44,8 @@ Admin Kit API 提供了一系列用于管理和配置 Admin Kit 插件的编程�
 | `admin_kit_settings_save` | Settings | 保存全局设置，参数 `settings`（JSON） |
 | `admin_kit_settings_load` | Settings | 读取全局设置 |
 
-### 2.4.5 业务数据结构（Schema）
+### 2.2 业务数据结构（Schema）
+
 | 模块 | 关键字段 | 类型约束 |
 |------|----------|----------|
 | Dashboard.metrics | `{label, count, level}` | level ∈ success/warning/danger/info |
@@ -74,9 +54,8 @@ Admin Kit API 提供了一系列用于管理和配置 Admin Kit 插件的编程�
 | Security.menu | `{slug, label, visible, system}` | system: bool |
 | Database.table | `{name, rows, size, overhead}` | size/overhead: string |
 | Diagnostics.check | `{label, value, status, advice}` | status ∈ success/warning/danger |
-| Settings.config | `{general, performance, menu}` | 见 2.4.6 |
+| Settings.config | `{general, performance, menu}` | 见下 |
 
-### 2.4.6 设置数据结构（Settings.config）
 ```ts
 type SettingsConfig = {
   general: { keep_revisions: number; auto_cleanup: boolean };
@@ -84,716 +63,85 @@ type SettingsConfig = {
   menu: { [slug: string]: boolean };
 }
 ```
-- 写入前递归 `sanitize_settings`（`Module_Base` 提供）
-- 存储于 `wp_options` 键 `admin_kit_settings`；菜单可见性另存 `admin_kit_menu_visibility`
-- 保存时合并默认值（业务规则 R4）
 
-## 3. 核心 API
+写入前递归 `sanitize_settings`（`Module_Base` 提供）；存储于 `wp_options` 键 `admin_kit_settings`，菜单可见性另存 `admin_kit_menu_visibility`；保存时合并默认值（业务规则 R4）。
 
-### 3.1 获取插件设置
+## 3. 全局函数 API
 
-```php
-/**
- * 获取 Admin Kit 插件设置
- *
- * @param string $key 可选，设置键名
- * @param mixed $default 可选，默认值
- * @return mixed 插件设置值或数组
- */
-function admin_kit_get_settings( $key = '', $default = false ) {}
-```
+定义于 `includes/admin-kit-core-functions.php` 及其拆分库（`-settings-` / `-admin-` / `-path-` / `-util-` `-functions.php`）。现行实现以源码为准；`$key` 缺省时返回完整关联数组，设置不存在时返回 `$default`。
 
-**参数**：
-- `$key`：可选，要获取的设置键名
-- `$default`：可选，当设置不存在时返回的默认值
+| 函数签名 | 返回 | 用途 |
+|----------|------|------|
+| `admin_kit_get_settings($key='', $default=false)` | mixed | 获取插件设置值或数组 |
+| `admin_kit_update_settings($settings)` | bool | 更新插件设置（递归消毒 → 过滤器 → 写 option） |
+| `admin_kit_get_database_settings($key='', $default=false)` | mixed | 获取数据库设置值或数组 |
+| `admin_kit_get_performance_settings($key='', $default=false)` | mixed | 获取性能设置值或数组 |
+| `admin_kit_current_user_can()` | bool | 检查当前用户是否有访问 Admin Kit 功能的权限 |
+| `admin_kit_get_plugin_url($path='')` | string | 获取插件 URL（含可选相对路径） |
+| `admin_kit_get_plugin_dir($path='')` | string | 获取插件目录路径（含可选相对路径） |
+| `admin_kit_get_asset_url($asset_path='')` | string | 获取完整资源 URL |
+| `admin_kit_get_template_path($template_name)` | string | 获取完整模板路径 |
+| `admin_kit_load_template($template_name, $args=array())` | void | 加载模板，`$args` 为可选传入参数 |
+| `admin_kit_admin_notice($message, $type='info')` | void | 显示管理通知（`success`/`error`/`warning`/`info`） |
+| `admin_kit_get_version()` | string | 获取插件版本号 |
+| `admin_kit_is_debug()` | bool | 检查调试模式 |
+| `admin_kit_log($message, $context='general')` | void | 记录调试日志 |
+| `admin_kit_sanitize_array($data)` | array | 净化数组数据 |
+| `admin_kit_get_current_tab($default='dashboard')` | string | 获取当前标签 |
+| `admin_kit_get_settings_url($tab='')` | string | 获取设置页面 URL |
+| `admin_kit_is_settings_page()` | bool | 检查当前页是否为 Admin Kit 设置页 |
+| `admin_kit_get_menu_slug()` | string | 获取插件菜单 slug |
+| `admin_kit_get_text_domain()` | string | 获取插件文本域 |
+| `admin_kit_is_wp_version_gte($version)` | bool | 检查 WP 版本 ≥ 指定版本 |
+| `admin_kit_get_admin_page_title($tab='')` | string | 获取管理页面标题 |
 
-**返回值**：
-- 如果提供了 `$key`，返回对应设置值
-- 如果未提供 `$key`，返回包含所有插件设置的关联数组
-- 如果设置不存在且提供了默认值，返回默认值
+## 4. 模块类 API（历史设计签名）
 
-### 3.2 更新插件设置
+现行运行期体系为 `AdminKit\Modules\*`（核心类速查见 [`docs/api-reference.md`](../../api-reference.md)）；下列为 1.8.5 设计层签名，仅作历史参考。
 
-```php
-/**
- * 更新 Admin Kit 插件设置
- *
- * @param array $settings 要更新的设置数组
- * @return bool 更新是否成功
- */
-function admin_kit_update_settings( $settings ) {}
-```
+| 类与方法 | 返回 | 用途 |
+|----------|------|------|
+| `AdminKit\Menu_Manager::getInstance()` | `AdminKit\Menu_Manager` | 菜单管理器单例 |
+| `...->get_menu_items()` | array | 获取所有顶级菜单和子菜单 |
+| `...->save_menu_items($menu_items)` | array | 保存菜单项目，返回 `array('success'=>bool,'message'=>string)` |
+| `...->apply_role_based_menu_restrictions()` | void | 应用角色基础菜单限制 |
+| `AdminKit\Permissions::getInstance()` | `AdminKit\Permissions` | 权限管理器单例 |
+| `...->has_feature_permission($feature, $user_id=null)` | bool | 检查用户功能权限（`$user_id` 默认当前用户） |
+| `...->get_user_permissions($user_id=null)` | array | 获取用户权限信息（功能权限、角色和能力） |
+| `AdminKit\Login::getInstance()` | `AdminKit\Login` | 登录管理器单例 |
+| `...->generate_two_factor_secret($user_id)` | mixed | 为用户生成 2FA 密钥 |
+| `...->get_qr_code_url($user_id)` | string | 获取 2FA QR 码 URL |
+| `...->verify_two_factor_code($code, $user_id)` | bool | 验证 6 位 2FA 认证代码 |
+| `AdminKit\Performance::getInstance()` | `AdminKit\Performance` | 性能管理器单例 |
+| `AdminKit\Database::getInstance()` | `AdminKit\Database` | 数据库管理器单例 |
+| `AdminKit\Core::getInstance()` | `AdminKit\Core` | 核心类单例 |
+| `...->activate()` / `...->deactivate()` | void | 激活 / 停用插件 |
 
-**参数**：
-- `$settings`：要更新的设置数组
-
-**返回值**：
-- `true`：更新成功
-- `false`：更新失败
-
-### 3.3 获取数据库设置
-
-```php
-/**
- * 获取数据库设置
- *
- * @param string $key 可选，设置键名
- * @param mixed $default 可选，默认值
- * @return mixed 数据库设置值或数组
- */
-function admin_kit_get_database_settings( $key = '', $default = false ) {}
-```
-
-**参数**：
-- `$key`：可选，要获取的设置键名
-- `$default`：可选，当设置不存在时返回的默认值
-
-**返回值**：
-- 如果提供了 `$key`，返回对应设置值
-- 如果未提供 `$key`，返回包含所有数据库设置的关联数组
-- 如果设置不存在且提供了默认值，返回默认值
-
-### 3.4 获取性能设置
+## 5. 应用场景（历史示例）
 
 ```php
-/**
- * 获取性能设置
- *
- * @param string $key 可选，设置键名
- * @param mixed $default 可选，默认值
- * @return mixed 性能设置值或数组
- */
-function admin_kit_get_performance_settings( $key = '', $default = false ) {}
-```
-
-**参数**：
-- `$key`：可选，要获取的设置键名
-- `$default`：可选，当设置不存在时返回的默认值
-
-**返回值**：
-- 如果提供了 `$key`，返回对应设置值
-- 如果未提供 `$key`，返回包含所有性能设置的关联数组
-- 如果设置不存在且提供了默认值，返回默认值
-
-### 3.5 检查用户权限
-
-```php
-/**
- * 检查当前用户是否有访问 Admin Kit 功能的权限
- *
- * @return bool True if user has access, false otherwise
- */
-function admin_kit_current_user_can() {}
-```
-
-**返回值**：
-- `true`：用户有访问权限
-- `false`：用户没有访问权限
-
-### 3.6 获取插件 URL
-
-```php
-/**
- * 获取插件 URL
- *
- * @param string $path 可选，插件目录相对路径
- * @return string 完整插件 URL
- */
-function admin_kit_get_plugin_url( $path = '' ) {}
-```
-
-**参数**：
-- `$path`：可选，插件目录相对路径
-
-**返回值**：
-- 完整的插件 URL，包含可选的路径
-
-### 3.7 获取插件目录路径
-
-```php
-/**
- * 获取插件目录路径
- *
- * @param string $path 可选，插件目录相对路径
- * @return string 完整插件目录路径
- */
-function admin_kit_get_plugin_dir( $path = '' ) {}
-```
-
-**参数**：
-- `$path`：可选，插件目录相对路径
-
-**返回值**：
-- 完整的插件目录路径，包含可选的路径
-
-### 3.8 获取资源 URL
-
-```php
-/**
- * 获取资源 URL
- *
- * @param string $asset_path 可选，资源相对路径
- * @return string 完整资源 URL
- */
-function admin_kit_get_asset_url( $asset_path = '' ) {}
-```
-
-**参数**：
-- `$asset_path`：可选，资源相对路径
-
-**返回值**：
-- 完整的资源 URL
-
-### 3.9 获取模板路径
-
-```php
-/**
- * 获取模板路径
- *
- * @param string $template_name 模板名称
- * @return string 完整模板路径
- */
-function admin_kit_get_template_path( $template_name ) {}
-```
-
-**参数**：
-- `$template_name`：模板名称
-
-**返回值**：
-- 完整的模板路径
-
-### 3.10 加载模板
-
-```php
-/**
- * 加载模板
- *
- * @param string $template_name 模板名称
- * @param array $args 可选，传递给模板的参数
- */
-function admin_kit_load_template( $template_name, $args = array() ) {}
-```
-
-**参数**：
-- `$template_name`：模板名称
-- `$args`：可选，传递给模板的参数
-
-### 3.11 显示管理通知
-
-```php
-/**
- * 显示管理通知
- *
- * @param string $message 通知消息
- * @param string $type 通知类型（success, error, warning, info）
- */
-function admin_kit_admin_notice( $message, $type = 'info' ) {}
-```
-
-**参数**：
-- `$message`：通知消息
-- `$type`：通知类型，可选值：success, error, warning, info
-
-### 3.12 获取插件版本
-
-```php
-/**
- * 获取插件版本
- *
- * @return string 插件版本号
- */
-function admin_kit_get_version() {}
-```
-
-**返回值**：
-- 插件版本号
-
-### 3.13 检查调试模式
-
-```php
-/**
- * 检查插件是否处于调试模式
- *
- * @return bool True if debug mode is enabled, false otherwise
- */
-function admin_kit_is_debug() {}
-```
-
-**返回值**：
-- `true`：调试模式已启用
-- `false`：调试模式未启用
-
-### 3.14 记录日志
-
-```php
-/**
- * 记录调试日志
- *
- * @param mixed $message 要记录的消息
- * @param string $context 日志上下文
- */
-function admin_kit_log( $message, $context = 'general' ) {}
-```
-
-**参数**：
-- `$message`：要记录的消息
-- `$context`：日志上下文
-
-### 3.15 净化数组数据
-
-```php
-/**
- * 净化数组数据
- *
- * @param array $data 要净化的数据
- * @return array 净化后的数据
- */
-function admin_kit_sanitize_array( $data ) {}
-```
-
-**参数**：
-- `$data`：要净化的数据
-
-**返回值**：
-- 净化后的数据
-
-### 3.16 获取当前标签
-
-```php
-/**
- * 获取当前标签
- *
- * @param string $default 可选，默认标签
- * @return string 当前标签
- */
-function admin_kit_get_current_tab( $default = 'dashboard' ) {}
-```
-
-**参数**：
-- `$default`：可选，默认标签
-
-**返回值**：
-- 当前标签
-
-### 3.17 获取设置页面 URL
-
-```php
-/**
- * 获取设置页面 URL
- *
- * @param string $tab 可选，标签
- * @return string 设置页面 URL
- */
-function admin_kit_get_settings_url( $tab = '' ) {}
-```
-
-**参数**：
-- `$tab`：可选，标签
-
-**返回值**：
-- 设置页面 URL
-
-### 3.18 检查当前页面是否为设置页面
-
-```php
-/**
- * 检查当前页面是否为 Admin Kit 设置页面
- *
- * @return bool True if current page is Admin Kit settings page, false otherwise
- */
-function admin_kit_is_settings_page() {}
-```
-
-**返回值**：
-- `true`：当前页面是 Admin Kit 设置页面
-- `false`：当前页面不是 Admin Kit 设置页面
-
-### 3.19 获取插件菜单 slug
-
-```php
-/**
- * 获取插件菜单 slug
- *
- * @return string 插件菜单 slug
- */
-function admin_kit_get_menu_slug() {}
-```
-
-**返回值**：
-- 插件菜单 slug
-
-### 3.20 获取插件文本域
-
-```php
-/**
- * 获取插件文本域
- *
- * @return string 插件文本域
- */
-function admin_kit_get_text_domain() {}
-```
-
-**返回值**：
-- 插件文本域
-
-### 3.21 检查 WordPress 版本
-
-```php
-/**
- * 检查 WordPress 版本是否大于或等于指定版本
- *
- * @param string $version 要检查的版本
- * @return bool True if WordPress version is greater than or equal to specified version, false otherwise
- */
-function admin_kit_is_wp_version_gte( $version ) {}
-```
-
-**参数**：
-- `$version`：要检查的版本
-
-**返回值**：
-- `true`：WordPress 版本大于或等于指定版本
-- `false`：WordPress 版本小于指定版本
-
-### 3.22 获取管理页面标题
-
-```php
-/**
- * 获取管理页面标题
- *
- * @param string $tab 当前标签
- * @return string 管理页面标题
- */
-function admin_kit_get_admin_page_title( $tab = '' ) {}
-```
-
-**参数**：
-- `$tab`：当前标签
-
-**返回值**：
-- 管理页面标题
-
-## 4. 菜单管理 API
-
-### 4.1 获取菜单管理器实例
-
-```php
-/**
- * 获取菜单管理器单例实例
- *
- * @return AdminKit\Menu_Manager 菜单管理器实例
- */
-AdminKit\Menu_Manager::getInstance();
-```
-
-### 4.2 获取所有菜单项目
-
-```php
-/**
- * 获取所有菜单项目
- *
- * @return array 菜单项目数组
- */
-AdminKit\Menu_Manager::getInstance()->get_menu_items();
-```
-
-**返回值**：
-- 包含所有顶级菜单和子菜单的数组
-
-### 4.3 保存菜单项目
-
-```php
-/**
- * 保存菜单项目
- *
- * @param array $menu_items 要保存的菜单项目
- * @return array 保存结果
- */
-AdminKit\Menu_Manager::getInstance()->save_menu_items( $menu_items );
-```
-
-**参数**：
-- `$menu_items`：要保存的菜单项目数组
-
-**返回值**：
-- 包含保存结果的数组，格式为 `array( 'success' => bool, 'message' => string )`
-
-### 4.4 应用角色基础菜单限制
-
-```php
-/**
- * 应用角色基础菜单限制
- */
-AdminKit\Menu_Manager::getInstance()->apply_role_based_menu_restrictions();
-```
-
-## 5. 权限管理 API
-
-### 5.1 获取权限管理器实例
-
-```php
-/**
- * 获取权限管理器单例实例
- *
- * @return AdminKit\Permissions 权限管理器实例
- */
-AdminKit\Permissions::getInstance();
-```
-
-### 5.2 检查用户是否具有功能权限
-
-```php
-/**
- * 检查用户是否具有访问特定功能的权限
- *
- * @param string $feature 功能名称
- * @param int|null $user_id 用户 ID，默认为当前用户
- * @return bool 是否具有权限
- */
-AdminKit\Permissions::getInstance()->has_feature_permission( $feature, $user_id = null );
-```
-
-**参数**：
-- `$feature`：功能名称
-- `$user_id`：用户 ID，默认为当前用户
-
-**返回值**：
-- `true`：具有权限
-- `false`：不具有权限
-
-### 5.3 获取用户权限
-
-```php
-/**
- * 获取用户的权限信息
- *
- * @param int|null $user_id 用户 ID，默认为当前用户
- * @return array 用户权限信息
- */
-AdminKit\Permissions::getInstance()->get_user_permissions( $user_id = null );
-```
-
-**参数**：
-- `$user_id`：用户 ID，默认为当前用户
-
-**返回值**：
-- 包含用户权限信息的数组，包括功能权限、角色和能力
-
-## 6. 登录管理 API
-
-### 6.1 获取登录管理器实例
-
-```php
-/**
- * 获取登录管理器单例实例
- *
- * @return AdminKit\Login 登录管理器实例
- */
-AdminKit\Login::getInstance();
-```
-
-### 6.2 生成双因素认证密钥
-
-```php
-/**
- * 为用户生成双因素认证密钥
- *
- * @param int $user_id 用户 ID
- */
-AdminKit\Login::getInstance()->generate_two_factor_secret( $user_id );
-```
-
-**参数**：
-- `$user_id`：用户 ID
-
-### 6.3 获取 QR 码 URL
-
-```php
-/**
- * 获取双因素认证的 QR 码 URL
- *
- * @param int $user_id 用户 ID
- * @return string QR 码 URL
- */
-AdminKit\Login::getInstance()->get_qr_code_url( $user_id );
-```
-
-**参数**：
-- `$user_id`：用户 ID
-
-**返回值**：
-- QR 码 URL 字符串
-
-### 6.4 验证双因素认证代码
-
-```php
-/**
- * 验证双因素认证代码
- *
- * @param string $code 认证代码
- * @param int $user_id 用户 ID
- * @return bool 代码是否有效
- */
-AdminKit\Login::getInstance()->verify_two_factor_code( $code, $user_id );
-```
-
-**参数**：
-- `$code`：6 位认证代码
-- `$user_id`：用户 ID
-
-**返回值**：
-- `true`：代码有效
-- `false`：代码无效
-
-## 7. 性能优化 API
-
-### 7.1 获取性能管理器实例
-
-```php
-/**
- * 获取性能管理器单例实例
- *
- * @return AdminKit\Performance 性能管理器实例
- */
-AdminKit\Performance::getInstance();
-```
-
-## 8. 数据库管理 API
-
-### 8.1 获取数据库管理器实例
-
-```php
-/**
- * 获取数据库管理器单例实例
- *
- * @return AdminKit\Database 数据库管理器实例
- */
-AdminKit\Database::getInstance();
-```
-
-## 9. 核心模块 API
-
-### 9.1 获取核心实例
-
-```php
-/**
- * 获取核心类单例实例
- *
- * @return AdminKit\Core 核心类实例
- */
-AdminKit\Core::getInstance();
-```
-
-### 9.2 激活插件
-
-```php
-/**
- * 激活插件
- */
-AdminKit\Core::getInstance()->activate();
-```
-
-### 9.3 停用插件
-
-```php
-/**
- * 停用插件
- */
-AdminKit\Core::getInstance()->deactivate();
-```
-
-## 10. 应用场景
-
-### 10.1 示例：获取并更新插件设置
-
-```php
-// 获取当前设置
+// 获取并更新插件设置
 $settings = admin_kit_get_settings();
-
-// 修改设置
 $settings['general']['clean_admin_bar'] = 1;
 $settings['menu']['simplify_admin_menu'] = 1;
-
-// 保存设置
 admin_kit_update_settings( $settings );
-```
 
-### 10.2 示例：为用户生成双因素认证密钥
-
-```php
-// 获取当前用户 ID
+// 为用户生成 2FA 密钥与 QR 码（设计层类，现行以 Modules\Admin\Classes\Login 为准）
 $user_id = get_current_user_id();
-
-// 生成双因素认证密钥
 AdminKit\Login::getInstance()->generate_two_factor_secret( $user_id );
-
-// 获取 QR 码 URL
 $qr_code_url = AdminKit\Login::getInstance()->get_qr_code_url( $user_id );
-
-// 显示 QR 码
 echo '<img src="' . esc_url( $qr_code_url ) . '" alt="Two-factor Authentication QR Code" />';
-```
 
-### 10.3 示例：检查用户权限
-
-```php
-// 检查当前用户是否具有某个功能的权限
+// 检查用户功能权限
 if ( AdminKit\Permissions::getInstance()->has_feature_permission( 'manage_options' ) ) {
-    // 执行需要权限的操作
     echo 'You have permission to manage options.';
-} else {
-    echo 'You do not have permission to manage options.';
 }
 ```
 
-## 11. 最佳实践
+## 6. 最佳实践、FAQ 与支持
 
-1. **权限检查**：在调用 API 之前，始终检查用户是否具有适当的权限
-2. **输入验证**：验证所有输入数据，确保其格式正确且安全
-3. **错误处理**：实现适当的错误处理机制，处理 API 调用可能出现的错误
-4. **性能考虑**：避免在循环中频繁调用 API 函数，考虑缓存结果
-5. **兼容性**：确保 API 调用与 WordPress 版本和 PHP 版本兼容
-
-## 12. 版本历史
-
-| 版本 | 日期 | 变更内容 |
-|------|------|----------|
-| 1.8.3 | 2026-08-08 | 增补 AJAX 接口标准（统一网关 _wpnonce/admin_kit_ajax_nonce、错误码、已注册 action、业务数据结构）、设置模块数据结构；同步模块化架构命名空间 |
-| 1.8.1 | 2026-05-17 | 修复了诊断模块 API 引用，完善了诊断功能文档 |
-| 1.8.0 | 2026-01-02 | 更新了API文档，添加了所有实际存在的函数 |
-| 1.7.15 | 2025-11-30 | 初始 API 文档 |
-
-## 13. 常见问题
-
-### 13.1 API 函数返回错误结果
-
-**问题**：API 函数返回错误结果或抛出异常
-
-**解决方案**：
-- 检查 WordPress 版本和 PHP 版本是否兼容
-- 确保插件已正确激活
-- 检查用户是否具有适当的权限
-- 验证输入参数的格式和类型
-- 查看 WordPress 错误日志获取详细信息
-
-### 13.2 双因素认证无法正常工作
-
-**问题**：双因素认证功能无法正常工作
-
-**解决方案**：
-- 确保双因素认证已在插件设置中启用
-- 检查用户是否已生成双因素认证密钥
-- 确保认证代码输入正确
-- 检查服务器时间是否准确
-
-## 14. 支持与反馈
-
-如果您在使用 Admin Kit API 时遇到问题或有任何建议，欢迎通过以下方式联系我们：
-
-- GitHub Issues：https://github.com/sutchan/Admin-Kit/issues
-- 项目文档：https://github.com/sutchan/Admin-Kit/tree/main/docs
-- 电子邮件：[您的电子邮件地址]
-
-## 15. 许可证
-
-Admin Kit API 遵循 GPLv2 或更高版本许可证。
+- **最佳实践**：调用 API 前检查权限；验证所有输入格式与类型；处理可能的错误；避免在循环中频繁调用 API（考虑缓存）；确保 WordPress / PHP 版本兼容。
+- **FAQ**：API 返回异常时检查 WP/PHP 版本兼容、插件是否已激活、用户权限、输入参数格式与类型及 WordPress 错误日志；2FA 异常时检查是否已启用、是否生成密钥、认证码是否正确及服务器时间是否准确。
+- **版本历史**：1.8.3（2026-08-08，增补 AJAX 标准与设置结构）｜1.8.1（2026-05-17，修复诊断模块 API 引用）｜1.8.0（2026-01-02，补齐实际函数）｜1.7.15（2025-11-30，初版）。后续版本以根 `CHANGELOG.md` 为准。
+- **支持与反馈**：GitHub Issues https://github.com/sutchan/Admin-Kit/issues ；项目文档 https://github.com/sutchan/Admin-Kit/tree/main/docs 。
+- **许可证**：GPLv2 或更高版本。

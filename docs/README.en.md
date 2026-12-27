@@ -50,7 +50,7 @@
 
 | Directory | Contents | Rules |
 |-----------|----------|-------|
-| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 2.0.0 baseline) | Spec baseline; current implementation lives in `AdminKit/includes/modules/` |
+| [`specs/`](specs/) | Feature specs (formerly `openspec/specs/`, 2.0.0 baseline; `specs/api/spec.md` is now a merged design-layer summary, with the live contract in [`api-interface.md`](api-interface.md)) | Spec baseline; current implementation lives in `AdminKit/includes/modules/` |
 | [`changes/`](changes/) | Change proposal directory (formerly `openspec/changes/`, currently empty) | Create new proposals here |
 | Historical archives / old proposals | Former `docs/archive/`, `archive/`, `docs/releases/` and historical snapshots were removed in 3.3.2 | Git history only; do not restore |
 | [`.github/`](../.github/) | CI workflows, PR/Issue templates, community health files (`SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `FUNDING.yml`), `CODEOWNERS`, `dependabot.yml`, `copilot-instructions.md` | Process configuration |

@@ -31,32 +31,9 @@ Defined in `includes/admin-kit-core-functions.php` and its split libraries (`-se
 | `admin_kit_menu_customizer_settings` | Menu customizer configuration (`menu_items` / `submenu_items` / `submenu_order` / `admin_bar_items` / `menu_order` / `menu_groups`) — the single data source |
 | `admin_kit_cache_{key}` | Cache entries of the database backend (`clear( 'database' )` purges them by prefix in batches) |
 
-## AJAX Conventions
+## AJAX Conventions (Quick Summary)
 
-- There are **five actions**: `admin_kit_save_menu_customizer`, `admin_kit_reset_menu_customizer`, `admin_kit_export_menu_customizer`, `admin_kit_import_menu_customizer` and `admin_kit_dashboard_stats`.
-- Unified endpoint `POST /wp-admin/admin-ajax.php`; the `action` field selects the action; the nonce **field name is `_wpnonce`**, the nonce **action string is `admin_kit_ajax_nonce`**; required capability is `manage_options`.
-- Standard response DTO (`AdminKit\AJAX\Response`): `{ success, error_code?, message, data }`; error codes come from `ADMIN_KIT_Errors` (1001 database / 1002 permission / 1003 invalid input / 1004 file operation / 1005 AJAX / 1006 validation / 1007 authentication / 9999 unknown).
-
-| `action` | Key request parameters | Success response example |
-|----------|------------------------|--------------------------|
-| `admin_kit_save_menu_customizer` | `_wpnonce`, `settings` | `{"success":true,"message":"Menu customizer settings saved successfully","data":{}}` |
-| `admin_kit_reset_menu_customizer` | `_wpnonce` | `{"success":true,"message":"Menu customizer settings reset to default","data":{}}` |
-| `admin_kit_export_menu_customizer` | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"submenu_order":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` |
-| `admin_kit_import_menu_customizer` | `_wpnonce`, `import_data` | `{"success":true,"message":"Menu customizer settings imported successfully","data":{}}` |
-| `admin_kit_dashboard_stats` | `_wpnonce` | `{"success":true,"message":"","data":{"database_size":"12.5 MB","transients":4,"orphaned_postmeta":0,"orphaned_termmeta":0}}` |
-
-Request example:
-
-```javascript
-jQuery.post( ajaxurl, {
-  action: 'admin_kit_dashboard_stats',
-  _wpnonce: adminKitSettings.nonce // wp_create_nonce('admin_kit_ajax_nonce')
-}, function ( res ) { console.log( res.success, res.data ); } );
-```
-
-Missing-nonce example: `{"success":false,"error_code":1007,"message":"Invalid nonce","data":{}}`.
-Insufficient-permissions example: `{"success":false,"error_code":1002,"message":"Insufficient permissions","data":{}}`.
-The runtime does not send CSP, and the dashboard returns read-only statistics only — no database backup/restore is provided. See [`api-interface.md`](api-interface.md) and [`openapi.yaml`](openapi.yaml) for the full contract.
+There are **five actions**: `admin_kit_save_menu_customizer`, `admin_kit_reset_menu_customizer`, `admin_kit_export_menu_customizer`, `admin_kit_import_menu_customizer` and `admin_kit_dashboard_stats`. Unified endpoint `POST /wp-admin/admin-ajax.php`; nonce **field name `_wpnonce`**, nonce **action string `admin_kit_ajax_nonce`**; required capability `manage_options`. Response DTO `AdminKit\AJAX\Response` uses `error_code` from `ADMIN_KIT_Errors` (1001 database / 1002 permission / 1003 invalid input / 1004 file operation / 1005 AJAX / 1006 validation / 1007 authentication / 9999 unknown). The runtime does not send CSP, and the dashboard returns read-only statistics only — no database backup/restore is provided. Request parameters, response examples and error-code details live in [`api-interface.md`](api-interface.md) §3 / §5 and [`openapi.yaml`](openapi.yaml).
 
 ## Core Classes (the `AdminKit\Modules\*` authoritative system)
 

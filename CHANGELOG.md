@@ -23,6 +23,8 @@
 
 - docs: 全量精简文档冗余表述（含历史归档 `CHANGELOG.md` / `docs/tasks-done.md` 与活跃文档 `docs/tasks.md` / `docs/state.md` / `PROMPT.md` 等）——统一「全绿 / 版本一致 / 不升版本」等重复措辞、压缩超长状态行的连接词、修复 `docs/tasks.md` 中 2 处字面 `\n- ` 导致的断行，并去重归档中连续重复行；全部版本号、验证数字、决策编号 D-01~D-15、链接与文档结构保持不变（逐文件数字/链接/编号集合校验 0 丢失）。纯文档变更不升版本。
 
+- docs(api): 合并重叠的 API / 规范文档，收敛为单一权威源——`docs/api-interface.md` + `docs/openapi.yaml` 为现行 HTTP 契约；`docs/specs/api/spec.md` 由 799 行压缩为 147 行设计层合并摘要（22 个全局函数与 15 个模块类方法改为签名表，9 个设计阶段 action、Schema、Settings.config、R4、示例与版本历史全部保留）；`docs/api-reference.md` / `api-reference.en.md` 移除与 `api-interface.md` 重复的 AJAX 请求/响应示例段，改为速查摘要并指向权威契约；同步 `docs/README.md` / `docs/README.en.md` 索引说明。五份文档合计 1370 → 260 行，API 标识符与相对链接校验 0 丢失、0 断链。纯文档变更不升版本。
+
 ## [3.3.2] - 2026-12-23
 
 ### 文档（Docs）

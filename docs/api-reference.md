@@ -30,32 +30,9 @@
 | `admin_kit_menu_customizer_settings` | 菜单定制配置（`menu_items` / `submenu_items` / `submenu_order` / `admin_bar_items` / `menu_order` / `menu_groups`），单一数据源 |
 | `admin_kit_cache_{key}` | 数据库缓存后端的缓存项（`clear( 'database' )` 按此前缀批量清理） |
 
-## AJAX 约定
+## AJAX 约定（速查）
 
-- 共 **5 个 action**：`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`、`admin_kit_dashboard_stats`。
-- 统一入口 `POST /wp-admin/admin-ajax.php`；请求字段 `action` 指定 action；**nonce 字段名 `_wpnonce`，nonce 动作串 `admin_kit_ajax_nonce`**；能力要求 `manage_options`。
-- 标准响应 DTO（`AdminKit\AJAX\Response`）：`{ success, error_code?, message, data }`；错误码取自 `ADMIN_KIT_Errors`（1001 数据库 / 1002 权限 / 1003 输入 / 1004 文件 / 1005 AJAX / 1006 校验 / 1007 认证 / 9999 未知）。
-
-| `action` | 关键请求参数 | 成功响应示例 |
-|----------|--------------|--------------|
-| `admin_kit_save_menu_customizer` | `_wpnonce`、`settings` | `{"success":true,"message":"Menu customizer settings saved successfully","data":{}}` |
-| `admin_kit_reset_menu_customizer` | `_wpnonce` | `{"success":true,"message":"Menu customizer settings reset to default","data":{}}` |
-| `admin_kit_export_menu_customizer` | `_wpnonce` | `{"success":true,"message":"","data":{"menu_items":{},"submenu_items":{},"submenu_order":{},"admin_bar_items":{},"menu_order":[],"menu_groups":{}}}` |
-| `admin_kit_import_menu_customizer` | `_wpnonce`、`import_data` | `{"success":true,"message":"Menu customizer settings imported successfully","data":{}}` |
-| `admin_kit_dashboard_stats` | `_wpnonce` | `{"success":true,"message":"","data":{"database_size":"12.5 MB","transients":4,"orphaned_postmeta":0,"orphaned_termmeta":0}}` |
-
-请求示例：
-
-```javascript
-jQuery.post( ajaxurl, {
-  action: 'admin_kit_dashboard_stats',
-  _wpnonce: adminKitSettings.nonce // wp_create_nonce('admin_kit_ajax_nonce')
-}, function ( res ) { console.log( res.success, res.data ); } );
-```
-
-失败示例（nonce 缺失）：`{"success":false,"error_code":1007,"message":"Invalid nonce","data":{}}`。
-权限不足示例：`{"success":false,"error_code":1002,"message":"Insufficient permissions","data":{}}`。
-运行期不发送 CSP；仪表盘仅返回只读统计，不提供数据库备份/恢复。完整契约见 [`api-interface.md`](api-interface.md) 与 [`openapi.yaml`](openapi.yaml)。
+共 **5 个 action**：`admin_kit_save_menu_customizer`、`admin_kit_reset_menu_customizer`、`admin_kit_export_menu_customizer`、`admin_kit_import_menu_customizer`、`admin_kit_dashboard_stats`；统一入口 `POST /wp-admin/admin-ajax.php`，nonce 字段名 `_wpnonce`、动作串 `admin_kit_ajax_nonce`，能力 `manage_options`；响应 DTO `AdminKit\AJAX\Response` 的 `error_code` 取自 `ADMIN_KIT_Errors`（1001 数据库 / 1002 权限 / 1003 输入 / 1004 文件 / 1005 AJAX / 1006 校验 / 1007 认证 / 9999 未知）。运行期不发送 CSP，仪表盘仅返回只读统计，不提供数据库备份/恢复。请求参数、响应示例与错误码详情见 [`api-interface.md`](api-interface.md) §3 / §5 与 [`openapi.yaml`](openapi.yaml)。
 
 ## 核心类（`AdminKit\Modules\*` 权威体系）
 

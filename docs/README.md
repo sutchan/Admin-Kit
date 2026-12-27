@@ -53,7 +53,7 @@
 
 | 目录 | 内容 | 规则 |
 |------|------|------|
-| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层，已统一标注 2.0.0 现行边界） | 规范/需求基线；现行实现以 `AdminKit/includes/modules/` 与 `docs/openapi.yaml` 为准 |
+| [`specs/`](specs/) | 功能规范（原 `openspec/specs/`，历史设计层；`specs/api/spec.md` 已合并为设计层摘要，现行契约见 [`api-interface.md`](api-interface.md)） | 规范/需求基线；现行实现以 `AdminKit/includes/modules/` 与 `docs/openapi.yaml` 为准 |
 | [`changes/`](changes/) | 变更提案目录（原 `openspec/changes/`，当前为空） | 提案记录，新增提案在此创建 |
 | 历史归档 / 旧提案 | 原 `docs/archive/`、`archive/`、`docs/releases/` 及历史快照已于 3.3.2 清理 | 仅存于 Git 历史，禁止恢复 |
 | [`.github/`](../.github/) | CI 工作流、PR/Issue 模板、社区健康文件（`SECURITY.md`、`SUPPORT.md`、`CODE_OF_CONDUCT.md`、`FUNDING.yml`）、`CODEOWNERS`、`dependabot.yml`、`copilot-instructions.md` | 流程配置 |

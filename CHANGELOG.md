@@ -29,6 +29,8 @@
 
 - chore(config): 移除过期配置条目——`.gitignore` 中已删除文件 `docs/审计报告_20260808.md` 的否定规则及失效注释路径（改为 `docs/temporary-files.md`）、`.gitattributes` 中根目录不存在的 `CONTRIBUTING.md export-ignore`；清理 `.tmp/` 会话审计脚本。依赖与发布包内容不变，不升版本。
 
+- chore(assets): 移除过时资源 `docs/assets/video-shots-3.2.4/`（11 张 PNG + README，约 1.4 MB）——3.2.4 旧界面对位截图未嵌入 `video-tutorial.md`，仅 B-T015 提及须刷新为 3.3.2；同步更新 `docs/tasks.md` 的 B-T015 说明，录制时按 3.3.2 界面重新采集。运行时代码、发布包与插件资产不受影响，不升版本。
+
 ## [3.3.2] - 2026-12-23
 
 ### 文档（Docs）

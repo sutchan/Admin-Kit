@@ -109,6 +109,11 @@ function admin_kit_update_settings( $settings ) {
         ? \admin_kit_merge_settings( $existing, $validated_settings )
         : $validated_settings;
 
+    // 委派能力账号不得写入敏感分组：即使 apply_filters 注入敏感键，也从 $existing 原样恢复。
+    $merged = function_exists( 'admin_kit_protect_sensitive_settings_groups' )
+        ? \admin_kit_protect_sensitive_settings_groups( $merged, $existing )
+        : $merged;
+
     $updated = function_exists( 'update_option' ) ? \update_option( 'admin_kit_settings', $merged ) : false;
 
     // 写路径后失效请求级缓存，保证同请求内读取到最新设置
@@ -189,3 +194,4 @@ function admin_kit_get_performance_settings( $key = '', $default = false ) {
 }
 
 require_once __DIR__ . '/admin-kit-core-settings-sanitize.php';
+require_once __DIR__ . '/admin-kit-core-settings-sensitive.php';

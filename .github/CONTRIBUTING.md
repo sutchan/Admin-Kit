@@ -335,7 +335,7 @@ class Dashboard {
 2. 幂等检查：tag `v<版本>` 已存在则跳过（同版本不重复发布）。
 3. `git archive` 打包 `AdminKit/` 为 `admin-kit-v<版本>.zip`（目录重命名为 `admin-kit`；`.gitattributes` 的 `export-ignore` 自动排除 `tests/`、`.github/`、`docs/`、`composer.*` 等非运行时文件）。
 4. 从 `CHANGELOG.md` 提取 `## [<版本>]` 段落，拼接安装说明、本版本变更与 Full Changelog，生成结构化 `release-body.md`；再用 `gh release create v<版本> --notes-file release-body.md` 创建 GitHub Release 并上传 zip。
-5. WordPress.org（opt-in）：**仅当**仓库变量 `WPORG_ENABLED=true` 且 secrets `SVN_USERNAME` / `SVN_PASSWORD` 已配置时，`wporg` job 才会执行，用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/admin-kit` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
+5. WordPress.org（opt-in）：**仅当** `release` job 结果为 `success`、未跳过（tag 尚不存在）且仓库变量 `WPORG_ENABLED=true` 时，`wporg` job 才会进入；由于 job 级 `if` 不支持 `secrets` 上下文，secrets `SVN_USERNAME` / `SVN_PASSWORD` 的非空校验在该 job 首个 step 执行，任一缺失即 fail-fast，不执行部署。校验通过后用 `10up/action-wordpress-plugin-deploy@stable` 把同一份干净构建目录提交到 `plugins.svn.wordpress.org/admin-kit` 的 `trunk` 与 `tags/<版本>`（Action 自带 tag 幂等）。默认关闭，首次审核前不会触发。
 
 > 本节只描述流水线行为。提交包内容、`readme.txt` 元数据、WordPress.org 命名政策与 Plugin Check 处置口径见 [`docs/plugin-submission-guide.md`](../docs/plugin-submission-guide.md)。
 

@@ -129,13 +129,26 @@ jobs:
     name: Deploy to WordPress.org (opt-in)
     needs: release
     # WordPress.org SVN is only available after the first submission is
-    # approved. Keep this job disabled until the SVN repo and secrets exist.
+    # approved. Deploy only when the release job fully succeeded and opt-in
+    # is enabled; job-level `if` cannot read `secrets`, so they are checked
+    # in the first step below.
     if: >-
-      needs.release.outputs.skip != 'true' &&
+      needs.release.result == 'success' &&
+      needs.release.outputs.skip == 'false' &&
       vars.WPORG_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: wordpress-org
     steps:
+      - name: Verify SVN credentials
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::error::SVN_USERNAME / SVN_PASSWORD secrets are required for WordPress.org deployment."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
         with:

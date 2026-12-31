@@ -28,17 +28,57 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * 显式类名 → 文件路径映射（相对 ADMIN_KIT_PLUGIN_DIR）
+ *
+ * 覆盖历史缩写词、下划线类名以及「文件名与 trait/class 名不一致」的拆分文件，
+ * 保证任何公开类/ trait 都能脱离加载顺序独立触发自动加载。保持既有文件名不变，
+ * 以免 require_once 引用与测试路径失效。
+ *
+ * @var array
+ */
+$admin_kit_explicit_class_map = array(
+    'Modules\\Admin\\Classes\\AdminUIAdminBarAjaxTasks'        => 'includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-ajax-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIAdminBarApplyTasks'        => 'includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-apply-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIAdminBarRenderTasks'       => 'includes/modules/admin/classes/class-admin-kit-admin-ui-admin-bar-render-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIAdminTasks'                => 'includes/modules/admin/classes/class-admin-kit-admin-ui-admin-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUILoginTasks'                => 'includes/modules/admin/classes/class-admin-kit-admin-ui-login-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIMetaboxAjaxTasks'          => 'includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-ajax-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIMetaboxApplyTasks'         => 'includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-apply-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIMetaboxDiscoveryTasks'     => 'includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-discovery-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIMetaboxRenderTasks'        => 'includes/modules/admin/classes/class-admin-kit-admin-ui-metabox-render-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUIScopeTasks'                => 'includes/modules/admin/classes/class-admin-kit-admin-ui-scope-tasks.php',
+    'Modules\\Admin\\Classes\\AdminUISiteTasks'                 => 'includes/modules/admin/classes/class-admin-kit-admin-ui-site-tasks.php',
+    'Modules\\Admin\\Classes\\Login_TOTP'                       => 'includes/modules/admin/classes/class-admin-kit-login-totp.php',
+    'Modules\\Admin\\Settings\\SettingsFieldDefinitionsFields'  => 'includes/modules/admin/settings/class-admin-kit-settings-field-definitions-fields-tasks.php',
+    'Modules\\Core\\Classes\\ErrorHandlingTasks'                => 'includes/modules/core/classes/class-admin-kit-error-handler-handling-tasks.php',
+    'Modules\\Core\\Classes\\ErrorLoggingTasks'                 => 'includes/modules/core/classes/class-admin-kit-error-handler-logging-tasks.php',
+    'Modules\\Utilities\\Classes\\ADMIN_KIT_Errors'             => 'includes/modules/utilities/classes/class-admin-kit-helpers.php',
+);
+
+/**
  * Register autoloader for AdminKit classes
  */
 spl_autoload_register(
-    function ( $class ) {
+    function ( $class ) use ( $admin_kit_explicit_class_map ) {
         // Check if the class belongs to our namespace
         if ( strpos( $class, 'AdminKit\\' ) !== 0 ) {
                 return;
         }
 
         // Remove namespace prefix
-        $class_name = str_replace( 'AdminKit\\', '', $class );
+        $class_name = substr( $class, strlen( 'AdminKit\\' ) );
+
+        // Build full file path
+        $plugin_dir = defined( 'ADMIN_KIT_PLUGIN_DIR' ) ? ADMIN_KIT_PLUGIN_DIR : dirname( __DIR__ ) . '/';
+
+        // 显式映射优先：确定性命中历史缩写词与文件名不一致的类/trait
+        if ( isset( $admin_kit_explicit_class_map[ $class_name ] ) ) {
+            $explicit_file = $plugin_dir . $admin_kit_explicit_class_map[ $class_name ];
+            if ( file_exists( $explicit_file ) ) {
+                require_once $explicit_file;
+                return;
+            }
+        }
 
         // Split namespace parts
         $namespace_parts = explode( '\\', $class_name );
@@ -46,9 +86,12 @@ spl_autoload_register(
 
         // 历史类名含下划线（如 Security_Headers）时，先去除下划线再转 kebab-case，
         // 避免生成双连字符文件名（class-admin-kit-security--headers.php）导致类不可加载。
+        // 连续大写缩写（如 TOTP / UI）作为一个 kebab 段处理，避免逐字母拆成 t-o-t-p。
         // 新增类按 .github/CONTRIBUTING.md §3 使用 PascalCase，禁止下划线。
         $class_basename = str_replace( '_', '', $class_basename );
-        $class_file     = strtolower( preg_replace( '/(?<!^)[A-Z]/', '-$0', $class_basename ) );
+        $class_basename = preg_replace( '/([A-Z]{2,})([A-Z][a-z])/', '$1-$2', $class_basename );
+        $class_basename = preg_replace( '/([a-z0-9])([A-Z])/', '$1-$2', $class_basename );
+        $class_file     = strtolower( $class_basename );
 
         // Build directory path from namespace parts
         $dir_path = '';
@@ -57,9 +100,6 @@ spl_autoload_register(
                 $dir_path .= strtolower( $part ) . '/';
             }
         }
-
-        // Build full file path
-        $plugin_dir = defined( 'ADMIN_KIT_PLUGIN_DIR' ) ? ADMIN_KIT_PLUGIN_DIR : dirname( __DIR__ ) . '/';
 
         // Check for files in different locations
         $file_locations = array();

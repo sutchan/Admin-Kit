@@ -77,3 +77,31 @@ function admin_kit_get_settings_capability() {
 function admin_kit_current_user_can_manage_settings() {
     return function_exists( 'current_user_can' ) ? \current_user_can( admin_kit_get_settings_capability() ) : false;
 }
+
+/**
+ * 需要管理员独占的敏感设置分组
+ *
+ * 设置页能力可被委派给低权限角色，但安全、登录与权限分组必须由
+ * manage_options 独占，避免委派账号关闭 2FA/验证码或自提设置页能力。
+ *
+ * @return array
+ */
+function admin_kit_sensitive_settings_groups() {
+    return array( 'security', 'login', 'permissions' );
+}
+
+/**
+ * 当前用户是否可修改敏感设置分组
+ *
+ * 固定校验 manage_options；非 WordPress 桩环境无 current_user_can 时视为具备，
+ * 以保持 CLI / PHPUnit 桩兼容。
+ *
+ * @return bool
+ */
+function admin_kit_current_user_can_manage_sensitive_settings() {
+    if ( ! function_exists( 'current_user_can' ) ) {
+        return true;
+    }
+
+    return \current_user_can( 'manage_options' );
+}

@@ -62,7 +62,19 @@ class Settings_Validation {
             return $validated;
         }
 
+        // 无 manage_options 的委派账号只能修改非敏感分组，敏感分组保留 $existing 原值。
+        $can_manage_sensitive = function_exists( '\admin_kit_current_user_can_manage_sensitive_settings' )
+            ? \admin_kit_current_user_can_manage_sensitive_settings()
+            : true;
+        $sensitive_groups     = function_exists( '\admin_kit_sensitive_settings_groups' )
+            ? \admin_kit_sensitive_settings_groups()
+            : array( 'security', 'login', 'permissions' );
+
         foreach ( Settings_Field_Definitions::groups() as $group => $group_config ) {
+            if ( ! $can_manage_sensitive && in_array( $group, $sensitive_groups, true ) ) {
+                continue;
+            }
+
             $fields = Settings_Field_Definitions::group_fields( $group );
             if ( empty( $fields ) ) {
                 continue;

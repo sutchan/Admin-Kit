@@ -5,6 +5,12 @@
 
 ## [Unreleased]
 
+### 修复（Fixed）
+
+- fix(autoload): 修复连续大写缩写词逐字母拆分导致的类/trait 自动加载失败（C1）——`AdminKit/includes/autoload.php` 将 `([A-Z]{2,})([A-Z][a-z])` 与 `([a-z0-9])([A-Z])` 两段式转 kebab-case，并新增 16 条确定性「类名 → 既有文件路径」显式映射（覆盖 `Login_TOTP`、`ADMIN_KIT_Errors`、11 个 `AdminUI*Tasks`、`ErrorHandlingTasks` / `ErrorLoggingTasks` / `SettingsFieldDefinitionsFields`），保持现有文件名不变；静态枚举 121 个声明目标由 16 缺失降为 0，`Login_TOTP` 在 `Login_TwoFactor` 未加载时可独立 `class_exists()`，`phpunit --order-by=random --random-order-seed=123` 的 2 errors 消失。
+- fix(ci): 收紧 `.github/workflows/release.yml` 的 `wporg` 部署门禁（H1）——改为 `needs.release.result == 'success' && needs.release.outputs.skip == 'false' && vars.WPORG_ENABLED == 'true'`，并在该 job 首个 step 校验 `SVN_USERNAME` / `SVN_PASSWORD` 非空（缺失即 fail-fast，因 job 级 `if` 不支持 `secrets` 上下文）；同步修正 `.github/CONTRIBUTING.md` §9.4 第 5 条措辞。
+- fix(security): 敏感设置组权限隔离（H2）——新增 `admin_kit_sensitive_settings_groups()`（`security` / `login` / `permissions`）与 `admin_kit_current_user_can_manage_sensitive_settings()`（固定 `manage_options`）；`Settings_Validation::validate()` 与 `admin_kit_update_settings()` 对无 `manage_options` 的委派账号从 `$existing` 原样保留三个敏感分组，忽略提交与 `apply_filters` 注入的对应键，仅放开其余分组；敏感分组保护逻辑拆至 `admin-kit-core-settings-sensitive.php` 以满足 200 行门禁；`filter_option_page_capability()` 与 `admin_kit_get_settings_capability()` 不变。本轮纯缺陷修复，不 bump 版本。验收：version-sync `VERSION=3.3.2`、源码行数 176 文件 0 超限、PHP lint 205 文件 0 失败、PHPCS 200/200、PHPUnit 195 tests / 1535 assertions（常规与 `--order-by=random --random-order-seed=123` 均全绿）。
+
 ### 变更（Changed）
 
 - ci(quality): 新增源码行数门禁——`tools/quality/check-source-lines.php` 检查 `.php` / `.js` / `.mjs` / `.cjs` / `.ts` / `.tsx` / `.jsx` / `.css` / `.py` / `.go` / `.java` / `.dart` 非测试源码（排除 `tests/`、`vendor/`、`node_modules/`、`.tmp/` 与构建产物），超过 200 行时以 `::error::` 输出并返回非零；`.github/workflows/ci.yml` 新增阻塞 job `source-lines`；修正 `.github/CONTRIBUTING.md` §4.5 统计口径（与 `php tools/quality/check-source-lines.php` 同源）及 §7.1/§7.2 门禁清单。本地实测 175 个非测试源码 0 超限。
